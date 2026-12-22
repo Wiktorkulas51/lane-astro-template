@@ -2,7 +2,7 @@
 
 @layer components {
   /* Card Contract: One common hover animation for each interactive card
-     w kitcie (port kontraktu z mklegal). Lift idzie przez `transform`.
+     w kitcie. Lift idzie przez `transform`.
      We only add a class to cards that are supposed to react to hover (boards in grids:
      article/div/a z border + bg + rounded). */
   .ui-card-interactive {
@@ -345,7 +345,7 @@
      To prevent hover effects from "leaking" between themes, we use strict selectors.
      - :root:not([data-theme]) ensures default styles only apply when NO theme is set.
      - Each theme explicitly defines its own hover interaction.
-     - DEFAULT: Text Swap + Color Slide (premium feel, like marek-jodlowski).
+     - DEFAULT: Text Swap + Color Slide.
   */
 
   /* DEFAULT THEME: TEXT SWAP + COLOR SLIDE */
@@ -431,29 +431,29 @@
     @apply bg-gradient-to-r from-brand-primary to-brand-primary/80;
   }
 
-  /* MAREK-JODLOWSKI: TEXT SWAP + COLOR SLIDE */
-  [data-theme="marek-jodlowski"] .ui-button::after {
+  /* TEXT SWAP + COLOR SLIDE */
+  [data-theme="text-swap"] .ui-button::after {
     transition: translate 600ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  [data-theme="marek-jodlowski"] .ui-button-primary::after {
+  [data-theme="text-swap"] .ui-button-primary::after {
     background: var(--color-brand-dark);
   }
 
-  [data-theme="marek-jodlowski"] .ui-button-outline::after {
+  [data-theme="text-swap"] .ui-button-outline::after {
     background: var(--color-brand-primary);
   }
 
-  [data-theme="marek-jodlowski"] .ui-button:hover {
+  [data-theme="text-swap"] .ui-button:hover {
     transform: translateY(0);
     box-shadow: none;
   }
 
-  [data-theme="marek-jodlowski"] .ui-button:hover::after {
+  [data-theme="text-swap"] .ui-button:hover::after {
     --tw-translate-y: 0;
   }
 
-  [data-theme="marek-jodlowski"] .ui-button-outline:hover {
+  [data-theme="text-swap"] .ui-button-outline:hover {
     color: white;
     border-color: var(--color-brand-primary);
   }

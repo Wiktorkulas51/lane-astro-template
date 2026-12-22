@@ -5,8 +5,8 @@
 @layer components {
 
 /* ============================================================
-   Sekcje biblioteki heinrich - globalne klasy dekoracyjne
-   (przeniesione z filip-halucha, nazwy zneutralizowane na ui-*)
+   Sekcje biblioteki - globalne klasy dekoracyjne
+   (nazwy z prefiksem ui-*)
    ============================================================ */
 
 /* Konsole grid: subtelna siatka kropek jak patchbay (tlo dekoracyjne).

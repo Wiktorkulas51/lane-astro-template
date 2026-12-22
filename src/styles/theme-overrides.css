@@ -35,25 +35,25 @@
 }
 
 /*
- * NAV Marek-Jodlowski: dark letters on a transparent header + glass after the scroll.
+ * NAV text-swap theme: dark letters on a transparent header + glass after the scroll.
  * Rules intentionally outside layers (kept !important) so they overwrite
  * bazowe .nav-transparent z @layer base w ui-theme.css bez zmian kaskady.
  */
-[data-theme="marek-jodlowski"] .nav-transparent:not(.is-scrolled) {
+[data-theme="text-swap"] .nav-transparent:not(.is-scrolled) {
   color: var(--color-brand-dark) !important;
 }
-[data-theme="marek-jodlowski"] .nav-transparent:not(.is-scrolled) .ui-nav-bar-link {
+[data-theme="text-swap"] .nav-transparent:not(.is-scrolled) .ui-nav-bar-link {
   color: var(--color-brand-dark) !important;
 }
-[data-theme="marek-jodlowski"] .nav-transparent:not(.is-scrolled) .ph {
+[data-theme="text-swap"] .nav-transparent:not(.is-scrolled) .ph {
   color: var(--color-brand-dark) !important;
 }
-[data-theme="marek-jodlowski"] header[data-site-header] .ui-nav-contact-bar [class^="ph-"],
-[data-theme="marek-jodlowski"] header[data-site-header] .ui-nav-contact-bar .ph {
+[data-theme="text-swap"] header[data-site-header] .ui-nav-contact-bar [class^="ph-"],
+[data-theme="text-swap"] header[data-site-header] .ui-nav-contact-bar .ph {
   color: var(--color-brand-light) !important;
 }
 
-[data-theme="marek-jodlowski"] header[data-site-header].is-scrolled {
+[data-theme="text-swap"] header[data-site-header].is-scrolled {
   background-color: color-mix(in oklab, var(--ui-bg-page, white) 96%, transparent) !important;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-outline, rgba(0,0,0,0.06)) !important;
