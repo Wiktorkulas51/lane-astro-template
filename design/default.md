@@ -136,4 +136,4 @@ animations:
 Modern, clean, and professional design system.
 
 ## 🚫 Banned UI Patterns
-- **Pulsing Accent Dots**: Never use `animate-pulse` on small decorative dots or notification markers. They are considered distracting and unprofessional ("nei nawidze czegos takiego").
+- **Pulsing Accent Dots**: Never use `animate-pulse` on small decorative dots or notification markers. They are considered distracting and unprofessional.
