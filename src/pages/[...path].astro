@@ -1,0 +1,35 @@
+---
+import { locales } from '@/i18n/config';
+import { routePath, routes, type RouteId } from '@/i18n/routes';
+import HomeView from '@/views/HomeView.astro';
+import AboutView from '@/views/AboutView.astro';
+import ServicesView from '@/views/ServicesView.astro';
+import ServiceView from '@/views/ServiceView.astro';
+import WorkView from '@/views/WorkView.astro';
+import ContactView from '@/views/ContactView.astro';
+import LegalView from '@/views/LegalView.astro';
+
+// Jedna trasa generuje każdą stronę w każdym języku, bo slugi różnią się między językami.
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    routes.map((route) => {
+      const path = routePath(route.id, locale).replace(/^\/|\/$/g, '');
+      return { params: { path: path || undefined }, props: { id: route.id as RouteId } };
+    }),
+  );
+}
+
+const { id } = Astro.props;
+---
+
+{id === 'home' && <HomeView />}
+{id === 'about' && <AboutView />}
+{id === 'services' && <ServicesView />}
+{id === 'service-one' && <ServiceView service="service-one" />}
+{id === 'service-two' && <ServiceView service="service-two" />}
+{id === 'service-three' && <ServiceView service="service-three" />}
+{id === 'work' && <WorkView />}
+{id === 'contact' && <ContactView />}
+{id === 'privacy-policy' && <LegalView page="privacyPage" />}
+{id === 'terms' && <LegalView page="termsPage" />}
+{id === 'cookies' && <LegalView page="cookiesPage" />}

@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Kategoria A, kurs motocyklowy w Katowicach",
+    "description": "Kurs kategorii A na motocykl w Katowicach z ochraniaczami w cenie, 30 godzin teorii i 30 godzin praktyki. Od 24 lat, z kategorią A2 od 20."
+  },
+  "label": "Kategoria A",
+  "heroImage": {
+    "alt": "Motocykl szkoleniowy na placu Lane",
+    "note": "Od 2 490 zł"
+  },
+  "tagline": "Kursy, kategoria A",
+  "title": "Kategoria A: nauka jazdy motocyklem z ochraniaczami.",
+  "lead": "Najpierw nauka na placu, potem miasto, na motocyklach dobranych do prawa jazdy.",
+  "sections": [
+    {
+      "heading": "Dla kogo",
+      "body": "Dorośli od 24 lat, a od 20, jeśli mają kategorię A2 od co najmniej 2 lat, którzy chcą prawa jazdy na motocykl i bezpiecznego startu."
+    },
+    {
+      "heading": "Co jest w zakresie",
+      "body": "30 godzin teorii, 30 godzin praktyki, ochraniacze na lekcje i egzamin wewnętrzny."
+    },
+    {
+      "heading": "Jasna cena",
+      "body": "Cena pakietu obejmuje ochraniacze na lekcje i pierwsze podejście do egzaminu wewnętrznego."
+    }
+  ],
+  "schedule": {
+    "title": "Tydzień po tygodniu",
+    "items": [
+      { "title": "Tydzień 1: zapis", "body": "Umowa, badanie lekarskie, profil PKK i dopasowanie ochraniaczy." },
+      { "title": "Tydzień 2: teoria", "body": "Zajęcia teoretyczne i testy próbne online." },
+      { "title": "Tygodnie 3 i 4: plac", "body": "Równowaga, hamowanie i wolne manewry na placu manewrowym." },
+      { "title": "Tydzień 5: miasto", "body": "Lekcje w ruchu na spokojnych ulicach, potem na ruchliwszych drogach." },
+      { "title": "Tydzień 6: egzamin", "body": "Egzamin wewnętrzny, potem zapis i egzamin w WORD." }
+    ]
+  },
+  "facts": [
+    { "label": "Wiek minimalny", "value": "24 lata, od 20 z kat. A2" },
+    { "label": "Godziny", "value": "30 teorii, 30 praktyki" },
+    { "label": "Cena od", "value": "2 490 zł" },
+    { "label": "Czas kursu", "value": "6 do 8 tygodni" }
+  ],
+  "faq": [
+    {
+      "question": "Czy potrzebuję własnego motocykla?",
+      "answer": "Nie. Motocykle szkoleniowe i ochraniacze są w cenie kursu."
+    },
+    {
+      "question": "Czy mogę zdawać tylko latem?",
+      "answer": "Nie, prowadzimy zajęcia cały rok. Jazdy planujemy na suche warunki, więc pogoda jest częścią planu."
+    },
+    {
+      "question": "Co, jeśli boję się jazdy na motocyklu?",
+      "answer": "Zaczynamy na placu z prędkością pieszego i przechodzimy dalej dopiero wtedy, gdy czujesz się gotowy."
+    }
+  ],
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  }
+}

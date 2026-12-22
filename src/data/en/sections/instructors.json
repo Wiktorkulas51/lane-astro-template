@@ -1,0 +1,52 @@
+{
+  "title": "Instructors who teach calmly",
+  "description": "Every instructor knows the Katowice exam routes by heart and has years of teaching behind them.",
+  "experienceLabel": "Experience",
+  "categoriesLabel": "Categories",
+  "items": [
+    {
+      "name": "Marek Sowa",
+      "categories": "B, B+E",
+      "experience": "11 years",
+      "teaching": "Calm and step by step. Every lesson starts with what went well.",
+      "image": {
+        "src": "/images/demo/instructor-1.webp",
+        "alt": "Marek Sowa next to a Lane training car",
+        "placeholder": "Photo slot, 4:5. Instructor next to a training car."
+      }
+    },
+    {
+      "name": "Agnieszka Lis",
+      "categories": "A, B",
+      "experience": "7 years",
+      "teaching": "Clear feedback after every manoeuvre, with a short plan for the next lesson.",
+      "image": {
+        "src": "/images/demo/instructor-2.webp",
+        "alt": "Agnieszka Lis standing by a training car",
+        "placeholder": "Photo slot, 4:5. Instructor by a training car."
+      }
+    },
+    {
+      "name": "Tomasz Wrona",
+      "categories": "C, B+E",
+      "experience": "14 years",
+      "teaching": "Patient with first-time truck drivers. We go slowly until the vehicle feels natural.",
+      "image": {
+        "src": "/images/demo/instructor-3.webp",
+        "alt": "Tomasz Wrona beside a training truck",
+        "placeholder": "Photo slot, 4:5. Instructor in a training truck."
+      }
+    },
+    {
+      "name": "Katarzyna Biel",
+      "categories": "B",
+      "experience": "5 years",
+      "teaching": "Works best with nervous students. Short exercises, then lots of practice on quiet streets.",
+      "image": {
+        "src": "/images/demo/instructor-4.webp",
+        "alt": "Katarzyna Biel on the training ground",
+        "placeholder": "Photo slot, 4:5. Instructor on the training ground."
+      }
+    }
+  ]
+}

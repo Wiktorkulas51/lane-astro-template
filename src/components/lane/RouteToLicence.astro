@@ -1,0 +1,343 @@
+---
+// WYRÓŻNIK „Trasa do prawka”: szeroka pionowa droga z przystankami. Auto widziane z góry
+// jest przyklejone (sticky) w połowie ekranu, więc to droga przesuwa się pod nim przy
+// przewijaniu. Przystanek, który auto minęło, zapala się na zielono.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import LaneIcon from './LaneIcon.astro';
+import TopCar from './TopCar.astro';
+import { noOrphans } from '@utils/typography';
+import { useTranslations } from '@/i18n/ui';
+
+const locale = getLocale(Astro);
+const { processSteps: route } = getContent(locale);
+const t = useTranslations(locale);
+const signs = ['sign-info', 'sign-warning', 'sign-mandatory', 'sign-priority', 'sign-stop', 'sign-finish'] as const;
+---
+
+<section class="lane-section route" aria-labelledby="route-title">
+  <div class="lane-wrap route__grid">
+    <div class="route__intro">
+      <div class="route__intro-inner">
+        <h2 id="route-title" class="lane-h2">{noOrphans(route.title)}</h2>
+        <p class="lane-lead lane-muted route__lead">{noOrphans(route.description)}</p>
+        <dl class="route__summary">
+          <div>
+            <dt>{route.summary.timeLabel}</dt>
+            <dd class="lane-num">{route.summary.time}</dd>
+          </div>
+          <div>
+            <dt>{route.summary.costLabel}</dt>
+            <dd>{route.summary.cost}</dd>
+          </div>
+        </dl>
+        <figure class="route__photo">
+          <img src="/images/demo/city-drive-2.webp" alt={t('lane.routePhotoAlt')} width="900" height="600" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+
+    <div class="route__track" data-route>
+      <div class="route__road" aria-hidden="true">
+        <span class="route__edge route__edge--l"></span>
+        <span class="route__center"></span>
+        <span class="route__edge route__edge--r"></span>
+        <div class="route__car"><TopCar /></div>
+      </div>
+
+      <ol class="route__stops">
+        {route.steps.map((step, index) => (
+          <li class="route__stop" data-route-stop>
+            <span class="route__marker" aria-hidden="true">
+              <LaneIcon name={signs[index % signs.length]} />
+            </span>
+            <div class="route__body">
+              <p class="route__step-no">
+                <span class="lane-num">{index + 1}</span>
+                <span class="sr-only">/ {route.steps.length}</span>
+              </p>
+              <h3 class="lane-h3">{noOrphans(step.title)}</h3>
+              <p class="route__desc">{noOrphans(step.description)}</p>
+              <ul class="route__facts">
+                <li><LaneIcon name="clock" /><span>{step.time}</span></li>
+                <li><LaneIcon name="calendar" /><span>{step.cost}</span></li>
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Przystanek zapala się, gdy jego znacznik przejedzie pod środkiem ekranu (tam stoi auto).
+  // To wskaźnik postępu, nie reveal: treść przystanków jest widoczna zawsze, zmienia się tylko kolor znacznika.
+  // astro:page-load przychodzi też przy pierwszym wejściu, więc osobne wywołanie init() tworzyło drugi obserwator.
+  const init = () => {
+    const stops = document.querySelectorAll<HTMLElement>('[data-route-stop]');
+    if (!stops.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const passed = entry.boundingClientRect.top < window.innerHeight / 2;
+          entry.target.classList.toggle('is-passed', passed);
+        });
+      },
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 },
+    );
+    stops.forEach((stop) => {
+      stop.classList.toggle('is-passed', stop.getBoundingClientRect().top < window.innerHeight / 2);
+      observer.observe(stop);
+    });
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+  };
+
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .route {
+    background: var(--lane-paper);
+  }
+
+  .route__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .route__lead {
+    margin-top: 1.25rem;
+  }
+
+  .route__summary {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--lane-mist-line);
+  }
+
+  .route__summary dt {
+    color: var(--lane-muted);
+    font-size: 0.875rem;
+  }
+
+  .route__summary dd {
+    margin: 0.375rem 0 0;
+    max-width: 22rem;
+    line-height: 1.45;
+  }
+
+  .route__summary dd.lane-num {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  .route__photo {
+    display: none;
+    margin: 2rem 0 0;
+    aspect-ratio: 2 / 1;
+    border-radius: var(--lane-radius-lg);
+    overflow: hidden;
+    background: var(--lane-mist);
+  }
+
+  .route__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Droga: kolumna asfaltu z krawędziami i przerywaną linią środkową. */
+  .route__track {
+    --road-w: 4.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--road-w) minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .route__road {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: 1.25rem;
+    background: var(--lane-asphalt);
+  }
+
+  .route__edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--lane-marking);
+    opacity: 0.5;
+  }
+
+  .route__edge--l {
+    left: 12%;
+  }
+
+  .route__edge--r {
+    right: 12%;
+  }
+
+  .route__center {
+    position: absolute;
+    top: 1rem;
+    bottom: 1rem;
+    left: 50%;
+    width: 4px;
+    margin-left: -2px;
+    background: repeating-linear-gradient(180deg, var(--lane-marking) 0 2.5rem, transparent 2.5rem 4.25rem);
+    opacity: 0.85;
+  }
+
+  /* Auto stoi w połowie ekranu, a droga przesuwa się pod nim. */
+  .route__car {
+    position: sticky;
+    top: calc(50vh - 3rem);
+    z-index: 2;
+    width: 1.75rem;
+    margin: 1.25rem auto 1.25rem 17%;
+  }
+
+  .route__stops {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 1.5rem 0;
+    list-style: none;
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .route__stop {
+    position: relative;
+    padding-left: 1.125rem;
+  }
+
+  /* Znak drogowy na poboczu: stoi przy krawędzi drogi, nie na tekście. */
+  .route__marker {
+    position: absolute;
+    top: 0;
+    left: calc(-1.25rem - 1.375rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--lane-paper);
+    color: var(--lane-ink);
+    box-shadow: 0 0 0 3px var(--lane-asphalt), 0 0 0 4px var(--lane-mist-line);
+    transition: background-color 0.5s var(--lane-ease), color 0.5s var(--lane-ease);
+  }
+
+  .route__marker :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .route__stop.is-passed .route__marker {
+    background: var(--lane-go);
+    color: var(--lane-asphalt);
+  }
+
+  .route__step-no {
+    margin: 0 0 0.5rem;
+    color: var(--lane-muted);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .route__stop.is-passed .route__step-no {
+    color: var(--lane-go-ink);
+  }
+
+  .route__desc {
+    max-width: 32rem;
+    margin: 0.75rem 0 1rem;
+    color: var(--lane-muted);
+    line-height: 1.6;
+  }
+
+  .route__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .route__facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+    border-radius: 999px;
+    background: var(--lane-mist);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .route__facts :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--lane-go-ink);
+  }
+
+  @media (min-width: 48rem) {
+    .route__track {
+      --road-w: 7.5rem;
+      column-gap: 3rem;
+    }
+
+    .route__stop {
+      padding-left: 0;
+    }
+
+    .route__marker {
+      left: calc(-3rem - 1.375rem);
+      top: -0.25rem;
+    }
+
+    .route__car {
+      width: 2.75rem;
+      margin-left: 17%;
+    }
+
+    .route__stops {
+      padding-block: 3rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .route__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 4rem;
+    }
+
+    .route__photo {
+      display: block;
+    }
+
+    .route__intro-inner {
+      position: sticky;
+      top: calc(var(--lane-bar-h) + 1.5rem);
+    }
+
+    .route__stops {
+      gap: 5.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .route__marker {
+      transition: none;
+    }
+  }
+</style>

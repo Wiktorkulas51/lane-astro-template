@@ -1,0 +1,142 @@
+{
+  "title": "Choose a category",
+  "description": "Each category has packages priced in PLN. The medical exam and WORD fees are listed separately, before you sign up.",
+  "labels": {
+    "minAge": "Minimum age",
+    "theory": "Theory",
+    "practice": "Practice",
+    "vehicle": "Vehicle",
+    "recommended": "Recommended",
+    "details": "Course details"
+  },
+  "items": [
+    {
+      "tab": "B",
+      "name": "Category B, car",
+      "minAge": "17 with an accompanying driver, 18 without limits",
+      "theoryHours": "30 h",
+      "practiceHours": "30 h",
+      "vehicle": "Manual training car, same model as the exam",
+      "description": "The most common licence. A calm start on the training ground, then city driving until you are ready for the exam.",
+      "href": "/courses/category-b/",
+      "image": {
+        "src": "/images/demo/city-drive-1.webp",
+        "alt": "Training car on a Katowice street",
+        "placeholder": "Photo slot, 4:3. Training car on a city street."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "2,690 PLN",
+          "recommended": false,
+          "features": ["Theory, 30 hours", "Practice, 30 hours", "Internal exam", "Help booking the WORD exam"]
+        },
+        {
+          "name": "Intensive",
+          "price": "3,490 PLN",
+          "recommended": true,
+          "features": ["Intensive, 3 weeks", "Theory, 30 hours", "Practice, 30 hours", "Internal exam", "Priority practice slots"]
+        },
+        {
+          "name": "Plus",
+          "price": "3,990 PLN",
+          "recommended": false,
+          "features": ["Everything in Intensive", "10 extra hours of practice", "Night driving lesson"]
+        }
+      ]
+    },
+    {
+      "tab": "A",
+      "name": "Category A, motorcycle",
+      "minAge": "24 years, or 20 after 2 years with A2",
+      "theoryHours": "30 h",
+      "practiceHours": "30 h",
+      "vehicle": "Training motorcycle with protective gear",
+      "description": "A safe start on the training ground before the first city ride. We use bikes with the power the licence requires.",
+      "href": "/courses/category-a/",
+      "image": {
+        "src": "/images/demo/category-a.webp",
+        "alt": "Training motorcycle on the Lane training ground",
+        "placeholder": "Photo slot, 4:3. Training motorcycle with a helmet."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "2,490 PLN",
+          "recommended": false,
+          "features": ["Theory, 30 hours", "Practice, 30 hours", "Internal exam", "Protective gear for lessons"]
+        },
+        {
+          "name": "Plus",
+          "price": "2,990 PLN",
+          "recommended": true,
+          "features": ["Everything in Standard", "5 extra hours of practice", "Help booking the WORD exam"]
+        }
+      ]
+    },
+    {
+      "tab": "C",
+      "name": "Category C, truck",
+      "minAge": "21 years",
+      "theoryHours": "30 h",
+      "practiceHours": "80 h",
+      "vehicle": "Category C training truck",
+      "description": "For drivers moving into professional work. Manoeuvres on the training ground first, then city roads in a heavy vehicle.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-c.webp",
+        "alt": "Training truck on the Lane training ground",
+        "placeholder": "Photo slot, 4:3. Training truck in the cab view."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "4,900 PLN",
+          "recommended": false,
+          "features": ["Theory, 30 hours", "Practice, 80 hours", "Internal exam", "Help booking the WORD exam"]
+        },
+        {
+          "name": "Plus",
+          "price": "5,600 PLN",
+          "recommended": true,
+          "features": ["Everything in Standard", "10 extra hours of practice", "Mock exam in a truck"]
+        },
+        {
+          "name": "Intensive",
+          "price": "5,990 PLN",
+          "recommended": false,
+          "features": ["Intensive, 4 weeks", "Theory, 30 hours", "Practice, 80 hours"]
+        }
+      ]
+    },
+    {
+      "tab": "B+E",
+      "name": "Category B+E, car with trailer",
+      "minAge": "18 years, with category B",
+      "theoryHours": "10 h",
+      "practiceHours": "10 h",
+      "vehicle": "Car with a trailer",
+      "description": "Trailer training for drivers who already have category B. The course ends with a practical exam on a trailer.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-be.webp",
+        "alt": "Car with a trailer on the Lane training ground",
+        "placeholder": "Photo slot, 4:3. Car with a trailer on the training ground."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "1,890 PLN",
+          "recommended": false,
+          "features": ["10 hours of practice with a trailer", "Internal exam", "Help booking the WORD exam"]
+        },
+        {
+          "name": "Intensive",
+          "price": "2,390 PLN",
+          "recommended": true,
+          "features": ["Intensive, 2 weeks", "Everything in Standard", "2 extra hours on the trailer", "Exam simulation"]
+        }
+      ]
+    }
+  ]
+}

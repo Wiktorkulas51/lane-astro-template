@@ -1,0 +1,24 @@
+{
+  "title": "Prawko bez nerwów.",
+  "description": "Lekcje w Katowicach na aucie, na którym zdasz egzamin, ze stałym terminem startu i jasną ceną od pierwszego dnia.",
+  "primaryCta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Zobacz terminy",
+    "href": "#terminy"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "z 312 opinii"
+  },
+  "avatars": ["/assets/placeholders/avatar-neutral-1.webp", "/assets/placeholders/avatar-neutral-2.webp", "/assets/placeholders/avatar-neutral-3.webp"],
+  "chips": ["Jazdy od 6:00", "Auto jak na egzaminie", "Plac manewrowy w Katowicach"],
+  "image": {
+    "src": "/images/demo/hero-car.webp",
+    "alt": "Auto szkoleniowe Lane z tabliczką L na dachu",
+    "placeholder": "Miejsce na zdjęcie, 4:5. Auto szkoleniowe na placu manewrowym."
+  },
+  "imageNote": "Auto z manualną skrzynią, ten sam model co na egzaminie"
+}

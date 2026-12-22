@@ -1,0 +1,35 @@
+{
+  "seo": {
+    "title": "Kursy jazdy w Katowicach",
+    "description": "Kursy kategorii B, A, C i B+E w Katowicach. Pakiety z jasną ceną, stały termin startu i auto jak na egzaminie."
+  },
+  "label": "Kursy",
+  "heroImage": {
+    "alt": "Auta szkoleniowe ustawione na placu Lane"
+  },
+  "tagline": "Kursy",
+  "title": "Wybierz kategorię, potem pakiet.",
+  "lead": "Cztery kursy, jeden plan od teorii po egzamin. Każdy pakiet ma stałą cenę, więc znasz sumę przed pierwszą lekcją.",
+  "sections": [
+    {
+      "heading": "Kategoria B, samochód",
+      "body": "Najczęstsze prawo jazdy. 30 godzin teorii, 30 godzin praktyki, od 2 690 zł."
+    },
+    {
+      "heading": "Kategoria A, motocykl",
+      "body": "Najpierw nauka na placu, potem miasto. Ochraniacze w cenie, od 2 490 zł."
+    },
+    {
+      "heading": "Kategoria C, ciężarówka",
+      "body": "Dla osób od 21 lat. 30 godzin teorii i 80 godzin praktyki, od 4 900 zł."
+    },
+    {
+      "heading": "Kategoria B+E, przyczepa",
+      "body": "Krótki kurs dla osób z kategorią B. 10 godzin praktyki z przyczepą, od 1 890 zł."
+    }
+  ],
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  }
+}

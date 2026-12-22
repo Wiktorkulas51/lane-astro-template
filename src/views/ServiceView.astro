@@ -1,0 +1,54 @@
+---
+// Strona kursu (kategorii): grafitowy nagłówek z wielką literą kategorii i faktami,
+// opis kursu, harmonogram tydzień po tygodniu na odcinku drogi, cennik tej kategorii,
+// terminy i pytania. Kategoria strony staje się wybraną kategorią w pasku.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/lane/PageHead.astro';
+import ContentBlocks from '@components/lane/ContentBlocks.astro';
+import Schedule from '@components/lane/Schedule.astro';
+import Categories from '@components/lane/Categories.astro';
+import Departures from '@components/lane/Departures.astro';
+import Faq from '@components/lane/Faq.astro';
+import RoadStrip from '@components/lane/RoadStrip.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+const serviceViews = {
+  'service-one': { page: 'servicesServiceOnePage', tabs: ['B'], mark: 'B', force: 'b' },
+  'service-two': { page: 'servicesServiceTwoPage', tabs: ['A'], mark: 'A', force: 'a' },
+  'service-three': { page: 'servicesServiceThreePage', tabs: ['C', 'B+E'], mark: 'C', force: 'c' },
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const content = getContent(locale);
+const view = serviceViews[Astro.props.service];
+const { servicesPage, categories, faq } = content;
+const page = content[view.page];
+const t = useTranslations(locale);
+const category = categories.items.find((item) => item.tab === view.tabs[0]);
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <div data-cat-force={view.force} hidden></div>
+  <PageHead
+    title={page.title}
+    lead={page.lead}
+    crumbs={[{ label: servicesPage.label, href: routePath('services', locale) }, { label: page.label }]}
+    action={page.cta}
+    mark={view.mark}
+    facts={page.facts}
+  />
+  <ContentBlocks sections={page.sections} image={category?.image?.src ? { src: category.image.src, alt: category.image.alt } : undefined} />
+  {page.schedule && <Schedule title={page.schedule.title} items={page.schedule.items} />}
+  <RoadStrip above="paper" below="asphalt" />
+  <Categories only={[...view.tabs]} title={t('lane.packagesTitle')} description={categories.description} />
+  <RoadStrip above="asphalt" below="paper" reverse />
+  <Departures />
+  <Faq items={page.faq ?? faq.items} />
+</Layout>

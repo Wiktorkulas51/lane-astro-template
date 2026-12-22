@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Category B, car course in Katowice",
+    "description": "Category B course in Katowice: 30 hours of theory, 30 hours of practice, a fixed price and a clear weekly plan."
+  },
+  "label": "Category B",
+  "heroImage": {
+    "alt": "Training car on a Katowice street",
+    "note": "From 2,690 PLN"
+  },
+  "tagline": "Courses, category B",
+  "title": "Category B: a calm route to your first licence.",
+  "lead": "A car course for the most common licence. You get a clear weekly plan, a car like the exam one and a price that does not change.",
+  "sections": [
+    {
+      "heading": "Who it is for",
+      "body": "Young people from 17 with an accompanying driver, and adults who want to drive their own car."
+    },
+    {
+      "heading": "What is included",
+      "body": "30 hours of theory, 30 hours of practice, the internal exam and help booking the WORD exam. Packages add hours or the intensive mode."
+    },
+    {
+      "heading": "Clear price",
+      "body": "The package price is set before the course starts. You pay in one payment or in instalments written into the contract."
+    }
+  ],
+  "schedule": {
+    "title": "Week by week",
+    "items": [
+      { "title": "Week 1: sign-up", "body": "Contract, medical certificate, PKK profile and the first theory class." },
+      { "title": "Week 2: theory", "body": "Theory classes two evenings a week or at weekends, plus online practice tests." },
+      { "title": "Week 3: first drive", "body": "The first lesson on the training ground, with the basic controls and manoeuvres." },
+      { "title": "Weeks 4 and 5: city", "body": "Traffic, roundabouts and busy junctions, one or two lessons a week." },
+      { "title": "Week 6: internal exam", "body": "An exam under real conditions, with an honest answer about your readiness." },
+      { "title": "Week 7: WORD", "body": "Booking and the exam at WORD Katowice. Theory first, then practice." }
+    ]
+  },
+  "facts": [
+    { "label": "Minimum age", "value": "17 with an accompanying driver" },
+    { "label": "Hours", "value": "30 theory, 30 practice" },
+    { "label": "From", "value": "2,690 PLN" },
+    { "label": "Course time", "value": "6 to 8 weeks" }
+  ],
+  "faq": [
+    {
+      "question": "Can I start while still at school?",
+      "answer": "Yes, from 17 with an accompanying driver. A parent or guardian signs the consent during sign-up."
+    },
+    {
+      "question": "Can I change the mode later?",
+      "answer": "Yes, if a place is free in the mode you want. The price difference is agreed in writing before the change."
+    },
+    {
+      "question": "Where is the training ground?",
+      "answer": "Our training ground is in Katowice, with the head office and a branch in Ligota. We confirm the place when you book."
+    }
+  ],
+  "cta": {
+    "label": "Sign up",
+    "href": "/contact/"
+  }
+}

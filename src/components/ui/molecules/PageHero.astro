@@ -1,0 +1,361 @@
+---
+// Why: podstrony potrzebują jednego hero z H1, a nie nagłówka sekcji. Warianty pokrywają typowe potrzeby:
+// banner (klasyczny nagłówek podstrony ze zdjęciem w tle i okruszkami), shader (miękkie podstrony),
+// media (podstrona z mocnym zdjęciem obok tekstu) i compact (strony prawne i tekstowe).
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import Container from '@components/ui/layout/Container.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { localizeHref } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { breadcrumbs: breadcrumbsContent } = getContent(locale);
+
+type Crumb = { label: string; href?: string };
+type Action = { label: string; href: string };
+
+interface Props {
+  variant?: 'banner' | 'shader' | 'media' | 'compact';
+  title: string;
+  /** Krótka nazwa strony w okruszkach, np. „Usługi”. Domyślnie tytuł. */
+  pageLabel?: string;
+  description?: string;
+  breadcrumbs?: Crumb[];
+  primaryAction?: Action;
+  secondaryAction?: Action;
+  /** Wariant media: zdjęcie po prawej. Wariant banner: zdjęcie w tle. Bez zdjęcia pokazujemy opisany placeholder kadru. */
+  image?: { src?: string; alt: string };
+  imagePlaceholder?: string;
+  /** Krótka etykieta na zdjęciu, np. „Dojazd w 24 h”. */
+  imageNote?: string;
+  /** Kotwica sekcji pod hero, do której prowadzi wskaźnik przewijania w wariancie shader. */
+  nextSectionId?: string;
+}
+
+const {
+  variant = 'compact',
+  title,
+  pageLabel = title,
+  description,
+  breadcrumbs = [{ label: breadcrumbsContent.homeLabel, href: localizeHref('/', locale) }, { label: pageLabel }],
+  primaryAction,
+  secondaryAction,
+  image,
+  imagePlaceholder = 'Photo slot, 4:5. Person or finished work on the right side of the frame.',
+  imageNote,
+  nextSectionId,
+} = Astro.props;
+
+const onColor = variant === 'media' || variant === 'banner';
+---
+
+<section class:list={['page-hero', `page-hero--${variant}`]}>
+  <Container width={variant === 'compact' ? 'content' : 'frame'}>
+    <div class="page-hero__frame">
+      {variant === 'shader' && <div class="page-hero__shader" data-shader-backdrop aria-hidden="true" />}
+      {variant === 'banner' && (
+        <ImageSlot class="page-hero__backdrop" src={image?.src} alt={image?.alt ?? title} placeholder={imagePlaceholder} loading="eager" />
+      )}
+
+      <div class="page-hero__copy">
+        <nav class="page-hero__crumbs" aria-label={t('pageHero.breadcrumbs')}>
+          <ol>
+            {breadcrumbs.map((crumb, index) => (
+              <li>
+                {crumb.href && index < breadcrumbs.length - 1
+                  ? <a href={crumb.href}>{crumb.label}</a>
+                  : <span aria-current="page">{crumb.label}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div class="page-hero__text">
+          <Heading tag="h1" variant="hero" class="page-hero__title">{title}</Heading>
+          {description && <Text variant="lead" class="page-hero__lead">{description}</Text>}
+        </div>
+
+        {(primaryAction || secondaryAction) && (
+          <div class="page-hero__actions">
+            {primaryAction && (
+              <Button href={primaryAction.href} variant={onColor ? 'accent' : 'primary'} size="lg">{primaryAction.label}</Button>
+            )}
+            {secondaryAction && (
+              <Button href={secondaryAction.href} variant="outline" size="lg" class={onColor ? 'page-hero__outline-on-color' : ''}>{secondaryAction.label}</Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {variant === 'media' && (
+        <ImageSlot class="page-hero__media" src={image?.src} alt={image?.alt ?? title} placeholder={imagePlaceholder} loading="eager">
+          {imageNote && <p class="page-hero__note">{imageNote}</p>}
+        </ImageSlot>
+      )}
+
+      {variant === 'shader' && nextSectionId && (
+        <a class="page-hero__scroll" href={`#${nextSectionId}`} aria-label={t('pageHero.scrollToContent')}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" /></svg>
+        </a>
+      )}
+    </div>
+  </Container>
+</section>
+
+{variant === 'shader' && (
+  <script>
+    import '@/scripts/shader-backdrop';
+  </script>
+)}
+
+<style is:global>
+  .page-hero {
+    --page-hero-radius: 2rem;
+    --page-hero-inset: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    padding-top: calc(var(--site-header-height, 5.75rem) + 0.75rem);
+    padding-bottom: 0.5rem;
+  }
+
+  .page-hero__frame {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .page-hero__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--ui-text-on-light-subtle);
+  }
+  .page-hero__crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  /* Szewron rysowany ramką, żeby separator miał tę samą grubość kreski co reszta ikon. */
+  .page-hero__crumbs li + li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.5;
+  }
+  .page-hero__crumbs [aria-current] { font-weight: 600; }
+  .page-hero__crumbs a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .page-hero__crumbs a:hover { color: var(--ui-text-on-light); }
+
+  .page-hero__title { max-width: 18ch; }
+  .page-hero__lead { max-width: 52ch; }
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Shader: zaokrąglony kontener odsunięty od krawędzi, tekst na dole po lewej. */
+  .page-hero--shader .page-hero__frame {
+    min-height: clamp(26rem, 58vh, 36rem);
+    display: flex;
+    border-radius: var(--page-hero-radius);
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--color-brand-accent) 35%, transparent), transparent 60%),
+      radial-gradient(90% 80% at 10% 100%, color-mix(in oklab, var(--color-brand-primary) 25%, transparent), transparent 65%),
+      var(--color-brand-light);
+    --shader-color-1: var(--color-brand-light);
+    --shader-color-2: color-mix(in oklab, var(--color-brand-accent) 55%, var(--color-brand-light));
+    --shader-color-3: color-mix(in oklab, var(--color-brand-primary) 40%, var(--color-brand-light));
+    --shader-color-4: color-mix(in oklab, var(--color-brand-light) 85%, var(--color-brand-dark));
+  }
+  .page-hero__shader {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  /* Przyciemnienie od strony tekstu kieruje wzrok na tytuł i trzyma kontrast na jasnym shaderze. */
+  .page-hero--shader .page-hero__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, color-mix(in oklab, var(--color-brand-light) 78%, transparent) 0%, color-mix(in oklab, var(--color-brand-light) 40%, transparent) 45%, transparent 75%);
+    pointer-events: none;
+  }
+  .page-hero--shader .page-hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    width: 100%;
+    padding: var(--page-hero-inset) var(--frame-inset, var(--page-hero-inset));
+  }
+  .page-hero--shader .page-hero__text,
+  .page-hero--media .page-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .page-hero--shader .page-hero__text { margin-top: auto; }
+  .page-hero__scroll {
+    position: absolute;
+    right: var(--frame-inset, var(--page-hero-inset));
+    bottom: var(--page-hero-inset);
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--ui-radius-full);
+    background: color-mix(in oklab, var(--color-brand-light) 70%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-brand-dark) 12%, transparent);
+    color: var(--color-brand-dark);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .page-hero__scroll:hover { transform: translateY(3px); }
+  .page-hero__scroll svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Media: kolorowy box z tekstem obok boxa ze zdjęciem, oba zaokrąglone. */
+  .page-hero--media .page-hero__frame {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .page-hero--media .page-hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: var(--page-hero-inset);
+    padding-left: var(--frame-inset, var(--page-hero-inset));
+    border-radius: var(--page-hero-radius);
+    background: var(--ui-bg-accent);
+    color: var(--color-brand-light);
+  }
+  .page-hero--media .page-hero__crumbs ol,
+  .page-hero--media .page-hero__lead { color: color-mix(in oklab, var(--color-brand-light) 78%, transparent); }
+  .page-hero--media .page-hero__crumbs a:hover { color: var(--color-brand-light); }
+  .page-hero--media .page-hero__title { color: var(--color-brand-light); }
+  .page-hero__outline-on-color {
+    color: var(--color-brand-light);
+    border-color: color-mix(in oklab, var(--color-brand-light) 55%, transparent);
+  }
+  .page-hero__media {
+    min-height: 20rem;
+    border-radius: var(--page-hero-radius);
+  }
+  .page-hero__note {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    margin: 0;
+    padding: 0.7rem 1rem;
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-brand-light);
+    color: var(--ui-text-on-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--ui-elevation-soft);
+  }
+
+  /* Banner: klasyczny nagłówek podstrony. Zdjęcie wypełnia zaokrąglony kontener, a przyciemnienie od dołu trzyma kontrast tytułu. */
+  .page-hero--banner .page-hero__frame {
+    display: flex;
+    min-height: clamp(24rem, 52vh, 30rem);
+    border-radius: var(--page-hero-radius);
+    overflow: hidden;
+    background: var(--ui-bg-accent);
+    color: var(--color-brand-light);
+  }
+  .page-hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .page-hero--banner .page-hero__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, color-mix(in oklab, var(--color-brand-dark) 88%, transparent) 0%, color-mix(in oklab, var(--color-brand-dark) 55%, transparent) 45%, color-mix(in oklab, var(--color-brand-dark) 15%, transparent) 100%),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-brand-dark) 45%, transparent) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-hero--banner .page-hero__copy {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    row-gap: 1.5rem;
+    width: 100%;
+    padding: var(--page-hero-inset) var(--frame-inset, var(--page-hero-inset));
+  }
+  .page-hero--banner .page-hero__crumbs ol {
+    color: color-mix(in oklab, var(--color-brand-light) 80%, transparent);
+  }
+  .page-hero--banner .page-hero__crumbs a:hover { color: var(--color-brand-light); }
+  .page-hero--banner .page-hero__crumbs [aria-current] { color: var(--color-brand-accent); }
+  .page-hero--banner .page-hero__text {
+    display: grid;
+    gap: 1.25rem;
+    align-self: end;
+  }
+  .page-hero--banner .page-hero__title { color: var(--color-brand-light); text-wrap: balance; }
+  .page-hero--banner .page-hero__lead {
+    color: color-mix(in oklab, var(--color-brand-light) 84%, transparent);
+    text-wrap: pretty;
+  }
+
+  /* Compact: jasna karta z okruszkami, tytułem po lewej i opisem po prawej, na strony tekstowe bez zdjęcia. */
+  .page-hero--compact .page-hero__frame {
+    border-radius: var(--page-hero-radius);
+    background: var(--color-surface);
+    border: 1px solid color-mix(in oklab, var(--color-brand-dark) 6%, transparent);
+  }
+  .page-hero--compact .page-hero__copy {
+    display: grid;
+    gap: 2rem;
+    padding: var(--page-hero-inset);
+  }
+  .page-hero--compact .page-hero__crumbs [aria-current] { color: var(--color-brand-primary); }
+  .page-hero--compact .page-hero__text {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+
+  @media (min-width: 64rem) {
+    .page-hero--media .page-hero__frame {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      min-height: clamp(28rem, 60vh, 38rem);
+    }
+    .page-hero--compact .page-hero__text {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      column-gap: 4rem;
+    }
+    .page-hero--compact .page-hero__lead { align-self: end; }
+    .page-hero--banner .page-hero__copy {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      column-gap: 4rem;
+    }
+    .page-hero--banner .page-hero__crumbs { grid-column: 1 / -1; }
+    .page-hero--banner .page-hero__text { display: contents; }
+    .page-hero--banner .page-hero__title { grid-column: 1; grid-row: 2 / span 2; align-self: end; }
+    .page-hero--banner .page-hero__lead { grid-column: 2; grid-row: 2; align-self: end; }
+    .page-hero--banner .page-hero__actions { grid-column: 2; grid-row: 3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-hero__scroll { transition: none; }
+  }
+</style>

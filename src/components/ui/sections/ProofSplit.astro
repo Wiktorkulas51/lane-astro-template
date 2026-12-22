@@ -1,0 +1,90 @@
+---
+// Why: dowód zaufania w jednym miejscu: zdjęcie zespołu, krótki tekst i pas liczb z jednym wyróżnionym polem.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { proof } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="proof-split">
+      <ImageSlot class="proof-split__media" {...proof.image} />
+      <div class="proof-split__content">
+        <div class="proof-split__intro">
+          <Heading level={2} variant="section-title">{proof.title}</Heading>
+          <Text variant="lead">{proof.description}</Text>
+        </div>
+        <dl class="proof-split__stats">
+          {proof.stats.map((stat) => (
+            <div class="proof-split__stat">
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Container>
+</Section>
+
+<style is:global>
+  .proof-split {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+    align-items: center;
+  }
+  .proof-split__media {
+    min-height: 22rem;
+    border-radius: var(--ui-radius-xl);
+  }
+  .proof-split__content {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .proof-split__intro {
+    display: grid;
+    gap: 1rem;
+    max-width: 34rem;
+  }
+  .proof-split__stats {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--ui-elevation-soft);
+  }
+  .proof-split__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border-radius: var(--ui-radius-lg);
+  }
+  .proof-split__stat:first-child { background: var(--color-brand-accent); }
+  .proof-split__stat dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ui-text-on-light);
+  }
+  .proof-split__stat dt {
+    font-size: 0.9375rem;
+    color: var(--color-on-surface-variant);
+  }
+  .proof-split__stat:first-child dt { color: var(--color-on-tertiary-container); }
+  @media (min-width: 40rem) { .proof-split__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) {
+    .proof-split { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+    .proof-split__media { aspect-ratio: 4 / 5; min-height: 0; }
+  }
+</style>

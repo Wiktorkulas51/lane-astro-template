@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Lane Szkoła Jazdy, Katowice | Kategoria B, A, C i B+E",
+  "defaultDescription": "Nauka jazdy w Katowicach ze stałym terminem startu, jasną ceną i autem jak na egzaminie. Kategorie B, A, C i B+E.",
+  "defaultOgImage": "/og-lane.webp",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

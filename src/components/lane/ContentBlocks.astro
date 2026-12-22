@@ -1,0 +1,123 @@
+---
+// Bloki treści podstron (nagłówek i akapit) obok zdjęcia. Klasa content-rows i układ
+// „h2 + jeden akapit” są kontraktem testu src/quality/content-sections.test.ts.
+interface Props {
+  sections: { heading: string; body: string }[];
+  image?: { src: string; alt: string };
+  title?: string;
+  tone?: 'paper' | 'mist';
+}
+
+const { sections, image, title, tone = 'paper' } = Astro.props;
+---
+
+<section class:list={['lane-section', 'blocks', `blocks--${tone}`, image && 'blocks--image']} aria-label={title}>
+  <div class="lane-wrap blocks__grid">
+    {image && (
+      <figure class="blocks__image">
+        <img src={image.src} alt={image.alt} width="900" height="600" loading="lazy" decoding="async" />
+      </figure>
+    )}
+    <div class="blocks__body">
+      {title && <p class="lane-h3 blocks__title">{title}</p>}
+      <div class="content-rows blocks__rows">
+        {sections.map((section) => (
+          <div class="blocks__row">
+            <h2 class="blocks__heading">{section.heading}</h2>
+            <p class="blocks__text">{section.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blocks--mist {
+    background: var(--lane-mist);
+  }
+
+  .blocks__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .blocks__image {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--lane-radius-lg);
+    overflow: hidden;
+    background: var(--lane-mist);
+  }
+
+  .blocks__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .blocks__title {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Zeruje kartę, którą Lane nadaje klasie content-rows globalnie. */
+  .blocks__rows {
+    display: grid;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .blocks__row {
+    display: grid;
+    gap: 0.625rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--lane-mist-line);
+  }
+
+  .blocks__row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .blocks__heading {
+    margin: 0;
+    font: 700 clamp(1.25rem, 1.8vw, 1.5rem) / 1.2 var(--lane-font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .blocks__text {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--lane-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 64rem) {
+    .blocks--image .blocks__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .blocks__image {
+      position: sticky;
+      top: calc(var(--lane-bar-h) + 2rem);
+    }
+
+    .blocks:not(.blocks--image) .blocks__rows {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 2.5rem;
+    }
+
+    .blocks:not(.blocks--image) .blocks__row {
+      border-top: 1px solid var(--lane-mist-line);
+      padding-top: 1.5rem;
+    }
+  }
+</style>

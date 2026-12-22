@@ -1,0 +1,415 @@
+---
+// Formularz zapisu Lane. Bez checkboxa zgody: nad przyciskiem stoi informacja, że wysłanie
+// oznacza zgodę i zapoznanie się z polityką prywatności. Bez endpointu działa w trybie demo
+// i mówi wprost, że nic nie wysłał. Kategoria podąża za przełącznikiem w nawigacji.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LaneIcon from './LaneIcon.astro';
+
+interface Props {
+  tone?: 'light' | 'mist';
+  idPrefix?: string;
+}
+
+const { tone = 'light', idPrefix = 'lane-form' } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { formMessages: m, categories } = getContent(locale);
+const fields = m.defaultFields;
+const inputs = fields.filter((field) => field.type !== 'textarea');
+const areas = fields.filter((field) => field.type === 'textarea');
+const idOf = (tab: string) => (tab === 'B+E' ? 'be' : tab.toLowerCase());
+const order = ['A', 'B', 'C', 'B+E'];
+const cats = [...categories.items].sort((a, b) => order.indexOf(a.tab) - order.indexOf(b.tab));
+const modes = [t('lane.modeDay'), t('lane.modeEvening'), t('lane.modeWeekend'), t('lane.modeIntensive')];
+const id = (name: string) => `${idPrefix}-${name}`;
+---
+
+{/* data-astro-reload: otherwise ClientRouter POSTs the form before the validation handler can prevent it. */}
+<form
+  class:list={['lform', `lform--${tone}`]}
+  method="post"
+  action={m.endpoint || undefined}
+  novalidate
+  data-astro-reload
+  data-lane-form
+  data-endpoint={m.endpoint ?? ''}
+  data-msg-sending={m.submittingLabel}
+  data-msg-success={m.successMessage}
+  data-msg-error={m.errorMessage}
+  data-msg-network={m.networkError}
+  data-msg-demo={m.demoMessage ?? m.successMessage}
+  data-msg-required={t('lane.formRequired')}
+  data-msg-email={t('lane.formEmail')}
+>
+  <div class="lform__grid">
+    {inputs.map((field) => (
+      <div class="lform__field">
+        <label for={id(field.name)}>
+          {field.label}
+          {field.required ? <span class="lform__req" aria-hidden="true">*</span> : <span class="lform__opt">{t('lane.formOptional')}</span>}
+        </label>
+        <input
+          id={id(field.name)}
+          name={field.name}
+          type={field.type as 'text' | 'email' | 'tel'}
+          placeholder={field.placeholder}
+          autocomplete={field.autoComplete}
+          required={field.required}
+        />
+        <p class="lform__error" data-error-for={field.name}></p>
+      </div>
+    ))}
+
+    {m.serviceField && (
+      <div class="lform__field">
+        <label for={id('category')}>{m.serviceField.label}</label>
+        <div class="lform__select">
+          <select id={id('category')} name={m.serviceField.name} data-form-category>
+            {cats.map((cat) => (
+              <option value={cat.name} data-cat={idOf(cat.tab)} selected={cat.tab === 'B'}>{cat.name}</option>
+            ))}
+            <option value={m.serviceField.otherOption}>{m.serviceField.otherOption}</option>
+          </select>
+          <LaneIcon name="arrow-down" />
+        </div>
+      </div>
+    )}
+
+    <fieldset class="lform__field lform__field--wide lform__modes">
+      <legend>{t('lane.formMode')}</legend>
+      <div class="lform__mode-list">
+        {modes.map((mode, index) => (
+          <label class="lform__mode">
+            <input type="radio" name="mode" value={mode} checked={index === 0} />
+            <span>{mode}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    {areas.map((field) => (
+      <div class="lform__field lform__field--wide">
+        <label for={id(field.name)}>
+          {field.label}
+          {!field.required && <span class="lform__opt">{t('lane.formOptional')}</span>}
+        </label>
+        <textarea id={id(field.name)} name={field.name} rows={field.rows ?? 4} placeholder={field.placeholder} required={field.required}></textarea>
+      </div>
+    ))}
+  </div>
+
+  <p class="lform__privacy">
+    {t('lane.formPrivacy')} <a href={m.privacyHref}>{m.privacyLinkLabel}</a>.
+  </p>
+
+  <div class="lform__footer">
+    <button type="submit" class="lane-btn" data-form-submit>
+      <span>{m.submitLabel}</span>
+      <span class="lane-btn__dot"><LaneIcon name="arrow" /></span>
+    </button>
+    <p class="lform__status" role="status" aria-live="polite" data-form-status></p>
+  </div>
+</form>
+
+<script>
+  // Walidacja lokalna z komunikatem przy polu; bez endpointu formularz niczego nie wysyła.
+  const validate = (form: HTMLFormElement) => {
+    let firstInvalid: HTMLElement | null = null;
+    form.querySelectorAll<HTMLInputElement>('input[required], textarea[required]').forEach((field) => {
+      const error = form.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
+      const valid = field.checkValidity() && field.value.trim() !== '';
+      field.setAttribute('aria-invalid', String(!valid));
+      // Messages come from the page translations; the browser's own text follows the browser language, not the page.
+      const message = field.value.trim() === '' ? form.dataset.msgRequired : field.type === 'email' ? form.dataset.msgEmail : field.validationMessage;
+      if (error) error.textContent = valid ? '' : (message ?? field.validationMessage);
+      if (!valid && !firstInvalid) firstInvalid = field;
+    });
+    (firstInvalid as HTMLElement | null)?.focus();
+    return !firstInvalid;
+  };
+
+  document.addEventListener('submit', async (event) => {
+    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-lane-form]');
+    if (!form) return;
+    event.preventDefault();
+    if (!validate(form)) return;
+
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]');
+    const setStatus = (text: string, tone: 'info' | 'success' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.tone = tone;
+    };
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      setStatus(form.dataset.msgDemo ?? '', 'info');
+      return;
+    }
+
+    submit?.setAttribute('disabled', '');
+    setStatus(form.dataset.msgSending ?? '', 'info');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      setStatus(form.dataset.msgSuccess ?? '', 'success');
+    } catch (error) {
+      setStatus((error instanceof TypeError ? form.dataset.msgNetwork : form.dataset.msgError) ?? '', 'error');
+    } finally {
+      submit?.removeAttribute('disabled');
+    }
+  });
+
+  // Pole czyści błąd, gdy użytkownik je poprawi.
+  document.addEventListener('input', (event) => {
+    const field = event.target as HTMLInputElement;
+    if (!field.closest('[data-lane-form]') || field.getAttribute('aria-invalid') !== 'true') return;
+    if (field.checkValidity() && field.value.trim() !== '') {
+      field.setAttribute('aria-invalid', 'false');
+      const error = field.form?.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
+      if (error) error.textContent = '';
+    }
+  });
+
+  // Kategoria w formularzu podąża za przełącznikiem kategorii na stronie.
+  const syncCategory = (cat?: string) => {
+    const current = cat ?? document.documentElement.dataset.cat;
+    document.querySelectorAll<HTMLSelectElement>('[data-form-category]').forEach((select) => {
+      const option = select.querySelector<HTMLOptionElement>(`option[data-cat="${current}"]`);
+      if (option) select.value = option.value;
+    });
+  };
+  document.addEventListener('lane:category', (event) => syncCategory((event as CustomEvent<string>).detail));
+  document.addEventListener('astro:page-load', () => syncCategory());
+  syncCategory();
+</script>
+
+<style>
+  .lform {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .lform__grid {
+    display: grid;
+    gap: 1.125rem 1rem;
+  }
+
+  .lform__field {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .lform__field > label,
+  .lform__modes legend {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .lform__req {
+    color: var(--lane-go-ink);
+  }
+
+  .lform__opt {
+    margin-left: auto;
+    color: var(--lane-muted);
+    font-weight: 400;
+    font-size: 0.8125rem;
+  }
+
+  .lform input:not([type='radio']),
+  .lform select,
+  .lform textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.875rem 1rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--lane-radius);
+    background: var(--lane-mist);
+    color: var(--lane-ink);
+    font: 500 1rem/1.4 var(--lane-font-body);
+    transition: border-color 0.3s var(--lane-ease), background-color 0.3s var(--lane-ease);
+    appearance: none;
+  }
+
+  .lform--mist input:not([type='radio']),
+  .lform--mist select,
+  .lform--mist textarea {
+    background: var(--lane-paper);
+  }
+
+  .lform textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  .lform input::placeholder,
+  .lform textarea::placeholder {
+    color: var(--lane-muted);
+    opacity: 0.75;
+  }
+
+  .lform input:not([type='radio']):hover,
+  .lform select:hover,
+  .lform textarea:hover {
+    border-color: var(--lane-mist-line);
+  }
+
+  .lform input:not([type='radio']):focus-visible,
+  .lform select:focus-visible,
+  .lform textarea:focus-visible {
+    outline: none;
+    border-color: var(--lane-asphalt);
+    background: var(--lane-paper);
+  }
+
+  .lform [aria-invalid='true'] {
+    border-color: var(--lane-stop) !important;
+  }
+
+  .lform__error {
+    margin: 0;
+    color: var(--lane-stop);
+    font-size: 0.8125rem;
+  }
+
+  .lform__error:empty {
+    display: none;
+  }
+
+  .lform__select {
+    position: relative;
+  }
+
+  .lform__select select {
+    padding-right: 3rem;
+    cursor: pointer;
+  }
+
+  .lform__select :global(svg) {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: 1.125rem;
+    height: 1.125rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .lform__mode-list {
+    display: flex;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .lform__mode {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .lform__mode input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .lform__mode span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: 999px;
+    background: var(--lane-mist);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color 0.3s var(--lane-ease), color 0.3s var(--lane-ease);
+  }
+
+  .lform--mist .lform__mode span {
+    background: var(--lane-paper);
+  }
+
+  .lform__mode:hover span {
+    box-shadow: inset 0 0 0 1.5px var(--lane-mist-line);
+  }
+
+  .lform__mode input:checked + span {
+    background: var(--lane-asphalt);
+    color: var(--lane-on-dark);
+  }
+
+  .lform__mode input:focus-visible + span {
+    outline: 2px solid var(--lane-go);
+    outline-offset: 2px;
+  }
+
+  .lform__privacy {
+    margin: 0;
+    color: var(--lane-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .lform__privacy a {
+    color: var(--lane-ink);
+    text-underline-offset: 0.2em;
+  }
+
+  .lform__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .lform__status {
+    margin: 0;
+    max-width: 28rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .lform__status:empty {
+    display: none;
+  }
+
+  .lform__status[data-tone='info'] {
+    padding: 0.75rem 1rem;
+    border-radius: var(--lane-radius-sm);
+    background: var(--lane-go-soft);
+    color: var(--lane-go-ink);
+  }
+
+  @media (min-width: 40rem) {
+    .lform__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lform__field--wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lform input,
+    .lform select,
+    .lform textarea,
+    .lform__mode span {
+      transition: none;
+    }
+  }
+</style>

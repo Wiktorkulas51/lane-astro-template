@@ -1,0 +1,156 @@
+---
+// Why: klasyczny układ podstrony usługi z bocznym panelem. Lista usług pozwala przejść do
+// sąsiedniej usługi bez wracania do menu, a karta kontaktu trzyma telefon w zasięgu wzroku
+// przez całą lekturę, bo na tej podstronie klient zwykle już porównuje i decyduje.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { formatInternalLink } from '@utils/url';
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { services, company, cta } = getContent(locale);
+
+const currentPath = formatInternalLink(Astro.url.pathname);
+const telHref = `tel:${company.phone.replace(/[^\d+]/g, '')}`;
+---
+
+<aside class="service-sidebar">
+  <nav class="service-sidebar__panel" aria-label={t('serviceSidebar.navLabel')}>
+    <Heading level={2} variant="feature-title" class="service-sidebar__title">{t('serviceSidebar.title')}</Heading>
+    <ul class="service-sidebar__list">
+      {services.items.map((item) => {
+        const href = formatInternalLink(item.href);
+        const active = href === currentPath;
+        return (
+          <li>
+            <a href={href} class:list={['service-sidebar__link', active && 'is-active']} aria-current={active ? 'page' : undefined}>
+              <span>{item.title}</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <div class="service-sidebar__contact">
+    <Heading level={2} variant="feature-title" class="service-sidebar__contact-title">{t('serviceSidebar.contactTitle')}</Heading>
+    <Text variant="body" class="service-sidebar__contact-text">{t('serviceSidebar.contactText')}</Text>
+    <a href={telHref} class="service-sidebar__phone">{company.phone}</a>
+    <Button href={cta.cta.href} variant="accent" size="lg" full>{cta.cta.label}</Button>
+  </div>
+</aside>
+
+<style is:global>
+  .service-layout {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+  .service-layout__main {
+    display: grid;
+    gap: 1rem;
+  }
+  .service-layout__image {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--ui-radius-xl);
+  }
+  .service-sidebar {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .service-sidebar__panel {
+    padding: 0.5rem;
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--ui-elevation-soft);
+  }
+  .service-sidebar__title {
+    padding: 1.25rem 1rem 0.75rem;
+  }
+  .service-sidebar__list {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .service-sidebar__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1rem;
+    border-radius: var(--ui-radius-lg);
+    color: var(--ui-text-on-light);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .service-sidebar__link svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.45;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+  }
+  .service-sidebar__link:hover {
+    background: var(--color-brand-light);
+  }
+  .service-sidebar__link:hover svg {
+    opacity: 1;
+    transform: translateX(0.2rem);
+  }
+  .service-sidebar__link.is-active {
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+    font-weight: 650;
+  }
+  .service-sidebar__link.is-active svg {
+    stroke: var(--color-brand-accent);
+    opacity: 1;
+  }
+  .service-sidebar__contact {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-brand-dark);
+    color: color-mix(in oklab, var(--color-on-primary) 80%, transparent);
+  }
+  .service-sidebar__contact-title { color: var(--color-on-primary); }
+  .service-sidebar__contact-text { color: inherit; }
+  .service-sidebar__phone {
+    margin-block: 0.25rem 0.5rem;
+    color: var(--color-brand-accent);
+    font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .service-sidebar__phone:hover { text-decoration: underline; text-underline-offset: 6px; }
+  /* Domyślny hover accent wypełnia przycisk kolorem tła karty, więc przycisk by znikał. */
+  .service-sidebar__contact .ui-button-accent::after {
+    background: var(--color-on-primary);
+    border-radius: inherit;
+  }
+  .service-sidebar__contact .ui-button-accent:hover { color: var(--color-brand-dark); }
+  @media (min-width: 64rem) {
+    .service-layout { grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem); }
+    .service-sidebar {
+      position: sticky;
+      top: calc(var(--site-header-height, 5.75rem) + 1rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-sidebar__link svg { transition: none; }
+  }
+</style>

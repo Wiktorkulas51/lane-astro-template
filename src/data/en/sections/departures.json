@@ -1,0 +1,25 @@
+{
+  "title": "Next course start dates",
+  "description": "Pick a start date and a mode. Prices shown are starting prices. The final price depends on the package.",
+  "demoNote": "Start dates, seat counts and prices are indicative.",
+  "columns": {
+    "date": "Start",
+    "category": "Category",
+    "mode": "Mode",
+    "time": "Time",
+    "place": "Place",
+    "seats": "Free seats",
+    "price": "From"
+  },
+  "waitlistLabel": "Waiting list",
+  "items": [
+    { "date": "1 Mar 2027", "category": "B", "mode": "Daytime", "time": "8:00", "place": "Head office", "seats": 7, "price": "2,890 PLN" },
+    { "date": "8 Mar 2027", "category": "B", "mode": "Evening", "time": "17:30", "place": "Ligota branch", "seats": 4, "price": "2,690 PLN" },
+    { "date": "13 Mar 2027", "category": "A", "mode": "Weekend", "time": "9:00", "place": "Head office", "seats": 0, "price": "2,490 PLN" },
+    { "date": "15 Mar 2027", "category": "B+E", "mode": "Intensive, 2 weeks", "time": "8:00", "place": "Head office", "seats": 2, "price": "2,390 PLN" },
+    { "date": "22 Mar 2027", "category": "C", "mode": "Daytime", "time": "8:00", "place": "Ligota branch", "seats": 9, "price": "4,900 PLN" },
+    { "date": "5 Apr 2027", "category": "B", "mode": "Intensive, 3 weeks", "time": "8:00", "place": "Head office", "seats": 5, "price": "3,490 PLN" },
+    { "date": "10 Apr 2027", "category": "B", "mode": "Weekend", "time": "9:00", "place": "Ligota branch", "seats": 6, "price": "2,790 PLN" },
+    { "date": "19 Apr 2027", "category": "B", "mode": "Evening", "time": "17:30", "place": "Head office", "seats": 3, "price": "2,690 PLN" }
+  ]
+}

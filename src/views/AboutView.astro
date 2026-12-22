@@ -1,0 +1,28 @@
+---
+// O nas: historia i zasady szkoły obok zdjęcia sali, potem instruktorzy i opinie.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/lane/PageHead.astro';
+import ContentBlocks from '@components/lane/ContentBlocks.astro';
+import Instructors from '@components/lane/Instructors.astro';
+import RoadStrip from '@components/lane/RoadStrip.astro';
+import PassRate from '@components/lane/PassRate.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { aboutPage } = getContent(locale);
+---
+
+<Layout title={aboutPage.seo.title} description={aboutPage.seo.description} footerAbove="asphalt">
+  <PageHead
+    title={aboutPage.title}
+    lead={aboutPage.lead}
+    crumbs={[{ label: aboutPage.label }]}
+    action={aboutPage.cta}
+    image={{ src: '/images/demo/classroom-2.webp', alt: aboutPage.heroImage?.alt ?? '' }}
+  />
+  <ContentBlocks sections={aboutPage.sections} image={{ src: '/images/demo/classroom-1.webp', alt: aboutPage.heroImage?.alt ?? '' }} />
+  <Instructors />
+  <RoadStrip above="paper" below="asphalt" />
+  <PassRate />
+</Layout>

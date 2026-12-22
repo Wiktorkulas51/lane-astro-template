@@ -1,0 +1,35 @@
+---
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+interface Props {
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { tone = 'light', class: className } = Astro.props;
+const locale = getLocale(Astro);
+
+const logoFile = tone === 'light' ? 'logo-light.svg' : 'logo.svg';
+const logoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/brand/${logoFile}`;
+---
+
+<a href={routePath('home', locale)} class:list={['lane-logo', `lane-logo--${tone}`, className]} aria-label="Lane, home">
+  <img class="lane-logo__image" src={logoSrc} alt="" width="144" height="44" decoding="async" />
+</a>
+
+<style>
+  .lane-logo {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    text-decoration: none;
+  }
+
+  .lane-logo__image {
+    display: block;
+    width: 9rem;
+    height: auto;
+    flex: none;
+  }
+</style>

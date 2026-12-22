@@ -1,0 +1,98 @@
+/* Common navigation, mobile drawer and menu states.
+   Drawer animations: "kinetic deck" - layers slide in like a deck of cards,
+   links break up with stagger, hamburger morphs into X.
+   System: czysty CSS transitions + klasy is-open (bez GSAP). */
+
+@layer components {
+  :root {
+    --ui-nav-anim-dur: 460ms;
+    --ui-nav-anim-dur-fast: 240ms;
+    /* Easing z referencyjnej animacji (Gsap "main" 0.65, 0.01, 0.05, 0.99):
+       a decisive start and a long deceleration, the nature of a deck of cards*/
+    --ui-nav-anim-ease: cubic-bezier(0.65, 0.01, 0.05, 0.99);
+    /* Deck Layers (Curtain) Delays*/
+    --ui-nav-anim-lag: 80ms;
+    /* Base content delay: the curtains should close before the links go live,
+       as in the reference (arrival track <- panels <- content only)*/
+    --ui-nav-anim-content-lag: 300ms;
+    --ui-nav-anim-stagger: 45ms;
+  }
+
+  /* ─── Hamburger toggle ───────────────────────────────────────────── */
+
+  .ui-nav-menu-toggle {
+    position: relative;
+    z-index: 1010;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-xl);
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease;
+  }
+
+  .ui-nav-menu-toggle:hover {
+    background-color: color-mix(in oklab, currentColor 8%, transparent);
+  }
+
+  .ui-nav-menu-toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-brand-primary);
+  }
+
+  @media (min-width: 64rem) {
+    .ui-nav-menu-toggle {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  /* Bars: morph do X po otwarciu draweru (klasa is-open dodawana z JS) */
+  .ui-nav-menu-toggle__bar {
+    display: block;
+    width: 1.375rem;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 1px;
+    transition:
+      transform 340ms var(--ui-nav-anim-ease),
+      opacity 180ms linear,
+      translate 340ms var(--ui-nav-anim-ease);
+  }
+
+  @media (min-width: 64rem) {
+    .ui-nav-menu-toggle__bar {
+      width: 1.5rem;
+    }
+  }
+
+  .ui-nav-menu-toggle.is-open .ui-nav-menu-toggle__bar:nth-child(1) {
+    /* transition to middle bar: (2px bar + 5px gap) / 2 = 7px*/
+    translate: 0 7px;
+    transform: rotate(45deg);
+  }
+
+  .ui-nav-menu-toggle.is-open .ui-nav-menu-toggle__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .ui-nav-menu-toggle.is-open .ui-nav-menu-toggle__bar:nth-child(3) {
+    translate: 0 -7px;
+    transform: rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-nav-menu-toggle__bar {
+      transition: none;
+    }
+  }
+}

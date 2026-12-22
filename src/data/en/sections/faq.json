@@ -1,0 +1,38 @@
+{
+  "title": "Questions we hear most often",
+  "description": "Short answers. If yours is missing, write to us through the contact form.",
+  "items": [
+    {
+      "question": "How long does a course take?",
+      "answer": "Usually 6 to 10 weeks from sign-up to the WORD exam, depending on the mode you choose and how fast you pass the internal exam."
+    },
+    {
+      "question": "Can I pay in instalments?",
+      "answer": "Yes. Packages can be paid in two or three instalments, agreed in the contract before the first lesson."
+    },
+    {
+      "question": "Do extra driving lessons cost more?",
+      "answer": "Only if you ask for them. Extra hours are listed in the package, and any additional hour is billed at the rate written in the contract."
+    },
+    {
+      "question": "Will I learn in the car I take the exam in?",
+      "answer": "Yes. Our training cars are the same model, with the same equipment, as the car used at the WORD exam."
+    },
+    {
+      "question": "From what age can I start?",
+      "answer": "Category B from 17 with an accompanying driver, category A from 24 (from 20 after two years with A2), category C from 21. Each category page has the details."
+    },
+    {
+      "question": "What is the PKK and do I need it?",
+      "answer": "PKK is your driver profile in the national register. We open it during sign-up, and you need it before the WORD exam."
+    },
+    {
+      "question": "What if I do not pass the WORD exam?",
+      "answer": "You can retake it. We offer a short review before the next attempt, and the state fee is paid again for each new attempt."
+    },
+    {
+      "question": "Can you pick me up from home or school?",
+      "answer": "Yes, in Katowice, if the pickup point is within the area we cover. Ask when you sign up, and we will confirm the place."
+    }
+  ]
+}

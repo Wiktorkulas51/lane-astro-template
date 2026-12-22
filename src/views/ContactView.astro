@@ -1,0 +1,18 @@
+---
+// Kontakt: krótki nagłówek, formularz zapisu z kartą kontaktu i dwa bloki „co dalej”.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/lane/PageHead.astro';
+import ContactBlock from '@components/lane/ContactBlock.astro';
+import ContentBlocks from '@components/lane/ContentBlocks.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { contactPage, formMessages } = getContent(locale);
+---
+
+<Layout title={contactPage.seo.title} description={contactPage.seo.description} footerAbove="mist">
+  <PageHead title={contactPage.title} lead={contactPage.lead} crumbs={[{ label: contactPage.label }]} compact />
+  <ContactBlock title={formMessages.heading} lead={formMessages.intro} />
+  <ContentBlocks sections={contactPage.sections} tone="mist" />
+</Layout>

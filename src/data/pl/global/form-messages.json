@@ -1,0 +1,61 @@
+{
+  "submitLabel": "Wyślij zgłoszenie",
+  "submittingLabel": "Wysyłanie...",
+  "loadingTitle": "Wysyłamy Twoje zgłoszenie",
+  "loadingMessage": "Poczekaj chwilę, formularz jest właśnie wysyłany.",
+  "successTitle": "Zgłoszenie wysłane",
+  "errorTitle": "Nie udało się wysłać zgłoszenia",
+  "resetLabel": "Wyślij kolejne zgłoszenie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy. Oddzwonimy w ciągu jednego dnia roboczego.",
+  "errorMessage": "Coś poszło nie tak. Spróbuj ponownie później.",
+  "networkError": "Wystąpił błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+  "privacyNote": "Wysyłając formularz, akceptujesz politykę prywatności.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Zapisz się albo zadaj pytanie",
+  "intro": "Wybierz kategorię i napisz, jaki tryb Ci odpowiada. Oddzwaniamy w ciągu jednego dnia roboczego.",
+  "endpoint": "",
+  "demoMessage": "Dziękujemy za zgłoszenie. Formularz nie ma jeszcze podłączonego odbiorcy, więc nic nie zostało wysłane.",
+  "serviceField": {
+    "name": "service",
+    "label": "Kategoria",
+    "placeholder": "Wybierz kategorię",
+    "otherOption": "Jeszcze nie wiem"
+  },
+  "rodoConsent": "Wyrażam zgodę na przetwarzanie moich danych w celu udzielenia odpowiedzi na moje zapytanie, zgodnie z",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Jan Kowalski",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": false,
+      "placeholder": "jan.kowalski@gmail.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Wiadomość",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Np. mogę jeździć po 16:00, egzamin chcę zdać przed wakacjami.",
+      "rows": 5
+    }
+  ]
+}

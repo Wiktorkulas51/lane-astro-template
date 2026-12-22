@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Category A, motorcycle course in Katowice",
+    "description": "Category A motorcycle course in Katowice with protective gear included, 30 hours of theory and 30 hours of practice. From 24 years, or 20 with A2."
+  },
+  "label": "Category A",
+  "heroImage": {
+    "alt": "Training motorcycle on the Lane training ground",
+    "note": "From 2,490 PLN"
+  },
+  "tagline": "Courses, category A",
+  "title": "Category A: motorcycle training with protective gear.",
+  "lead": "Slow manoeuvres on the training ground first, then city streets, on bikes matched to your licence.",
+  "sections": [
+    {
+      "heading": "Who it is for",
+      "body": "Adults from 24, or from 20 after two years with A2, who want a motorcycle licence and a safe start."
+    },
+    {
+      "heading": "What is included",
+      "body": "30 hours of theory, 30 hours of practice, protective gear for lessons and the internal exam."
+    },
+    {
+      "heading": "Clear price",
+      "body": "The package price covers the protective gear for lessons and the first attempt at the internal exam."
+    }
+  ],
+  "schedule": {
+    "title": "Week by week",
+    "items": [
+      { "title": "Week 1: sign-up", "body": "Contract, medical certificate, PKK profile and gear fitting." },
+      { "title": "Week 2: theory", "body": "Theory classes and practice tests online." },
+      { "title": "Weeks 3 and 4: training ground", "body": "Balance, braking and slow manoeuvres on the training ground." },
+      { "title": "Week 5: city", "body": "Traffic lessons on quiet streets, then busier roads." },
+      { "title": "Week 6: exam", "body": "Internal exam, then the WORD booking and the exam." }
+    ]
+  },
+  "facts": [
+    { "label": "Minimum age", "value": "24 years, 20 with A2" },
+    { "label": "Hours", "value": "30 theory, 30 practice" },
+    { "label": "From", "value": "2,490 PLN" },
+    { "label": "Course time", "value": "6 to 8 weeks" }
+  ],
+  "faq": [
+    {
+      "question": "Do I need my own motorcycle?",
+      "answer": "No. Training motorcycles and protective gear are included in the course."
+    },
+    {
+      "question": "Can I only train in summer?",
+      "answer": "No, we run lessons all year. Lessons are booked for dry conditions, and the weather is part of the plan."
+    },
+    {
+      "question": "What if I am afraid of riding?",
+      "answer": "We start on the training ground at walking speed and move on only when you are ready."
+    }
+  ],
+  "cta": {
+    "label": "Sign up",
+    "href": "/contact/"
+  }
+}

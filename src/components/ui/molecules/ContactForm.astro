@@ -1,0 +1,347 @@
+---
+// Why: formularz czyta pola i komunikaty z form-messages.json, więc wdrożenie zmienia treść bez
+// dotykania znaczników. Wybór usługi to dostępny Select ze Starwind (klawiatura, ARIA, ukryte pole
+// formularza), ostylowany pod system szablonu, bo natywnej listy opcji nie da się ostylować.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import Input from '@components/ui/atoms/Input.astro';
+import Textarea from '@components/ui/atoms/Textarea.astro';
+import Label from '@components/ui/atoms/Label.astro';
+import { Select, SelectTrigger, SelectContent, SelectItem } from '@components/starwind/select';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+const { formMessages, services } = getContent(getLocale(Astro));
+
+const m = formMessages;
+const inputFields = m.defaultFields.filter((field) => field.type !== 'textarea');
+const textareaFields = m.defaultFields.filter((field) => field.type === 'textarea');
+const serviceField = m.serviceField;
+const serviceOptions = serviceField
+  ? [...services.items.map((item) => item.title), serviceField.otherOption]
+  : [];
+const fieldId = (name: string) => `contact-${name}`;
+---
+
+<form
+  class="contact-form"
+  method="post"
+  action={m.endpoint || undefined}
+  data-contact-form
+  data-endpoint={m.endpoint ?? ''}
+  data-msg-sending={m.submittingLabel}
+  data-msg-success={m.successMessage}
+  data-msg-error={m.errorMessage}
+  data-msg-network={m.networkError}
+  data-msg-demo={m.demoMessage ?? m.successMessage}
+>
+  <div class="contact-form__head">
+    <Heading level={2} variant="feature-title">{m.heading}</Heading>
+    {m.intro && <Text variant="body" class="contact-form__intro">{m.intro}</Text>}
+  </div>
+
+  <div class="contact-form__grid">
+    {inputFields.map((field) => (
+      <div class="contact-form__field">
+        <Label for={fieldId(field.name)}>{field.label}{field.required && <span class="contact-form__required" aria-hidden="true"> *</span>}</Label>
+        <Input
+          type={field.type as 'text' | 'email' | 'tel'}
+          id={fieldId(field.name)}
+          name={field.name}
+          placeholder={field.placeholder}
+          required={field.required}
+          autocomplete={field.autoComplete}
+        />
+      </div>
+    ))}
+
+    {serviceField && (
+      <div class="contact-form__field">
+        <span class="ui-form-label" id={`${fieldId(serviceField.name)}-label`}>{serviceField.label}</span>
+        <Select name={serviceField.name} class="contact-select">
+          <SelectTrigger
+            class="contact-select__trigger"
+            placeholder={serviceField.placeholder}
+            aria-labelledby={`${fieldId(serviceField.name)}-label`}
+          />
+          <SelectContent class="contact-select__content" alignItemWithTrigger={false} sideOffset={8}>
+            {serviceOptions.map((option) => (
+              <SelectItem value={option} class="contact-select__item">{option}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    )}
+
+    {textareaFields.map((field) => (
+      <div class="contact-form__field contact-form__field--wide">
+        <Label for={fieldId(field.name)}>{field.label}{field.required && <span class="contact-form__required" aria-hidden="true"> *</span>}</Label>
+        <Textarea id={fieldId(field.name)} name={field.name} placeholder={field.placeholder} rows={field.rows ?? 5} required={field.required} />
+      </div>
+    ))}
+  </div>
+
+  <label class="contact-form__consent">
+    <input type="checkbox" name="consent" required class="contact-form__checkbox" />
+    <svg class="contact-form__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>
+    <span>{m.rodoConsent} <a href={formatInternalLink(m.privacyHref)}>{m.privacyLinkLabel}</a>.</span>
+  </label>
+
+  <div class="contact-form__footer">
+    <Button type="submit" variant="primary" size="lg" data-contact-submit>{m.submitLabel}</Button>
+    <p class="contact-form__status" role="status" aria-live="polite" data-contact-status></p>
+  </div>
+</form>
+
+<script>
+  // Dlaczego: przy pustym endpoint formularz działa w trybie demo i mówi wprost, że nic nie wysłał,
+  // zamiast udawać sukces. Z endpointem wysyła FormData przez fetch i pokazuje wynik bez przeładowania.
+  document.addEventListener('submit', async (event) => {
+    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-contact-form]');
+    if (!form) return;
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const status = form.querySelector<HTMLElement>('[data-contact-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-contact-submit]');
+    const setStatus = (text: string, tone: 'info' | 'success' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.tone = tone;
+    };
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      setStatus(form.dataset.msgDemo ?? '', 'info');
+      return;
+    }
+
+    submit?.setAttribute('disabled', '');
+    setStatus(form.dataset.msgSending ?? '', 'info');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      setStatus(form.dataset.msgSuccess ?? '', 'success');
+    } catch (error) {
+      setStatus((error instanceof TypeError ? form.dataset.msgNetwork : form.dataset.msgError) ?? '', 'error');
+    } finally {
+      submit?.removeAttribute('disabled');
+    }
+  });
+</script>
+
+<style is:global>
+  .contact-form {
+    display: grid;
+    gap: 1.75rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--ui-elevation-soft);
+  }
+  .contact-form__head {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .contact-form__intro { color: var(--ui-text-on-light-subtle); }
+  .contact-form__grid {
+    display: grid;
+    gap: 1.25rem 1rem;
+  }
+  .contact-form__field {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .contact-form .ui-form-label {
+    margin: 0;
+    color: var(--ui-text-on-light);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .contact-form__required { color: var(--color-brand-primary); }
+
+  /* Jedna rodzina pól: input, textarea i trigger selecta mają tę samą wysokość, tło i stan fokusu. */
+  .contact-form .ui-form-input,
+  .contact-form .ui-form-textarea,
+  .contact-form .contact-select__trigger {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.125rem;
+    border: 1px solid color-mix(in oklab, var(--color-brand-dark) 10%, transparent);
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-brand-light);
+    color: var(--ui-text-on-light);
+    font-size: 1rem;
+    box-shadow: none;
+    transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+  }
+  .contact-form .ui-form-textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+  .contact-form .ui-form-input::placeholder,
+  .contact-form .ui-form-textarea::placeholder {
+    color: color-mix(in oklab, var(--color-brand-dark) 40%, transparent);
+  }
+  .contact-form .ui-form-input:hover,
+  .contact-form .ui-form-textarea:hover,
+  .contact-form .contact-select__trigger:hover {
+    border-color: color-mix(in oklab, var(--color-brand-dark) 22%, transparent);
+  }
+  .contact-form .ui-form-input:focus,
+  .contact-form .ui-form-textarea:focus,
+  .contact-form .contact-select__trigger:focus-visible,
+  .contact-form .contact-select__trigger[data-popup-open],
+  .contact-form .contact-select__trigger[aria-expanded='true'] {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-brand-accent) 45%, transparent);
+  }
+
+  .contact-select { width: 100%; }
+  .contact-form .contact-select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: auto;
+    text-align: left;
+    cursor: pointer;
+  }
+  .contact-form .contact-select__trigger[data-placeholder] [data-slot='select-value'] {
+    color: color-mix(in oklab, var(--color-brand-dark) 40%, transparent);
+  }
+  .contact-form .contact-select__trigger [data-slot='select-icon'] {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--ui-radius-full);
+    background: var(--color-surface);
+    color: var(--color-brand-primary);
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+  }
+  .contact-form .contact-select__trigger[data-popup-open] [data-slot='select-icon'],
+  .contact-form .contact-select__trigger[aria-expanded='true'] [data-slot='select-icon'] {
+    transform: rotate(180deg);
+    background: var(--color-brand-accent);
+    color: var(--color-brand-dark);
+  }
+
+  /* Lista renderuje się w portalu poza formularzem, więc style są zakotwiczone na własnej klasie. */
+  .contact-select__content {
+    padding: 0.375rem;
+    border: 1px solid color-mix(in oklab, var(--color-brand-dark) 8%, transparent);
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-surface);
+    color: var(--ui-text-on-light);
+    box-shadow: 0 1.25rem 2.5rem -1rem color-mix(in oklab, var(--color-brand-dark) 30%, transparent);
+  }
+  .contact-select__content,
+  .contact-select__content * { outline: none; }
+  .contact-select__content [data-slot='select-list'] { padding: 0; }
+  .contact-select__item.contact-select__item {
+    min-height: 2.875rem;
+    padding: 0.625rem 2.5rem 0.625rem 0.875rem;
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    box-shadow: none;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .contact-select__item.contact-select__item[data-highlighted] {
+    background: var(--color-brand-light);
+    color: var(--ui-text-on-light);
+  }
+  .contact-select__item.contact-select__item[data-selected],
+  .contact-select__item.contact-select__item[aria-selected='true'] {
+    color: var(--color-brand-primary);
+    font-weight: 650;
+  }
+  .contact-select__item [data-slot='select-item-indicator'] {
+    right: 0.875rem;
+    color: var(--color-brand-primary);
+  }
+
+  .contact-form__consent {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.375rem 1fr;
+    align-items: start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ui-text-on-light-subtle);
+    cursor: pointer;
+  }
+  .contact-form__consent a {
+    color: var(--ui-text-on-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .contact-form__checkbox {
+    grid-column: 1;
+    grid-row: 1;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0;
+    border: 1px solid color-mix(in oklab, var(--color-brand-dark) 22%, transparent);
+    border-radius: var(--ui-radius-sm);
+    background: var(--color-brand-light);
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+  .contact-form__checkbox:checked {
+    border-color: var(--color-brand-primary);
+    background: var(--color-brand-primary);
+  }
+  .contact-form__checkbox:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-brand-accent) 45%, transparent);
+  }
+  .contact-form__check {
+    grid-column: 1;
+    grid-row: 1;
+    width: 1.375rem;
+    height: 1.375rem;
+    padding: 0.2rem;
+    stroke: var(--color-brand-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+  .contact-form__checkbox:checked + .contact-form__check { opacity: 1; }
+
+  .contact-form__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .contact-form__status {
+    margin: 0;
+    max-width: 48ch;
+    font-size: 0.9375rem;
+    color: var(--ui-text-on-light-subtle);
+  }
+  .contact-form__status:empty { display: none; }
+  .contact-form__status[data-tone='success'] { color: var(--color-brand-primary); font-weight: 600; }
+  .contact-form__status[data-tone='error'] { color: var(--color-error, var(--ui-text-on-light)); font-weight: 600; }
+
+  @media (min-width: 40rem) {
+    .contact-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-form__field--wide { grid-column: 1 / -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form .contact-select__trigger [data-slot='select-icon'] { transition: none; }
+  }
+</style>

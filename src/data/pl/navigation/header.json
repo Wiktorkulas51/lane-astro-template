@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "label": "Kursy",
+      "href": "/courses/",
+      "children": [
+        { "label": "Kategoria B", "href": "/courses/category-b/" },
+        { "label": "Kategoria A", "href": "/courses/category-a/" },
+        { "label": "Kategoria C i B+E", "href": "/courses/category-c-be/" }
+      ]
+    },
+    { "label": "Zdawalność", "href": "/pass-rates/" },
+    { "label": "O nas", "href": "/about/" },
+    { "label": "Kontakt", "href": "/contact/" }
+  ],
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/",
+    "hoverLabel": "Wybierz termin"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu nawigacji",
+    "menuClose": "Zamknij menu nawigacji",
+    "menuExpand": "Rozwiń podmenu",
+    "navMain": "Główna nawigacja",
+    "drawer": "Menu nawigacji",
+    "language": "Język"
+  }
+}

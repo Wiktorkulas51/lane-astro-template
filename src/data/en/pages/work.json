@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Pass rates and graduates in Katowice",
+    "description": "Pass rates and graduate numbers for Lane Driving School in Katowice, compared with the WORD Katowice average. First attempts only."
+  },
+  "label": "Pass rates",
+  "heroImage": {
+    "alt": "Students in the Lane theory classroom"
+  },
+  "tagline": "Pass rates and graduates",
+  "title": "Last year's results, without the gloss.",
+  "lead": "We publish first-attempt results and compare them with the WORD Katowice average.",
+  "sections": [
+    {
+      "heading": "First attempt",
+      "body": "Practical exam for category B: 68% of our students passed on the first attempt, against 39% on average at WORD Katowice."
+    },
+    {
+      "heading": "Graduates",
+      "body": "412 students finished a course with us in 2025. Some took the exam later, so the pass rate counts first attempts only."
+    },
+    {
+      "heading": "How we count",
+      "body": "We count students who finished the internal exam and sat the WORD exam within 90 days. Students who never booked the exam are not counted."
+    }
+  ],
+  "cta": {
+    "label": "Sign up",
+    "href": "/contact/"
+  }
+}

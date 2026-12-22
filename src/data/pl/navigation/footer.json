@@ -1,0 +1,61 @@
+{
+  "about": "Szkoła jazdy Lane w Katowicach od 2009 roku. Spokojne lekcje na aucie jak na egzaminie.",
+  "contactTitle": "Kontakt",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Stworzone przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Kursy",
+      "links": [
+        { "label": "Kategoria B", "href": "/courses/category-b/" },
+        { "label": "Kategoria A", "href": "/courses/category-a/" },
+        { "label": "Kategoria C i B+E", "href": "/courses/category-c-be/" }
+      ]
+    },
+    {
+      "title": "Szkoła",
+      "links": [
+        { "label": "O nas", "href": "/about/" },
+        { "label": "Zdawalność", "href": "/pass-rates/" },
+        { "label": "Kontakt", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+        { "label": "Regulamin", "href": "/terms/" },
+        { "label": "Polityka cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+    { "label": "Regulamin", "href": "/terms/" },
+    { "label": "Polityka cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Bądź z nami w kontakcie",
+    "description": "Wiadomości o zdawalności i nowych terminach, kilka razy w roku.",
+    "placeholder": "Twój adres e-mail",
+    "consent": "Akceptuję politykę prywatności."
+  },
+  "promo": {
+    "tagline": "Najbliższy start",
+    "title": "Zapisz się na kurs",
+    "description": "Wybierz termin startu, a oddzwonimy w ciągu jednego dnia roboczego.",
+    "ctaLabel": "Zapisz się",
+    "ctaHref": "/contact/",
+    "imageSrc": "/assets/placeholders/image-landscape.svg",
+    "imageAlt": "Auto szkoleniowe Lane na placu manewrowym"
+  }
+}

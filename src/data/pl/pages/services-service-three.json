@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Kategoria C i B+E, kursy w Katowicach",
+    "description": "Kursy kategorii C (ciężarówka) i B+E (przyczepa) w Katowicach ze stałą ceną, jasnym planem i egzaminem w WORD Katowice."
+  },
+  "label": "Kategoria C i B+E",
+  "heroImage": {
+    "alt": "Ciężarówka szkoleniowa i auto z przyczepą",
+    "note": "C od 4 900 zł, B+E od 1 890 zł"
+  },
+  "tagline": "Kursy, C i B+E",
+  "title": "Kategoria C i B+E: ciężarówki i auta z przyczepą.",
+  "lead": "Dwa kursy dla cięższych pojazdów. C to ciężarówki, B+E dodaje przyczepę do kategorii B.",
+  "sections": [
+    {
+      "heading": "Kategoria C",
+      "body": "Dla osób od 21 lat. 30 godzin teorii i 80 godzin praktyki, w ciężarówce na placu i w mieście."
+    },
+    {
+      "heading": "Kategoria B+E",
+      "body": "Dla osób z kategorią B od 18 lat. 10 godzin teorii, 10 godzin praktyki z przyczepą i egzamin praktyczny z przyczepą."
+    },
+    {
+      "heading": "Jasna cena",
+      "body": "Cena każdego pakietu jest ustalona przed startem kursu. Badanie lekarskie i opłaty WORD są podane osobno."
+    }
+  ],
+  "schedule": {
+    "title": "Kategoria C, tydzień po tygodniu",
+    "items": [
+      { "title": "Tydzień 1: zapis", "body": "Umowa, badanie lekarskie do kategorii C i profil PKK." },
+      { "title": "Tydzień 2: teoria", "body": "Zajęcia teoretyczne i testy próbne online dla kategorii C." },
+      { "title": "Tydzień 3: pierwsza jazda", "body": "Pierwsza lekcja w ciężarówce na placu manewrowym." },
+      { "title": "Tygodnie 4 do 6: miasto", "body": "Lekcje na drogach miejskich z ciężkim pojazdem, raz lub dwa razy w tygodniu." },
+      { "title": "Tydzień 7: egzamin wewnętrzny", "body": "Egzamin w warunkach egzaminacyjnych, potem zapis do WORD." },
+      { "title": "Tydzień 8: WORD", "body": "Egzamin praktyczny w WORD Katowice." }
+    ]
+  },
+  "facts": [
+    { "label": "Wiek minimalny", "value": "21 lat dla C, 18 lat dla B+E" },
+    { "label": "Godziny", "value": "C: 30 teorii, 80 praktyki. B+E: 10 teorii, 10 praktyki" },
+    { "label": "Cena od", "value": "4 900 zł dla C, 1 890 zł dla B+E" },
+    { "label": "Czas kursu", "value": "C: 8 do 10 tygodni. B+E: 2 do 3 tygodni" }
+  ],
+  "faq": [
+    {
+      "question": "Czy mogę zrobić B+E bez kategorii B?",
+      "answer": "Nie. B+E dodaje się do kategorii B, więc najpierw potrzebujesz prawa jazdy kategorii B."
+    },
+    {
+      "question": "Czy do kategorii C potrzebne jest badanie lekarskie?",
+      "answer": "Tak. Wymagane jest orzeczenie lekarskie do cięższego pojazdu, a pomagamy je zarezerwować."
+    },
+    {
+      "question": "Jak długo trwa B+E?",
+      "answer": "Zwykle 2 do 3 tygodnie, zależnie od tego, czy wybierzesz pakiet standardowy, czy intensywny."
+    }
+  ],
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  }
+}

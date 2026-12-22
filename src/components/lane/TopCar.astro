@@ -1,0 +1,61 @@
+---
+// DEC-03: auto szkoleniowe widziane z góry, przodem w dół (jedzie w dół strony).
+// Rysowane pod projekt; tablica L na dachu w kolorze marki jak w logo.
+---
+
+<svg class="top-car" viewBox="0 0 64 124" aria-hidden="true" focusable="false">
+  <rect x="2" y="20" width="6" height="20" rx="2.5" class="top-car__tyre" />
+  <rect x="56" y="20" width="6" height="20" rx="2.5" class="top-car__tyre" />
+  <rect x="2" y="84" width="6" height="20" rx="2.5" class="top-car__tyre" />
+  <rect x="56" y="84" width="6" height="20" rx="2.5" class="top-car__tyre" />
+  <rect x="6" y="4" width="52" height="116" rx="17" class="top-car__body" />
+  <rect x="1.5" y="74" width="7" height="5" rx="2" class="top-car__body" />
+  <rect x="55.5" y="74" width="7" height="5" rx="2" class="top-car__body" />
+  <path d="M14 14h36a3 3 0 0 1 3 3.4l-1.4 9.6H12.4L11 17.4A3 3 0 0 1 14 14Z" class="top-car__glass" />
+  <rect x="12.5" y="30" width="39" height="42" rx="6" class="top-car__roof" />
+  <rect x="24" y="43" width="16" height="16" rx="3" class="top-car__plate" />
+  <path d="M29 46.5v9h6" class="top-car__l" />
+  <path d="M12 76h40l3.5 16.5a3 3 0 0 1-3 3.5H11.5a3 3 0 0 1-3-3.5L12 76Z" class="top-car__glass" />
+  <rect x="11" y="112" width="10" height="4" rx="2" class="top-car__light" />
+  <rect x="43" y="112" width="10" height="4" rx="2" class="top-car__light" />
+</svg>
+
+<style>
+  .top-car {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0.5rem 0.75rem rgb(0 0 0 / 0.45));
+  }
+
+  .top-car__tyre {
+    fill: var(--lane-asphalt);
+  }
+
+  .top-car__body {
+    fill: var(--lane-marking);
+  }
+
+  .top-car__roof {
+    fill: var(--lane-mist-line);
+  }
+
+  .top-car__glass {
+    fill: var(--lane-asphalt-3);
+  }
+
+  .top-car__plate {
+    fill: var(--lane-go);
+  }
+
+  .top-car__l {
+    fill: none;
+    stroke: var(--lane-asphalt);
+    stroke-width: 3;
+    stroke-linecap: square;
+  }
+
+  .top-car__light {
+    fill: var(--lane-paper);
+  }
+</style>

@@ -1,0 +1,228 @@
+---
+// Harmonogram kursu na stronie kategorii: odcinek drogi tydzień po tygodniu.
+// Na desktopie droga biegnie poziomo, a tygodnie stoją pod nią; na telefonie pionowo.
+import LaneIcon from './LaneIcon.astro';
+import TopCar from './TopCar.astro';
+import { noOrphans } from '@utils/typography';
+
+interface Props {
+  title: string;
+  items: { title: string; body: string }[];
+  lead?: string;
+}
+
+const { title, items, lead } = Astro.props;
+---
+
+<section class="lane-section sched" aria-labelledby="sched-title">
+  <div class="lane-wrap">
+    <div class="sched__head">
+      <h2 id="sched-title" class="lane-h2">{noOrphans(title)}</h2>
+      {lead && <p class="lane-lead lane-muted">{lead}</p>}
+    </div>
+    <div class="sched__track" style={`--count: ${items.length}`}>
+      <div class="sched__road" aria-hidden="true">
+        <span class="sched__center"></span>
+        <span class="sched__car"><TopCar /></span>
+        <span class="sched__finish"><LaneIcon name="sign-finish" /></span>
+      </div>
+      <ol class="sched__list">
+        {items.map((item, index) => (
+          <li class="sched__item">
+            <span class="sched__pin" aria-hidden="true"><span class="lane-num">{index + 1}</span></span>
+            <h3 class="sched__title">{item.title}</h3>
+            <p>{noOrphans(item.body)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sched__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .sched__head .lane-h2 {
+    max-width: 14ch;
+  }
+
+  .sched__track {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .sched__road {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: 1rem;
+    background: var(--lane-asphalt);
+  }
+
+  .sched__center {
+    position: absolute;
+    top: 3.5rem;
+    bottom: 3rem;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    background: repeating-linear-gradient(180deg, var(--lane-marking) 0 1.75rem, transparent 1.75rem 3rem);
+  }
+
+  /* Na telefonie auto zasłaniałoby pierwszy tydzień, więc pojawia się dopiero na poziomej drodze. */
+  .sched__car {
+    display: none;
+    position: absolute;
+    top: 0.75rem;
+    left: 50%;
+    width: 1.5rem;
+    margin-left: -0.75rem;
+    transform: rotate(180deg);
+  }
+
+  .sched__finish {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: -0.75rem;
+    color: var(--lane-go);
+  }
+
+  .sched__finish :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sched__list {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0.75rem 0;
+    list-style: none;
+  }
+
+  .sched__item {
+    position: relative;
+  }
+
+  .sched__pin {
+    position: absolute;
+    top: -0.125rem;
+    left: calc(-1.25rem - 1.75rem - 1rem);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--lane-paper);
+    color: var(--lane-ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px var(--lane-asphalt);
+  }
+
+  .sched__item:last-child .sched__pin {
+    background: var(--lane-go);
+  }
+
+  .sched__title {
+    margin: 0 0 0.5rem;
+    font: 700 1.125rem/1.25 var(--lane-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .sched__item p {
+    margin: 0;
+    color: var(--lane-muted);
+    line-height: 1.6;
+  }
+
+  /* Desktop: droga poziomo przez całą szerokość, tygodnie w kolumnach pod nią. */
+  @media (min-width: 64rem) {
+    .sched__head {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    .sched__track {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      row-gap: 0;
+    }
+
+    .sched__road {
+      grid-row: 1;
+      height: 5rem;
+      border-radius: 1.25rem;
+    }
+
+    .sched__center {
+      top: 50%;
+      bottom: auto;
+      left: 4.5rem;
+      right: 4rem;
+      width: auto;
+      height: 3px;
+      margin: -1.5px 0 0;
+      background: repeating-linear-gradient(90deg, var(--lane-marking) 0 2.5rem, transparent 2.5rem 4.25rem);
+    }
+
+    .sched__car {
+      display: block;
+      top: 50%;
+      left: 1.25rem;
+      width: 1.75rem;
+      margin: 0;
+      transform: translateY(-50%) rotate(-90deg);
+    }
+
+    .sched__finish {
+      top: 50%;
+      bottom: auto;
+      left: auto;
+      right: 1.25rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      margin: -0.875rem 0 0;
+    }
+
+    .sched__list {
+      grid-column: 1;
+      grid-row: 2;
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+      gap: 1.75rem;
+      padding: 0;
+    }
+
+    .sched__item {
+      padding-top: 2.75rem;
+    }
+
+    /* Pinezka stoi na krawędzi drogi, nad swoim tygodniem. */
+    .sched__pin {
+      top: -1rem;
+      left: 0;
+    }
+
+    .sched__item::before {
+      content: '';
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      width: 1px;
+      height: 1.25rem;
+      background: var(--lane-mist-line);
+    }
+  }
+</style>

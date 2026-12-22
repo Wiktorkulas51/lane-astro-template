@@ -1,0 +1,48 @@
+{
+  "title": "Trasa do prawka",
+  "description": "Sześć przystanków od zapisu do egzaminu w WORD Katowice. Przy każdym podajemy czas i koszt.",
+  "summary": {
+    "timeLabel": "Łączny czas",
+    "time": "6 do 10 tygodni",
+    "costLabel": "Koszt orientacyjny",
+    "cost": "od 2 690 zł za pakiet B, plus badanie lekarskie i opłaty WORD"
+  },
+  "steps": [
+    {
+      "title": "Zapis i badanie lekarskie",
+      "description": "Podpisujesz umowę, robisz badanie lekarskie i zakładasz profil kierowcy (PKK) w centralnej ewidencji.",
+      "time": "1 dzień",
+      "cost": "200 zł badanie lekarskie"
+    },
+    {
+      "title": "Teoria, 30 godzin",
+      "description": "Zajęcia w sali i testy próbne online, aż zaczniesz pewnie zdawać próbne egzaminy.",
+      "time": "2 do 3 tygodni",
+      "cost": "w cenie kursu"
+    },
+    {
+      "title": "Pierwsza jazda",
+      "description": "Pierwsza lekcja na placu manewrowym, w aucie, na którym zdasz egzamin.",
+      "time": "1 dzień",
+      "cost": "w cenie kursu"
+    },
+    {
+      "title": "Jazdy po mieście",
+      "description": "Ruch, ronda i trasy, które spotkasz na egzaminie.",
+      "time": "4 do 6 tygodni",
+      "cost": "w cenie kursu"
+    },
+    {
+      "title": "Egzamin wewnętrzny",
+      "description": "Sprawdzamy Cię w warunkach egzaminacyjnych i uczciwie mówimy, kiedy jesteś gotowy.",
+      "time": "1 dzień",
+      "cost": "w cenie kursu"
+    },
+    {
+      "title": "Egzamin w WORD Katowice",
+      "description": "Najpierw teoria, potem praktyka. Opłaty państwowe płacisz bezpośrednio w WORD.",
+      "time": "zależnie od terminu WORD",
+      "cost": "opłata WORD 50 zł teoria, 200 zł praktyka"
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+---
+// Why: menu mobilne to zaprojektowany ekran, a nie lista na pustym tle: karta odsunięta od krawędzi,
+// duże linki, rozwijane usługi oraz telefon i CTA zawsze widoczne na dole.
+// Wygląd jest celowo prosty i oparty na tokenach, żeby szablon mógł go przestylować w jednym miejscu
+// (zmienne --drawer-* poniżej).
+import { getContent } from "@data";
+import { getLocale } from "@/i18n/config";
+import { routePath } from "@/i18n/routes";
+import { useTranslations } from "@/i18n/ui";
+import Logo from "@components/ui/atoms/Logo.astro";
+import Button from "@components/ui/atoms/Button.astro";
+import LanguageSwitcher from "@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro";
+import { formatInternalLink } from "@utils/url";
+
+interface Props {
+	drawerMode?: "mobile" | "all";
+}
+
+const { drawerMode = "mobile" } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const homeHref = routePath("home", locale);
+const { header: headerData, company, services } = getContent(locale);
+
+type MenuItem = {
+	label: string;
+	href: string;
+	children?: { label: string; href: string }[];
+};
+
+const menu = headerData.items as MenuItem[];
+const phoneHref = `tel:${company.phone.replace(/\s/g, "")}`;
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+	href === homeHref ? currentPath === homeHref : currentPath.startsWith(formatInternalLink(href));
+---
+
+<div id="site-nav-drawer" class:list={["ui-drawer", drawerMode === "mobile" && "lg:hidden"]} role="presentation">
+	<div class="ui-drawer__backdrop" data-navbar-close aria-hidden="true"></div>
+
+	<aside class="ui-drawer__sheet" role="dialog" aria-modal="true" aria-label={headerData.aria.drawer}>
+		<div class="ui-drawer__top">
+			<a href={homeHref} class="ui-drawer__logo" data-navbar-close>
+				<Logo variant="light" density="compact" />
+			</a>
+			<div class="ui-drawer__top-actions">
+				<LanguageSwitcher tone="dark" />
+				<button type="button" class="ui-drawer__close" data-navbar-close aria-label={headerData.aria.menuClose}>
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+				</button>
+			</div>
+		</div>
+
+		<nav class="ui-drawer__nav" aria-label={headerData.aria.navMain}>
+			{menu.map((item, index) => (
+				<div class="ui-drawer__item" data-drawer-item style={`--stagger: ${index}`}>
+					<div class="ui-drawer__row">
+						<a
+							href={formatInternalLink(item.href)}
+							class:list={["ui-drawer__link", isActive(item.href) && "is-active"]}
+							aria-current={isActive(item.href) ? "page" : undefined}
+							data-navbar-close
+						>
+							{item.label}
+						</a>
+						{item.children?.length ? (
+							<button
+								type="button"
+								class="ui-drawer__expand"
+								data-navbar-sub-toggle
+								aria-expanded="false"
+								aria-controls={`ui-drawer-sub-${index}`}
+								aria-label={`${headerData.aria.menuExpand}: ${item.label}`}
+							>
+								<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+							</button>
+						) : (
+							<svg class="ui-drawer__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+						)}
+					</div>
+					{item.children?.length && (
+						<div class="ui-drawer__sub" id={`ui-drawer-sub-${index}`}>
+							<ul class="ui-drawer__sub-list">
+								{item.children.map((child) => (
+									<li>
+										<a href={formatInternalLink(child.href)} class="ui-drawer__sub-link" data-navbar-close>{child.label}</a>
+									</li>
+								))}
+								<li>
+									<a href={formatInternalLink(item.href)} class="ui-drawer__sub-link ui-drawer__sub-link--all" data-navbar-close>
+										{services.link.label}
+										<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+									</a>
+								</li>
+							</ul>
+						</div>
+					)}
+				</div>
+			))}
+		</nav>
+
+		<div class="ui-drawer__contact" style={`--stagger: ${menu.length}`}>
+			<a href={phoneHref} class="ui-drawer__phone">
+				<span class="ui-drawer__phone-label">{t("contact.callUs")}</span>
+				<span class="ui-drawer__phone-number">{company.phone}</span>
+			</a>
+			<Button href={headerData.cta.href} variant="accent" size="lg" full class="ui-drawer__cta" data-navbar-close>{headerData.cta.label}</Button>
+		</div>
+	</aside>
+</div>
+
+<style is:global>
+	/* Punkt wejścia do stylizacji w szablonie: kolory i promień karty. */
+	.ui-drawer {
+		--drawer-bg: var(--color-brand-dark);
+		--drawer-text: var(--color-on-primary);
+		--drawer-muted: color-mix(in oklab, var(--color-on-primary) 55%, transparent);
+		--drawer-line: color-mix(in oklab, var(--color-on-primary) 12%, transparent);
+		--drawer-surface: color-mix(in oklab, var(--color-on-primary) 8%, transparent);
+		--drawer-highlight: var(--color-brand-accent);
+		--drawer-radius: var(--ui-radius-xl);
+
+		position: fixed;
+		inset: 0;
+		z-index: 13000;
+		visibility: hidden;
+		pointer-events: none;
+		transition: visibility 0s linear 420ms;
+	}
+	.ui-drawer.is-open {
+		visibility: visible;
+		pointer-events: auto;
+		transition: visibility 0s;
+	}
+	.ui-drawer__backdrop {
+		position: absolute;
+		inset: 0;
+		background: color-mix(in oklab, var(--color-brand-dark) 50%, transparent);
+		opacity: 0;
+		transition: opacity 300ms ease;
+	}
+	.ui-drawer.is-open .ui-drawer__backdrop { opacity: 1; }
+
+	/* Karta wjeżdża lekko z góry, z miejsca nawigacji, zamiast pojawiać się znikąd. */
+	.ui-drawer__sheet {
+		position: absolute;
+		inset: 0.75rem;
+		overflow: hidden auto;
+		display: flex;
+		flex-direction: column;
+		padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
+		border-radius: var(--drawer-radius);
+		background: var(--drawer-bg);
+		color: var(--drawer-text);
+		opacity: 0;
+		transform: translateY(-1rem) scale(0.98);
+		transform-origin: top center;
+		transition:
+			opacity 260ms ease,
+			transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ui-drawer.is-open .ui-drawer__sheet {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* Przy wielu językach przełącznik z zamknięciem schodzi do drugiej linii zamiast ścisnąć logo. */
+	.ui-drawer__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		min-height: 3.25rem;
+	}
+	.ui-drawer__top-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-left: auto;
+	}
+	.ui-drawer__logo { display: flex; }
+	.ui-drawer__close {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 0;
+		border-radius: var(--ui-radius-full);
+		background: var(--drawer-surface);
+		color: var(--drawer-text);
+		cursor: pointer;
+		transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ui-drawer__close:hover { transform: rotate(90deg); }
+	.ui-drawer__close svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+
+	.ui-drawer__nav {
+		display: grid;
+		margin-top: clamp(1.5rem, 6vh, 3rem);
+		padding-right: 0.75rem;
+	}
+	.ui-drawer__item,
+	.ui-drawer__contact {
+		opacity: 0;
+		transform: translateY(0.75rem);
+		transition:
+			opacity 300ms ease calc(120ms + var(--stagger) * 50ms),
+			transform 500ms cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--stagger) * 50ms);
+	}
+	.ui-drawer.is-open .ui-drawer__item,
+	.ui-drawer.is-open .ui-drawer__contact {
+		opacity: 1;
+		transform: none;
+	}
+	.ui-drawer__item { border-bottom: 1px solid var(--drawer-line); }
+	.ui-drawer__row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.ui-drawer__link {
+		flex: 1;
+		padding: 1rem 0;
+		color: var(--drawer-text);
+		font-family: var(--font-heading);
+		font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+		font-weight: 650;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+		transition: opacity 200ms ease;
+	}
+	.ui-drawer__link:hover { opacity: 0.75; }
+	.ui-drawer__link.is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+	.ui-drawer__arrow,
+	.ui-drawer__expand svg,
+	.ui-drawer__sub-link--all svg {
+		width: 1.125rem;
+		height: 1.125rem;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.ui-drawer__arrow { color: var(--drawer-muted); }
+	/* Strzałka rozwijania wygląda jak strzałki przy innych linkach; większe jest tylko pole dotyku. */
+	.ui-drawer__expand {
+		display: grid;
+		place-items: center end;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--drawer-muted);
+		cursor: pointer;
+	}
+	.ui-drawer__expand svg { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+	.ui-drawer__item.is-open .ui-drawer__expand { color: var(--drawer-text); }
+	.ui-drawer__item.is-open .ui-drawer__expand svg { transform: rotate(180deg); }
+
+	/* Rozwijanie przez grid-template-rows, żeby animować wysokość bez mierzenia jej w JS. */
+	.ui-drawer__sub {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 400ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ui-drawer__item.is-open .ui-drawer__sub { grid-template-rows: 1fr; }
+	.ui-drawer__sub-list {
+		display: grid;
+		gap: 0.25rem;
+		min-height: 0;
+		overflow: hidden;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.ui-drawer__item.is-open .ui-drawer__sub-list { padding-bottom: 1rem; }
+	.ui-drawer__sub-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.75rem 1rem;
+		border-radius: var(--ui-radius-lg);
+		background: var(--drawer-surface);
+		color: var(--drawer-text);
+		font-size: 1rem;
+		font-weight: 550;
+		text-decoration: none;
+	}
+	.ui-drawer__sub-link--all {
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--drawer-line);
+		color: var(--drawer-highlight);
+	}
+
+	.ui-drawer__contact {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: auto;
+		padding: 1.5rem 0.75rem 0.25rem 0;
+	}
+	.ui-drawer__phone {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem 1.125rem;
+		border-radius: var(--ui-radius-lg);
+		background: var(--drawer-surface);
+		color: var(--drawer-text);
+		text-decoration: none;
+	}
+	.ui-drawer__phone-label { font-size: 0.875rem; color: var(--drawer-muted); }
+	.ui-drawer__phone-number { font-weight: 650; }
+
+	@media (prefers-reduced-motion: reduce) {
+		.ui-drawer,
+		.ui-drawer__sheet,
+		.ui-drawer__backdrop,
+		.ui-drawer__item,
+		.ui-drawer__contact,
+		.ui-drawer__sub,
+		.ui-drawer__close {
+			transition: none;
+		}
+	}
+</style>

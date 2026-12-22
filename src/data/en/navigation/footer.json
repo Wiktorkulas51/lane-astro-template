@@ -1,0 +1,61 @@
+{
+  "about": "Lane Driving School in Katowice since 2009. Calm lessons in the same car you will drive at the exam.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Courses",
+      "links": [
+        { "label": "Category B", "href": "/courses/category-b/" },
+        { "label": "Category A", "href": "/courses/category-a/" },
+        { "label": "Category C and B+E", "href": "/courses/category-c-be/" }
+      ]
+    },
+    {
+      "title": "School",
+      "links": [
+        { "label": "About", "href": "/about/" },
+        { "label": "Pass rates", "href": "/pass-rates/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms of Service", "href": "/terms/" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Stay in touch",
+    "description": "Pass rate updates and new start dates, a few times a year.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Next start",
+    "title": "Sign up for a course",
+    "description": "Pick a start date and we will call you back within one working day.",
+    "ctaLabel": "Sign up",
+    "ctaHref": "/contact/",
+    "imageSrc": "/assets/placeholders/image-landscape.svg",
+    "imageAlt": "Training car on the Lane training ground"
+  }
+}

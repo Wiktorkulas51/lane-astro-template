@@ -1,0 +1,190 @@
+---
+// FAQ: natywne details/summary (działa bez JS), pytania po prawej, nagłówek stoi po lewej.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LaneIcon from './LaneIcon.astro';
+import { noOrphans } from '@utils/typography';
+
+interface Props {
+  items?: { question: string; answer: string }[];
+  title?: string;
+  description?: string;
+  tone?: 'paper' | 'mist';
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { faq, company } = getContent(locale);
+const { items = faq.items, title = faq.title, description = faq.description, tone = 'paper' } = Astro.props;
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<section class:list={['lane-section', 'faq', `faq--${tone}`]} aria-labelledby="faq-title">
+  <div class="lane-wrap faq__grid">
+    <div class="faq__side">
+      <h2 id="faq-title" class="lane-h2">{noOrphans(title)}</h2>
+      <p class="lane-lead lane-muted">{noOrphans(description)}</p>
+      <a class="faq__call" href={phoneHref}>
+        <span class="faq__call-icon"><LaneIcon name="phone" /></span>
+        <span>
+          <small>{t('lane.faqCall')}</small>
+          <strong class="lane-num">{company.phone}</strong>
+        </span>
+      </a>
+    </div>
+    <div class="faq__list">
+      {items.map((item, index) => (
+        <details class="faq__item" open={index === 0}>
+          <summary>
+            <span>{item.question}</span>
+            <span class="faq__toggle" aria-hidden="true"><LaneIcon name="plus" /></span>
+          </summary>
+          <p>{noOrphans(item.answer)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Jasnoszare pasmo oddziela pytania od opinii i formularza bez dodatkowej dekoracji. */
+  .faq--mist {
+    background: var(--lane-mist);
+  }
+
+  .faq--mist .faq__toggle {
+    background: var(--lane-paper);
+  }
+
+  .faq--mist .faq__item,
+  .faq--mist .faq__item:last-child {
+    border-color: var(--lane-mist-line);
+  }
+
+  .faq__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .faq__side .lane-h2 {
+    max-width: 12ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .faq__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 2rem;
+    color: var(--lane-ink);
+    text-decoration: none;
+  }
+
+  .faq__call small {
+    display: block;
+    color: var(--lane-muted);
+    font-size: 0.8125rem;
+  }
+
+  .faq__call strong {
+    font-size: 1.25rem;
+  }
+
+  .faq__call-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--lane-asphalt);
+    color: var(--lane-go);
+    transition: background-color 0.35s var(--lane-ease), color 0.35s var(--lane-ease);
+  }
+
+  .faq__call-icon :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .faq__call:hover .faq__call-icon {
+    background: var(--lane-go);
+    color: var(--lane-asphalt);
+  }
+
+  .faq__item {
+    border-top: 1px solid var(--lane-mist-line);
+  }
+
+  .faq__item:last-child {
+    border-bottom: 1px solid var(--lane-mist-line);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.375rem 0;
+    font: 600 clamp(1.0625rem, 1.4vw, 1.25rem) / 1.35 var(--lane-font-body);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__toggle {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--lane-mist);
+    transition: background-color 0.35s var(--lane-ease), transform 0.45s var(--lane-ease);
+  }
+
+  .faq__toggle :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .faq__item summary:hover .faq__toggle {
+    background: var(--lane-mist-line);
+  }
+
+  .faq__item[open] .faq__toggle {
+    background: var(--lane-go);
+    transform: rotate(45deg);
+  }
+
+  .faq__item p {
+    max-width: 40rem;
+    margin: 0;
+    padding: 0 3.5rem 1.5rem 0;
+    color: var(--lane-muted);
+    line-height: 1.65;
+  }
+
+  @media (min-width: 64rem) {
+    .faq__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 5rem;
+    }
+
+    .faq__side {
+      position: sticky;
+      top: calc(var(--lane-bar-h) + 2.5rem);
+      align-self: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__toggle,
+    .faq__call-icon {
+      transition: none;
+    }
+  }
+</style>

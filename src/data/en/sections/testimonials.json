@@ -1,0 +1,62 @@
+{
+  "title": "What students and parents say",
+  "rating": {
+    "score": "4.9",
+    "label": "from 312 reviews"
+  },
+  "demoNote": "Selected reviews from students and parents.",
+  "groupLabels": {
+    "students": "Students",
+    "parents": "Parents"
+  },
+  "items": [
+    {
+      "quote": "I was scared of the city roundabouts. By the third week the instructor had me driving them calmly, and I passed on the first try.",
+      "author": "Julia K.",
+      "avatar": "/assets/placeholders/avatar-neutral-1.webp",
+      "role": "student, 18",
+      "category": "Category B",
+      "group": "students"
+    },
+    {
+      "quote": "Everything was clear from the start: the price, the dates, and what happens if I miss a lesson. No surprises on the bill.",
+      "author": "Mateusz W.",
+      "avatar": "/assets/placeholders/avatar-neutral-2.webp",
+      "role": "student, 19",
+      "category": "Category B",
+      "group": "students"
+    },
+    {
+      "quote": "I learned in the same car as at the exam. The internal test was honest, and I knew exactly what to fix before WORD.",
+      "author": "Kamil S.",
+      "avatar": "/assets/placeholders/avatar-neutral-3.webp",
+      "role": "student, 17",
+      "category": "Category B",
+      "group": "students"
+    },
+    {
+      "quote": "We paid for the package and knew the total before the first lesson. The instructors called after each lesson to say how it went.",
+      "author": "Anna M.",
+      "avatar": "/assets/placeholders/avatar-neutral-4.webp",
+      "role": "mother of a student",
+      "category": "Category B",
+      "group": "parents"
+    },
+    {
+      "quote": "My son was nervous about the route. The school explained every step and every cost, so we planned it together.",
+      "author": "Robert P.",
+      "avatar": "/assets/placeholders/avatar-neutral-5.webp",
+      "role": "father of a student",
+      "category": "Category B",
+      "group": "parents"
+    },
+    {
+      "quote": "The Ligota branch is close to home and the evening classes fit around school. Good communication and fair prices.",
+      "author": "Karolina D.",
+      "avatar": "/assets/placeholders/avatar-neutral-6.webp",
+      "role": "mother of a student",
+      "category": "Category B",
+      "group": "parents"
+    }
+  ]
+}

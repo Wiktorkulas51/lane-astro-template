@@ -1,0 +1,13 @@
+---
+type Props = {
+	class?: string;
+	/** content: zwykła treść; frame: panel prawie na całą szerokość ekranu. */
+	width?: 'content' | 'frame';
+};
+
+const { class: className = '', width = 'content' } = Astro.props as Props;
+---
+
+<div class:list={['ui-container', width === 'frame' && 'ui-container--frame', className]}>
+	<slot />
+</div>

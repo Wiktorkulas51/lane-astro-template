@@ -1,0 +1,113 @@
+---
+// Zdawalność i absolwenci: dane demo w pasach ruchu, potem trzy kadry z jazd z opisem
+// tego, jak liczymy wyniki, i opinie. Lista work-gallery jest kontraktem testu treści.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/lane/PageHead.astro';
+import PassRate from '@components/lane/PassRate.astro';
+import RoadStrip from '@components/lane/RoadStrip.astro';
+import Reviews from '@components/lane/Reviews.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { workPage } = getContent(locale);
+const photos = [
+  { src: '/images/demo/city-drive-1.webp', alt: workPage.heroImage?.alt ?? '' },
+  { src: '/images/demo/city-drive-2.webp', alt: '' },
+  { src: '/images/demo/city-drive-3.webp', alt: '' },
+];
+---
+
+<Layout title={workPage.seo.title} description={workPage.seo.description}>
+  <PageHead
+    title={workPage.title}
+    lead={workPage.lead}
+    crumbs={[{ label: workPage.label }]}
+    image={{ src: '/images/demo/classroom-1.webp', alt: workPage.heroImage?.alt ?? '' }}
+    below="asphalt"
+  />
+  <PassRate />
+  <RoadStrip above="asphalt" below="paper" reverse />
+  <section class="lane-section gallery">
+    <ul class="lane-wrap work-gallery">
+      {workPage.sections.map((section, index) => (
+        <li class="gallery__item">
+          <figure class="gallery__photo">
+            <img src={photos[index % photos.length].src} alt={photos[index % photos.length].alt} width="900" height="600" loading="lazy" decoding="async" />
+          </figure>
+          <h2 class="gallery__title">{section.heading}</h2>
+          <p class="gallery__text">{section.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Reviews />
+</Layout>
+
+<style>
+  .work-gallery {
+    display: grid;
+    gap: 2.5rem;
+    margin-block: 0;
+    list-style: none;
+  }
+
+  .gallery__photo {
+    margin: 0 0 1.25rem;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--lane-radius-lg);
+    overflow: hidden;
+    background: var(--lane-mist);
+  }
+
+  .gallery__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--lane-ease);
+  }
+
+  .gallery__item:hover .gallery__photo img {
+    transform: scale(1.04);
+  }
+
+  .gallery__title {
+    margin: 0 0 0.625rem;
+    font: 700 clamp(1.25rem, 1.8vw, 1.5rem) / 1.2 var(--lane-font-display);
+    letter-spacing: -0.03em;
+  }
+
+  .gallery__text {
+    max-width: 30rem;
+    margin: 0;
+    color: var(--lane-muted);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 64rem) {
+    .work-gallery {
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .gallery__item:nth-child(2) {
+      margin-top: 4rem;
+    }
+
+    .gallery__item:first-child .gallery__photo {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery__photo img {
+      transition: none;
+    }
+
+    .gallery__item:hover .gallery__photo img {
+      transform: none;
+    }
+  }
+</style>

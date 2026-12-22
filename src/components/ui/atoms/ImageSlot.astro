@@ -1,0 +1,50 @@
+---
+// Why: szablon startuje bez zdjęć. Slot pokazuje zdjęcie, a gdy go brak, opisany placeholder kadru,
+// żeby osoba wdrażająca wiedziała, jakie zdjęcie tu wstawić.
+interface Props {
+  src?: string;
+  alt: string;
+  placeholder: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { src, alt, placeholder, class: className = '', loading = 'lazy' } = Astro.props;
+---
+
+<div class:list={['ui-image-slot', className]}>
+  {src
+    ? <img src={src} alt={alt} loading={loading} decoding="async" />
+    : <div class="ui-image-slot__placeholder" role="img" aria-label={alt}><span>{placeholder}</span></div>}
+  <slot />
+</div>
+
+<style is:global>
+  .ui-image-slot {
+    position: relative;
+    overflow: hidden;
+    background: var(--ui-bg-base);
+  }
+  .ui-image-slot > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ui-image-slot__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-on-surface-variant);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in oklab, var(--color-brand-primary) 6%, transparent) 14px 15px),
+      var(--color-surface-container-low);
+  }
+  .ui-image-slot__placeholder span { max-width: 26ch; }
+</style>

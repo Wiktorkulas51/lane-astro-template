@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Zdawalność i absolwenci w Katowicach",
+    "description": "Zdawalność i liczba absolwentów Lane Szkoły Jazdy w Katowicach na tle średniej WORD Katowice. Liczymy pierwsze podejścia."
+  },
+  "label": "Zdawalność",
+  "heroImage": {
+    "alt": "Kursanci w sali wykładowej Lane"
+  },
+  "tagline": "Zdawalność i absolwenci",
+  "title": "Liczby z ostatniego roku, bez ozdobników.",
+  "lead": "Pokazujemy wyniki z pierwszego podejścia i porównujemy je ze średnią WORD Katowice.",
+  "sections": [
+    {
+      "heading": "Pierwsze podejście",
+      "body": "Egzamin praktyczny kategorii B: 68% naszych kursantów zdało za pierwszym razem, wobec średniej 39% w WORD Katowice."
+    },
+    {
+      "heading": "Absolwenci",
+      "body": "412 osób ukończyło u nas kurs w 2025 roku. Część zdawała później, dlatego zdawalność liczymy tylko z pierwszych podejść."
+    },
+    {
+      "heading": "Jak liczymy",
+      "body": "Liczymy osoby, które ukończyły egzamin wewnętrzny i przystąpiły do egzaminu WORD w ciągu 90 dni. Osoby, które nigdy nie zapisały się na egzamin, nie są liczone."
+    }
+  ],
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  }
+}

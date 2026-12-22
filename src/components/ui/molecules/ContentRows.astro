@@ -1,0 +1,47 @@
+---
+// Why: treść podstron jako wiersze w jednym panelu: nagłówek po lewej, tekst po prawej.
+// Czyta się to jak uporządkowaną odpowiedź na pytania klienta, a nie luźne bloki tekstu.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+
+interface Props {
+  sections: { heading: string; body: string }[];
+  class?: string;
+}
+
+const { sections, class: className = '' } = Astro.props;
+---
+
+<div class:list={['content-rows', className]}>
+  {sections.map((section) => (
+    <div class="content-rows__row">
+      <Heading level={2} variant="feature-title">{section.heading}</Heading>
+      <Text variant="body" class="content-rows__body">{section.body}</Text>
+    </div>
+  ))}
+</div>
+
+<style is:global>
+  .content-rows {
+    padding: 0 clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--ui-elevation-soft);
+  }
+  .content-rows__row {
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem) 0;
+  }
+  .content-rows__row + .content-rows__row { border-top: 1px solid var(--color-outline-variant); }
+  .content-rows__body {
+    max-width: 62ch;
+    color: var(--ui-text-on-light-subtle);
+  }
+  @media (min-width: 56rem) {
+    .content-rows__row {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+      gap: 3rem;
+    }
+  }
+</style>

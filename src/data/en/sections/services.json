@@ -1,0 +1,50 @@
+{
+  "title": "Courses, categories and packages",
+  "description": "Choose a category. Every course has a fixed price and a clear plan, from theory to the exam.",
+  "link": {
+    "label": "All courses",
+    "href": "/courses/"
+  },
+  "items": [
+    {
+      "title": "Category B, car",
+      "description": "The most common licence. Lessons on the training ground, then in the city.",
+      "href": "/courses/category-b/",
+      "image": {
+        "src": "/images/demo/city-drive-1.webp",
+        "alt": "Training car on a Katowice street",
+        "placeholder": "Photo slot, 4:3. Training car on a city street."
+      }
+    },
+    {
+      "title": "Category A, motorcycle",
+      "description": "A safe start on the training ground, with protective gear included.",
+      "href": "/courses/category-a/",
+      "image": {
+        "src": "/images/demo/category-a.webp",
+        "alt": "Training motorcycle on the Lane training ground",
+        "placeholder": "Photo slot, 4:3. Training motorcycle."
+      }
+    },
+    {
+      "title": "Category C, truck",
+      "description": "Truck training on the training ground and on city roads.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-c.webp",
+        "alt": "Training truck on the Lane training ground",
+        "placeholder": "Photo slot, 4:3. Training truck."
+      }
+    },
+    {
+      "title": "Category B+E, trailer",
+      "description": "Add trailer driving to your category B in a short, focused course.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-be.webp",
+        "alt": "Car with a trailer on the Lane training ground",
+        "placeholder": "Photo slot, 4:3. Car with a trailer."
+      }
+    }
+  ]
+}

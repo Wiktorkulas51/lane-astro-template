@@ -1,0 +1,23 @@
+{
+  "fullName": "Lane Driving School Ltd",
+  "name": "Lane Driving School",
+  "branding": {
+    "icon": "leaf",
+    "font": "Manrope",
+    "tagline": "Driving lessons in Katowice, with calm hands.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Driving lessons in Katowice, with calm hands.",
+  "email": "biuro@lane-szkola.pl",
+  "phone": "+48 32 412 58 03",
+  "address": "Kościuszki Street 12",
+  "zipCode": "40-001",
+  "city": "Katowice",
+  "hours": "Mon to Fri, 8:00 to 18:00. Sat, 9:00 to 13:00. Training ground daily, 6:00 to 20:00.",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/"
+  }
+}

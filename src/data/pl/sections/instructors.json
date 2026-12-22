@@ -1,0 +1,52 @@
+{
+  "title": "Instruktorzy, którzy uczą spokojnie",
+  "description": "Każdy od lat jeździ po Katowicach i potrafi spokojnie wytłumaczyć to, co na początku stresuje.",
+  "experienceLabel": "Doświadczenie",
+  "categoriesLabel": "Kategorie",
+  "items": [
+    {
+      "name": "Marek Sowa",
+      "categories": "B, B+E",
+      "experience": "11 lat",
+      "teaching": "Spokojnie i krok po kroku. Każda lekcja zaczyna się od tego, co poszło dobrze.",
+      "image": {
+        "src": "/images/demo/instructor-1.webp",
+        "alt": "Marek Sowa obok auta szkoleniowego Lane",
+        "placeholder": "Miejsce na zdjęcie, 4:5. Instruktor przy aucie szkoleniowym."
+      }
+    },
+    {
+      "name": "Agnieszka Lis",
+      "categories": "A, B",
+      "experience": "7 lat",
+      "teaching": "Konkretna informacja zwrotna po każdym manewrze i krótki plan na kolejną lekcję.",
+      "image": {
+        "src": "/images/demo/instructor-2.webp",
+        "alt": "Agnieszka Lis stoi przy aucie szkoleniowym",
+        "placeholder": "Miejsce na zdjęcie, 4:5. Instruktorka przy aucie."
+      }
+    },
+    {
+      "name": "Tomasz Wrona",
+      "categories": "C, B+E",
+      "experience": "14 lat",
+      "teaching": "Cierpliwy wobec osób, które pierwszy raz prowadzą ciężarówkę. Idziemy powoli, aż pojazd stanie się naturalny.",
+      "image": {
+        "src": "/images/demo/instructor-3.webp",
+        "alt": "Tomasz Wrona przy ciężarówce szkoleniowej",
+        "placeholder": "Miejsce na zdjęcie, 4:5. Instruktor w ciężarówce."
+      }
+    },
+    {
+      "name": "Katarzyna Biel",
+      "categories": "B",
+      "experience": "5 lat",
+      "teaching": "Najlepiej pracuje z osobami zestresowanymi. Krótkie ćwiczenia, potem dużo praktyki na spokojnych ulicach.",
+      "image": {
+        "src": "/images/demo/instructor-4.webp",
+        "alt": "Katarzyna Biel na placu manewrowym",
+        "placeholder": "Miejsce na zdjęcie, 4:5. Instruktorka na placu manewrowym."
+      }
+    }
+  ]
+}

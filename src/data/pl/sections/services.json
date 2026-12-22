@@ -1,0 +1,50 @@
+{
+  "title": "Kursy, kategorie i pakiety",
+  "description": "Wybierz kategorię. Każdy kurs ma stałą cenę i jasny plan, od teorii po egzamin.",
+  "link": {
+    "label": "Wszystkie kursy",
+    "href": "/courses/"
+  },
+  "items": [
+    {
+      "title": "Kategoria B, samochód",
+      "description": "Najczęstsze prawo jazdy. Lekcje na placu manewrowym, potem w mieście.",
+      "href": "/courses/category-b/",
+      "image": {
+        "src": "/images/demo/city-drive-1.webp",
+        "alt": "Auto szkoleniowe na ulicy w Katowicach",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Auto szkoleniowe w mieście."
+      }
+    },
+    {
+      "title": "Kategoria A, motocykl",
+      "description": "Bezpieczny start na placu, z ochraniaczami w cenie.",
+      "href": "/courses/category-a/",
+      "image": {
+        "src": "/images/demo/category-a.webp",
+        "alt": "Motocykl szkoleniowy na placu Lane",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Motocykl szkoleniowy."
+      }
+    },
+    {
+      "title": "Kategoria C, ciężarówka",
+      "description": "Nauka jazdy ciężarówką na placu i na drogach miejskich.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-c.webp",
+        "alt": "Ciężarówka szkoleniowa na placu Lane",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Ciężarówka szkoleniowa."
+      }
+    },
+    {
+      "title": "Kategoria B+E, przyczepa",
+      "description": "Dołóż jazdę z przyczepą do kategorii B w krótkim, konkretnym kursie.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-be.webp",
+        "alt": "Auto z przyczepą na placu Lane",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Auto z przyczepą."
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+---
+// Why: zamknięcie strony w tym samym języku co hero: zielony panel z łukiem akcentu i jednym działaniem.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { cta: homeCta } = getContent(getLocale(Astro));
+
+interface Props {
+  title?: string;
+  description?: string;
+  action?: { label: string; href: string };
+}
+
+const {
+  title = homeCta.title,
+  description = homeCta.description,
+  action = homeCta.cta,
+} = Astro.props;
+---
+
+<Section>
+  <Container width="frame">
+    <div class="cta-panel">
+      <div class="cta-panel__copy">
+        <Heading level={2} variant="section-title" class="cta-panel__title">{title}</Heading>
+        <Text variant="lead" class="cta-panel__lead">{description}</Text>
+      </div>
+      <Button href={action.href} variant="accent" size="lg">{action.label}</Button>
+    </div>
+  </Container>
+</Section>
+
+<style is:global>
+  .cta-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem) var(--frame-inset);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-brand-primary);
+  }
+  .cta-panel__copy {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+  }
+  .cta-panel__title { color: var(--color-on-primary); }
+  .cta-panel__lead { color: color-mix(in oklab, var(--color-on-primary) 80%, transparent); }
+</style>

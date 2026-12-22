@@ -1,0 +1,90 @@
+---
+// Why: proces to prawdziwa sekwencja, więc numery mają sens. Kroki łączy linia, żeby było widać kolejność.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { processSteps } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="process-steps__intro">
+      <Heading level={2} variant="section-title">{processSteps.title}</Heading>
+      <Text variant="lead">{processSteps.description}</Text>
+    </div>
+    <ol class="process-steps__list">
+      {processSteps.steps.map((step, index) => (
+        <li class="process-steps__item">
+          <span class="process-steps__marker" aria-hidden="true">{index + 1}</span>
+          <Heading level={3} variant="feature-title">{step.title}</Heading>
+          <Text variant="body" class="ui-text-on-light-subtle">{step.description}</Text>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</Section>
+
+<style is:global>
+  .process-steps__intro {
+    display: grid;
+    gap: 1rem;
+    max-width: 38rem;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .process-steps__list {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .process-steps__item {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 4.25rem;
+  }
+  /* Linia łącząca kroki: pionowa na telefonie, pozioma od tabletu. */
+  .process-steps__item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    top: 3.25rem;
+    bottom: -2.25rem;
+    border-left: 2px dashed color-mix(in oklab, var(--color-brand-primary) 35%, transparent);
+  }
+  .process-steps__marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--ui-radius-full);
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+  .process-steps__item:first-child .process-steps__marker {
+    background: var(--color-brand-accent);
+    color: var(--color-brand-dark);
+  }
+  @media (min-width: 48rem) {
+    .process-steps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    .process-steps__item { padding-left: 0; padding-top: 4.5rem; padding-right: 1rem; }
+    .process-steps__item:not(:last-child)::after {
+      left: 3.75rem;
+      right: -1.25rem;
+      top: 1.5rem;
+      bottom: auto;
+      border-left: 0;
+      border-top: 2px dashed color-mix(in oklab, var(--color-brand-primary) 35%, transparent);
+    }
+  }
+</style>

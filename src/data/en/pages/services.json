@@ -1,0 +1,35 @@
+{
+  "seo": {
+    "title": "Driving courses in Katowice",
+    "description": "Category B, A, C and B+E courses in Katowice. Packages with a clear price, a set start date and a car like the one you take the exam in."
+  },
+  "label": "Courses",
+  "heroImage": {
+    "alt": "Training cars lined up on the Lane training ground"
+  },
+  "tagline": "Courses",
+  "title": "Choose your category, then your package.",
+  "lead": "Four courses, one plan from theory to the exam. Every package has a fixed price, so you know the total before the first lesson.",
+  "sections": [
+    {
+      "heading": "Category B, car",
+      "body": "The most common licence. 30 hours of theory, 30 hours of practice, from 2,690 PLN."
+    },
+    {
+      "heading": "Category A, motorcycle",
+      "body": "Manoeuvres on the training ground first, then the city. Protective gear is included, from 2,490 PLN."
+    },
+    {
+      "heading": "Category C, truck",
+      "body": "For drivers from 21. 30 hours of theory and 80 hours of practice, from 4,900 PLN."
+    },
+    {
+      "heading": "Category B+E, trailer",
+      "body": "A short course for drivers with category B. 10 hours of practice with a trailer, from 1,890 PLN."
+    }
+  ],
+  "cta": {
+    "label": "Sign up",
+    "href": "/contact/"
+  }
+}

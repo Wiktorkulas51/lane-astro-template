@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "label": "Courses",
+      "href": "/courses/",
+      "children": [
+        { "label": "Category B", "href": "/courses/category-b/" },
+        { "label": "Category A", "href": "/courses/category-a/" },
+        { "label": "Category C and B+E", "href": "/courses/category-c-be/" }
+      ]
+    },
+    { "label": "Pass rates", "href": "/pass-rates/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "cta": {
+    "label": "Sign up",
+    "href": "/contact/",
+    "hoverLabel": "Pick a date"
+  },
+  "aria": {
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu",
+    "menuExpand": "Expand submenu",
+    "navMain": "Main navigation",
+    "drawer": "Navigation menu",
+    "language": "Language"
+  }
+}

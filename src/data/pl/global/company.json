@@ -1,0 +1,23 @@
+{
+  "fullName": "Lane Szkoła Jazdy Sp. z o.o.",
+  "name": "Lane Szkoła Jazdy",
+  "branding": {
+    "icon": "leaf",
+    "font": "Manrope",
+    "tagline": "Nauka jazdy w Katowicach, spokojnie i konkretnie.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Nauka jazdy w Katowicach, spokojnie i konkretnie.",
+  "email": "biuro@lane-szkola.pl",
+  "phone": "+48 32 412 58 03",
+  "address": "ul. Kościuszki 12",
+  "zipCode": "40-001",
+  "city": "Katowice",
+  "hours": "Poniedziałek do piątku, 8:00 do 18:00. Sobota, 9:00 do 13:00. Plac manewrowy codziennie, 6:00 do 20:00.",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/"
+  }
+}

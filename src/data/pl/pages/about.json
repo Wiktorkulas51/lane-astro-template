@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "O szkole Lane w Katowicach",
+    "description": "Szkoła jazdy Lane w Katowicach od 2009 roku: plac manewrowy, flota i instruktorzy, którzy uczą spokojnie, krok po kroku."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "alt": "Sala wykładowa Lane i auto szkoleniowe",
+    "note": "Od 2009 roku w Katowicach"
+  },
+  "tagline": "O szkole",
+  "title": "Spokojne lekcje od 2009 roku.",
+  "lead": "Uczymy jeździć w Katowicach od 2009 roku. Trzymamy małe grupy, auta w dobrym stanie i jasny plan.",
+  "sections": [
+    {
+      "heading": "Historia",
+      "body": "Zaczynaliśmy w 2009 roku z dwoma autami i małą salą na pierwszym piętrze. Dziś prowadzimy siedzibę i filię w Ligocie."
+    },
+    {
+      "heading": "Plac manewrowy i flota",
+      "body": "Nasz plac manewrowy w Katowicach jest otwarty codziennie od 6:00 do 20:00. Flota liczy 9 aut, 2 motocykle i 1 ciężarówkę, a wszystkie są serwisowane przed każdym sezonem."
+    },
+    {
+      "heading": "Nasz zespół",
+      "body": "Nasi instruktorzy mają od 5 do 14 lat doświadczenia. Każdy zna dobrze trasy egzaminacyjne i uczy cierpliwie."
+    }
+  ],
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,121 @@
+---
+// Why: hero strony głównej jako zaokrąglony kontener z dwóch boxów (kolor marki z tekstem i zdjęcie),
+// odsunięty od krawędzi ekranu. Ocena i etykieta na zdjęciu budują zaufanie bez osobnej sekcji.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import RatingStars from '@components/ui/atoms/RatingStars.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { hero } = getContent(getLocale(Astro));
+---
+
+<section class="home-hero">
+  <Container width="frame">
+    <div class="home-hero__frame">
+      <div class="home-hero__panel">
+        <p class="home-hero__rating">
+          <RatingStars />
+          <span><strong>{hero.rating.score}</strong> {hero.rating.label}</span>
+        </p>
+        <div class="home-hero__copy">
+          <Heading level={1} variant="hero" class="home-hero__title">{hero.title}</Heading>
+          <Text variant="lead" class="home-hero__lead">{hero.description}</Text>
+          <div class="home-hero__actions">
+            <Button href={hero.primaryCta.href} variant="accent" size="lg">{hero.primaryCta.label}</Button>
+            <Button href={hero.secondaryCta.href} variant="outline" size="lg" class="home-hero__outline">{hero.secondaryCta.label}</Button>
+          </div>
+        </div>
+      </div>
+      <ImageSlot class="home-hero__media" {...hero.image} loading="eager">
+        <p class="home-hero__note">{hero.imageNote}</p>
+      </ImageSlot>
+    </div>
+  </Container>
+</section>
+
+<style is:global>
+  .home-hero {
+    padding-top: calc(var(--site-header-height, 5.75rem) + 0.75rem);
+    padding-bottom: 0.5rem;
+  }
+  .home-hero__frame {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .home-hero__panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    padding-left: var(--frame-inset);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+  }
+  .home-hero__rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 0.9375rem;
+    color: color-mix(in oklab, var(--color-on-primary) 82%, transparent);
+  }
+  .home-hero__rating strong { color: var(--color-on-primary); font-weight: 700; }
+  .home-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .home-hero__title {
+    max-width: 14ch;
+    color: var(--color-on-primary);
+    font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.25rem);
+    line-height: 1.02;
+  }
+  .home-hero__lead {
+    max-width: 44ch;
+    text-wrap: pretty;
+    color: color-mix(in oklab, var(--color-on-primary) 80%, transparent);
+  }
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .home-hero__outline {
+    color: var(--color-on-primary);
+    border-color: color-mix(in oklab, var(--color-on-primary) 45%, transparent);
+  }
+  .home-hero__media {
+    min-height: 22rem;
+    border-radius: var(--ui-radius-xl);
+  }
+  .home-hero__note {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-surface);
+    color: var(--ui-text-on-light);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    box-shadow: var(--ui-elevation-soft);
+  }
+  @media (min-width: 64rem) {
+    .home-hero__frame {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      min-height: clamp(32rem, calc(100svh - var(--site-header-height, 5.75rem) - 2rem), 40rem);
+    }
+  }
+</style>

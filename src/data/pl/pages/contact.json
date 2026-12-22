@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Kontakt i zapis na kurs w Katowicach",
+    "description": "Zapisz się na kurs albo zadaj pytanie. Telefon, e-mail i godziny otwarcia Lane Szkoły Jazdy w Katowicach. Oddzwaniamy w ciągu dnia roboczego."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "alt": "Biuro Lane i auto szkoleniowe"
+  },
+  "contactCard": {
+    "title": "Porozmawiaj z nami",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Wybierz termin albo zadaj pytanie.",
+  "lead": "Wyślij formularz albo zadzwoń. Oddzwaniamy w ciągu jednego dnia roboczego i pomagamy wybrać kategorię oraz tryb.",
+  "sections": [
+    {
+      "heading": "Co warto podać",
+      "body": "Imię, numer telefonu, kategorię, którą chcesz zdawać, i preferowany tryb: dzienny, wieczorowy, weekendowy albo intensywny."
+    },
+    {
+      "heading": "Co dalej",
+      "body": "Oddzwaniamy w ciągu jednego dnia roboczego, potwierdzamy termin startu i wysyłamy cenę pakietu na piśmie."
+    }
+  ]
+}

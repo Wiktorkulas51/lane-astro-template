@@ -1,0 +1,34 @@
+---
+// Kursy: nagłówek przechodzi prosto w ciemny cennik z zakładkami kategorii, dalej
+// tablica terminów, trasa do prawka i zasady kursu.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/lane/PageHead.astro';
+import Categories from '@components/lane/Categories.astro';
+import RoadStrip from '@components/lane/RoadStrip.astro';
+import Departures from '@components/lane/Departures.astro';
+import RouteToLicence from '@components/lane/RouteToLicence.astro';
+import ContentBlocks from '@components/lane/ContentBlocks.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { servicesPage } = getContent(locale);
+---
+
+<Layout title={servicesPage.seo.title} description={servicesPage.seo.description} footerAbove="mist">
+  <PageHead
+    title={servicesPage.title}
+    lead={servicesPage.lead}
+    crumbs={[{ label: servicesPage.label }]}
+    action={servicesPage.cta}
+    image={{ src: '/images/demo/city-drive-1.webp', alt: servicesPage.heroImage?.alt ?? '' }}
+    below="asphalt"
+  />
+  <Categories />
+  <RoadStrip above="asphalt" below="paper" reverse />
+  <Departures />
+  <RouteToLicence />
+  <ContentBlocks sections={servicesPage.sections} title={t('lane.coursesRules')} tone="mist" />
+</Layout>

@@ -1,0 +1,532 @@
+---
+// Why: pigułka nawigacji leży na tej samej linii krawędzi co hero i karty, więc nie wygląda jak
+// biały pasek odcięty od strony. Po przewinięciu zwęża się i dostaje cień, a „Services” otwiera
+// panel z miniaturami usług, bo zdjęcie mówi o usłudze więcej niż sama nazwa.
+import { getContent } from "@data";
+import { getLocale } from "@/i18n/config";
+import { routePath } from "@/i18n/routes";
+import Logo from "@components/ui/atoms/Logo.astro";
+import LanguageSwitcher from "@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro";
+import MenuToggle from "@components/ui/molecules/Navbar/shared/MenuToggle.astro";
+import { formatInternalLink } from "@utils/url";
+
+const locale = getLocale(Astro);
+const homeHref = routePath("home", locale);
+const { header: headerData, services } = getContent(locale);
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+	href === homeHref ? currentPath === homeHref : currentPath.startsWith(formatInternalLink(href));
+
+const serviceByHref = new Map(services.items.map((item) => [item.href, item]));
+---
+
+<header data-site-header data-pill-nav class="pill-nav" transition:animate="none">
+	<div class="ui-container ui-container--frame">
+		<div class="pill-nav__bar">
+			<a href={homeHref} class="pill-nav__logo">
+				<Logo variant="dark" density="compact" />
+			</a>
+
+			<nav class="pill-nav__links" aria-label={headerData.aria.navMain} data-pill-links>
+				<span class="pill-nav__indicator" aria-hidden="true" data-pill-indicator></span>
+				{headerData.items.map((item, index) => (
+					item.children?.length ? (
+						<div class="pill-nav__item" data-pill-dropdown>
+							<a
+								href={formatInternalLink(item.href)}
+								class:list={["pill-nav__link", isActive(item.href) && "is-active"]}
+								aria-current={isActive(item.href) ? "page" : undefined}
+								data-pill-link
+							>
+								{item.label}
+							</a>
+							<button
+								type="button"
+								class="pill-nav__caret"
+								aria-expanded="false"
+								aria-controls={`pill-nav-panel-${index}`}
+								aria-label={`${headerData.aria.menuExpand}: ${item.label}`}
+								data-pill-dropdown-toggle
+							>
+								<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+							</button>
+							<div class="pill-nav__panel" id={`pill-nav-panel-${index}`} data-pill-panel>
+								<ul class="pill-nav__panel-list">
+									{item.children.map((child) => {
+										const service = serviceByHref.get(child.href);
+										return (
+											<li>
+												<a href={formatInternalLink(child.href)} class="pill-nav__service">
+													{service?.image?.src && (
+														<img src={service.image.src} alt="" width="96" height="72" loading="lazy" decoding="async" />
+													)}
+													<span class="pill-nav__service-text">
+														<span class="pill-nav__service-title">{child.label}</span>
+														{service?.description && <span class="pill-nav__service-desc">{service.description}</span>}
+													</span>
+												</a>
+											</li>
+										);
+									})}
+								</ul>
+								<a href={formatInternalLink(item.href)} class="pill-nav__panel-all">
+									{services.link.label}
+									<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+								</a>
+							</div>
+						</div>
+					) : (
+						<a
+							href={formatInternalLink(item.href)}
+							class:list={["pill-nav__link", isActive(item.href) && "is-active"]}
+							aria-current={isActive(item.href) ? "page" : undefined}
+							data-pill-link
+						>
+							{item.label}
+						</a>
+					)
+				))}
+			</nav>
+
+			<div class="pill-nav__actions">
+				<div class="pill-nav__lang"><LanguageSwitcher /></div>
+				<a href={formatInternalLink(headerData.cta.href)} class="ui-button ui-button-primary ui-nav-cta pill-nav__cta">
+					<span class="ui-button-text-wrap ui-type-cta-label">
+						<span class="ui-button-text-default">{headerData.cta.label}</span>
+						<span class="ui-button-text-hover">{headerData.cta.hoverLabel}</span>
+					</span>
+				</a>
+				<MenuToggle />
+			</div>
+		</div>
+	</div>
+</header>
+
+<script>
+	// Dlaczego: delegacja i ponowne wyszukiwanie elementów przy każdym zdarzeniu, żeby skrypt
+	// działał po podmianie strony przez View Transitions bez podwójnych słuchaczy.
+	const SCROLL_THRESHOLD = 24;
+	let ticking = false;
+
+	const updateScrolled = () => {
+		ticking = false;
+		document.querySelector("[data-pill-nav]")?.classList.toggle("is-scrolled", window.scrollY > SCROLL_THRESHOLD);
+	};
+
+	window.addEventListener("scroll", () => {
+		if (ticking) return;
+		ticking = true;
+		requestAnimationFrame(updateScrolled);
+	}, { passive: true });
+
+	const moveIndicator = (target: HTMLElement | null) => {
+		const links = document.querySelector<HTMLElement>("[data-pill-links]");
+		const indicator = links?.querySelector<HTMLElement>("[data-pill-indicator]");
+		if (!links || !indicator) return;
+		if (!target) {
+			indicator.classList.remove("is-visible");
+			return;
+		}
+		const linksBox = links.getBoundingClientRect();
+		const box = target.getBoundingClientRect();
+		indicator.style.setProperty("--pill-x", `${box.left - linksBox.left}px`);
+		indicator.style.setProperty("--pill-w", `${box.width}px`);
+		indicator.classList.add("is-visible");
+	};
+
+	const setDropdown = (dropdown: HTMLElement, open: boolean) => {
+		dropdown.classList.toggle("is-open", open);
+		dropdown.querySelector("[data-pill-dropdown-toggle]")?.setAttribute("aria-expanded", String(open));
+	};
+
+	const closeAllDropdowns = (except?: HTMLElement) => {
+		document.querySelectorAll<HTMLElement>("[data-pill-dropdown].is-open").forEach((dropdown) => {
+			if (dropdown !== except) setDropdown(dropdown, false);
+		});
+	};
+
+	let closeTimer: number | undefined;
+
+	document.addEventListener("pointerover", (event) => {
+		if ((event as PointerEvent).pointerType === "touch") return;
+		const target = event.target as HTMLElement;
+		const link = target.closest<HTMLElement>("[data-pill-link]");
+		if (link) moveIndicator(link);
+		const dropdown = target.closest<HTMLElement>("[data-pill-dropdown]");
+		if (dropdown) {
+			window.clearTimeout(closeTimer);
+			closeAllDropdowns(dropdown);
+			setDropdown(dropdown, true);
+		}
+	});
+
+	document.addEventListener("pointerout", (event) => {
+		const target = event.target as HTMLElement;
+		const related = (event as PointerEvent).relatedTarget as HTMLElement | null;
+		const links = target.closest("[data-pill-links]");
+		if (links && !links.contains(related)) moveIndicator(null);
+		const dropdown = target.closest<HTMLElement>("[data-pill-dropdown]");
+		if (dropdown && !dropdown.contains(related)) {
+			// Krótka zwłoka wybacza ruch kursora po przekątnej z linku do panelu.
+			closeTimer = window.setTimeout(() => setDropdown(dropdown, false), 180);
+		}
+	});
+
+	document.addEventListener("focusin", (event) => {
+		const target = event.target as HTMLElement;
+		const link = target.closest<HTMLElement>("[data-pill-link]");
+		moveIndicator(link);
+		if (!target.closest("[data-pill-dropdown]")) closeAllDropdowns();
+	});
+
+	document.addEventListener("click", (event) => {
+		const target = event.target as HTMLElement;
+		const toggle = target.closest<HTMLElement>("[data-pill-dropdown-toggle]");
+		if (toggle) {
+			const dropdown = toggle.closest<HTMLElement>("[data-pill-dropdown]");
+			if (dropdown) setDropdown(dropdown, !dropdown.classList.contains("is-open"));
+			return;
+		}
+		if (!target.closest("[data-pill-dropdown]")) closeAllDropdowns();
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const open = document.querySelector<HTMLElement>("[data-pill-dropdown].is-open");
+		if (!open) return;
+		setDropdown(open, false);
+		open.querySelector<HTMLElement>("[data-pill-dropdown-toggle]")?.focus();
+	});
+
+	document.addEventListener("astro:page-load", updateScrolled);
+	updateScrolled();
+</script>
+
+<style is:global>
+	/* Pigułka ma 0.75rem odstępu od góry i 4.25rem wysokości. Ta sama szczelina oddziela ją od hero co kafelki hero od siebie. */
+	:root:has([data-pill-nav]) {
+		--site-header-height: 5rem;
+	}
+
+	.pill-nav {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 1000;
+		width: 100%;
+		padding-top: 0.75rem;
+		pointer-events: none;
+	}
+
+	.pill-nav__bar {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 4.25rem;
+		margin-inline: auto;
+		padding: 0.5rem 0.5rem 0.5rem clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+		border: 1px solid color-mix(in oklab, var(--color-brand-dark) 7%, transparent);
+		border-radius: var(--ui-radius-xl);
+		background: var(--color-surface);
+		color: var(--color-brand-dark);
+		box-shadow: 0 1px 2px color-mix(in oklab, var(--color-brand-dark) 4%, transparent);
+		pointer-events: auto;
+		transition:
+			max-width 500ms cubic-bezier(0.16, 1, 0.3, 1),
+			box-shadow 400ms ease-out;
+		max-width: 100%;
+	}
+
+	/* Po przewinięciu pasek zwęża się do szerokości treści, więc przestaje zasłaniać krawędzie zdjęć. */
+	.pill-nav.is-scrolled .pill-nav__bar {
+		max-width: min(100%, 72rem);
+		box-shadow: 0 0.75rem 2rem -0.75rem color-mix(in oklab, var(--color-brand-dark) 22%, transparent);
+	}
+
+	.pill-nav__logo {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+	}
+
+	.pill-nav__links {
+		position: relative;
+		display: none;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.pill-nav__item {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	.pill-nav__link {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		padding-inline: 1rem;
+		border-radius: var(--ui-radius-full);
+		color: color-mix(in oklab, var(--color-brand-dark) 78%, transparent);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+		transition: color 200ms ease;
+	}
+
+	.pill-nav__link:hover,
+	.pill-nav__link.is-active {
+		color: var(--color-brand-dark);
+	}
+
+	.pill-nav__link.is-active {
+		font-weight: 650;
+	}
+
+	.pill-nav__item .pill-nav__link {
+		padding-right: 0.125rem;
+	}
+
+	/* Magic line: tło przesuwa się między linkami zamiast zmiany koloru każdego z osobna. */
+	.pill-nav__indicator {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		height: 2.75rem;
+		width: var(--pill-w, 0);
+		border-radius: var(--ui-radius-full);
+		background: var(--color-brand-light);
+		opacity: 0;
+		transform: translate(var(--pill-x, 0), -50%);
+		transition:
+			transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+			width 450ms cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 200ms ease;
+		pointer-events: none;
+	}
+
+	.pill-nav__indicator.is-visible {
+		opacity: 1;
+	}
+
+	.pill-nav__caret {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 2.75rem;
+		margin-right: 0.5rem;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.pill-nav__caret svg {
+		width: 0.875rem;
+		height: 0.875rem;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.pill-nav__item.is-open .pill-nav__caret svg {
+		transform: rotate(180deg);
+	}
+
+	.pill-nav__panel {
+		position: absolute;
+		top: calc(100% + 0.9rem);
+		left: 50%;
+		width: 26rem;
+		padding: 0.5rem;
+		border: 1px solid color-mix(in oklab, var(--color-brand-dark) 7%, transparent);
+		border-radius: var(--ui-radius-xl);
+		background: var(--color-surface);
+		box-shadow: 0 1.5rem 3rem -1rem color-mix(in oklab, var(--color-brand-dark) 25%, transparent);
+		opacity: 0;
+		visibility: hidden;
+		transform: translate(-50%, -0.5rem);
+		transition:
+			opacity 220ms ease,
+			transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s linear 320ms;
+	}
+
+	/* Niewidzialny most nad panelem, żeby kursor nie gubił menu w szczelinie pod linkiem. */
+	.pill-nav__panel::before {
+		content: "";
+		position: absolute;
+		inset: -1rem 0 100%;
+	}
+
+	.pill-nav__item.is-open .pill-nav__panel {
+		opacity: 1;
+		visibility: visible;
+		transform: translate(-50%, 0);
+		transition:
+			opacity 220ms ease,
+			transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s;
+	}
+
+	.pill-nav__panel-list {
+		display: grid;
+		gap: 0.125rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pill-nav__service {
+		display: grid;
+		grid-template-columns: 4.5rem 1fr;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.5rem;
+		border-radius: var(--ui-radius-lg);
+		color: var(--color-brand-dark);
+		text-decoration: none;
+		transition: background-color 200ms ease;
+	}
+
+	.pill-nav__service:hover,
+	.pill-nav__service:focus-visible {
+		background: var(--color-brand-light);
+	}
+
+	.pill-nav__service img {
+		width: 4.5rem;
+		height: 3.5rem;
+		border-radius: var(--ui-radius-md);
+		object-fit: cover;
+	}
+
+	.pill-nav__service-text {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.pill-nav__service-title {
+		font-weight: 650;
+		font-size: 0.9375rem;
+	}
+
+	.pill-nav__service-desc {
+		font-size: 0.8125rem;
+		line-height: 1.4;
+		color: color-mix(in oklab, var(--color-brand-dark) 62%, transparent);
+	}
+
+	.pill-nav__panel-all {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 0.375rem;
+		padding: 0.875rem 1rem;
+		border-radius: var(--ui-radius-lg);
+		background: var(--color-brand-primary);
+		color: var(--color-on-primary);
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.pill-nav__panel-all svg {
+		width: 1rem;
+		height: 1rem;
+		stroke: var(--color-brand-accent);
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.pill-nav__panel-all:hover svg {
+		transform: translateX(0.25rem);
+	}
+
+	.pill-nav__actions {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.pill-nav__cta {
+		display: none;
+	}
+
+	/* Hamburger jako ciemny okrąg: na telefonie to jedyna akcja w pigułce, więc ma wyglądać jak przycisk. */
+	.pill-nav .ui-nav-menu-toggle {
+		width: 3rem;
+		height: 3rem;
+		gap: 4px;
+		border-radius: var(--ui-radius-full);
+		background: var(--color-brand-primary);
+		color: var(--color-on-primary);
+	}
+
+	.pill-nav .ui-nav-menu-toggle:hover {
+		background: var(--color-brand-dark);
+	}
+
+	.pill-nav .ui-nav-menu-toggle__bar {
+		width: 1.125rem;
+	}
+
+	.pill-nav .ui-nav-menu-toggle__bar:nth-child(2) {
+		display: none;
+	}
+
+	.pill-nav .ui-nav-menu-toggle__bar:nth-child(3) {
+		width: 0.75rem;
+		margin-left: 0.375rem;
+	}
+
+	.pill-nav a:focus-visible,
+	.pill-nav button:focus-visible {
+		outline: 2px solid var(--color-brand-primary);
+		outline-offset: 2px;
+	}
+
+	/* Na telefonie język zmienia się w menu mobilnym, więc pasek zostaje krótki. */
+	.pill-nav__lang {
+		display: none;
+	}
+
+	@media (min-width: 40rem) {
+		.pill-nav__cta {
+			display: inline-flex;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.pill-nav__links {
+			display: flex;
+		}
+
+		.pill-nav__lang {
+			display: block;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pill-nav__bar,
+		.pill-nav__indicator,
+		.pill-nav__panel,
+		.pill-nav__caret svg,
+		.pill-nav__panel-all svg {
+			transition: none;
+		}
+	}
+</style>

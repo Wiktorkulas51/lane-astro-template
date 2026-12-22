@@ -1,0 +1,20 @@
+{
+  "title": "Zdawalność, a nie obietnice.",
+  "description": "Jak nasi kursanci zdają egzamin w WORD Katowice na tle średniej w mieście. Liczymy tylko pierwsze podejścia.",
+  "demoNote": "Dane dla kursantów, którzy ukończyli kurs w 2025 roku.",
+  "image": {
+    "src": "/images/demo/classroom-1.webp",
+    "alt": "Sala wykładowa Lane z kursantami i tablicą",
+    "placeholder": "Miejsce na zdjęcie, 4:5. Sala wykładowa."
+  },
+  "stats": [
+    { "value": "412", "label": "absolwentów w 2025 roku" },
+    { "value": "68%", "label": "zdało praktykę kategorii B za pierwszym razem" }
+  ],
+  "comparison": [
+    { "label": "Egzamin praktyczny, kategoria B, pierwsze podejście", "school": "68%", "average": "39%" },
+    { "label": "Egzamin teoretyczny, pierwsze podejście", "school": "81%", "average": "55%" }
+  ],
+  "averageLabel": "Średnia WORD Katowice",
+  "schoolLabel": "Lane"
+}

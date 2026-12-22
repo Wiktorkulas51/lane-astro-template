@@ -1,0 +1,90 @@
+---
+// Why: opinie jako karty z oceną; średnia z Google obok nagłówka odpowiada na pytanie „czy inni są zadowoleni”.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import RatingStars from '@components/ui/atoms/RatingStars.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { testimonials } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="testimonial-cards__head">
+      <Heading level={2} variant="section-title">{testimonials.title}</Heading>
+      <p class="testimonial-cards__rating">
+        <strong>{testimonials.rating.score}</strong>
+        <span><RatingStars /> {testimonials.rating.label}</span>
+      </p>
+    </div>
+    <ul class="testimonial-cards__list">
+      {testimonials.items.map((item) => (
+        <li class="testimonial-cards__card">
+          <RatingStars />
+          <blockquote>
+            <Text variant="body" class="testimonial-cards__quote">{item.quote}</Text>
+          </blockquote>
+          <p class="testimonial-cards__author"><strong>{item.author}</strong><span>{item.role}</span></p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Section>
+
+<style is:global>
+  .testimonial-cards__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .testimonial-cards__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    color: var(--color-on-surface-variant);
+    font-size: 0.9375rem;
+  }
+  .testimonial-cards__rating strong {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ui-text-on-light);
+  }
+  .testimonial-cards__rating > span { display: grid; gap: 0.25rem; }
+  .testimonial-cards__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    --ui-rating-color: var(--color-brand-primary);
+  }
+  .testimonial-cards__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--ui-elevation-soft);
+  }
+  .testimonial-cards__card blockquote { margin: 0; flex: 1; }
+  .testimonial-cards__quote { font-size: 1.0625rem; color: var(--ui-text-on-light); }
+  .testimonial-cards__author {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-outline-variant);
+    font-size: 0.9375rem;
+  }
+  .testimonial-cards__author span { color: var(--color-on-surface-variant); }
+  @media (min-width: 56rem) { .testimonial-cards__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

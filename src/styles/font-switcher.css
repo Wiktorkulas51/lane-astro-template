@@ -1,0 +1,19 @@
+/* Optional font switcher. Every non-system option uses the installed Manrope font. */
+
+html[data-font-set="classic"] {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Georgia", serif;
+  font-family: var(--font-sans);
+}
+
+html[data-font-set="editorial"] {
+  --font-sans: "Georgia", serif;
+  --font-heading: "Georgia", serif;
+  font-family: var(--font-sans);
+}
+
+html[data-font-set="minimal"] {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+}

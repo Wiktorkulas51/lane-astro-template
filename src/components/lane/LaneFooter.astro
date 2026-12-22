@@ -1,0 +1,255 @@
+---
+// Stopka Lane: asfalt, ostatnie wezwanie do zapisu, kolumny linków i ogromny wordmark
+// stojący na linii jezdni.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LaneLogo from './LaneLogo.astro';
+import LaneIcon from './LaneIcon.astro';
+import RoadStrip from './RoadStrip.astro';
+import { noOrphans } from '@utils/typography';
+
+interface Props {
+  above?: 'paper' | 'asphalt' | 'mist';
+}
+
+const { above = 'paper' } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { footer, company, header } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const year = new Date().getFullYear();
+---
+
+<footer class="lane-foot lane-dark">
+  {above !== 'asphalt' && <RoadStrip above={above} below="asphalt" />}
+  <div class="lane-wrap lane-foot__top">
+    <div class="lane-foot__call">
+      <p class="lane-foot__title">{noOrphans(t('lane.footerTitle'))}</p>
+      <div class="lane-foot__call-actions">
+        <a class="lane-btn" href={header.cta.href}>
+          <span>{header.cta.label}</span>
+          <span class="lane-btn__dot"><LaneIcon name="arrow" /></span>
+        </a>
+        <a class="lane-foot__phone" href={phoneHref}>
+          <LaneIcon name="phone" />
+          <span>{company.phone}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lane-foot__cols">
+      <div class="lane-foot__about">
+        <LaneLogo tone="light" />
+        <p>{footer.about}</p>
+        <address>
+          <span>{company.address}, {company.zipCode} {company.city}</span>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <span>{company.hours}</span>
+        </address>
+      </div>
+      <nav class="lane-foot__nav" aria-label={footer.aria.quickNav}>
+        {footer.columns.map((column) => (
+          <div>
+            <p class="lane-foot__col-title">{column.title}</p>
+            <ul>
+              {column.links.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  <div class="lane-foot__word" aria-hidden="true">
+    <span>Lane</span>
+  </div>
+
+  <div class="lane-wrap lane-foot__bottom">
+    <p>© {year} {company.fullName.replace(/\.$/, '')}. {footer.copyrightText}</p>
+    <p>{t('lane.demoCompany')}</p>
+    <p>
+      {footer.attribution.prefix} <a href={footer.attribution.href} rel="noopener" target="_blank">{footer.attribution.linkLabel}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .lane-foot {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lane-foot__top {
+    display: grid;
+    gap: 3.5rem;
+    padding-top: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .lane-foot__title {
+    margin: 0 0 1.75rem;
+    max-width: 15ch;
+    font: 700 clamp(2rem, 4.6vw, 3.75rem) / 1.02 var(--lane-font-display);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .lane-foot__call-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .lane-foot__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--lane-on-dark);
+    font: 700 1.25rem/1 var(--lane-font-display);
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    transition: color 0.3s var(--lane-ease);
+  }
+
+  .lane-foot__phone:hover {
+    color: var(--lane-go);
+  }
+
+  .lane-foot__phone :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--lane-go);
+  }
+
+  .lane-foot__cols {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--lane-asphalt-line);
+  }
+
+  .lane-foot__about p {
+    max-width: 30rem;
+    margin: 1.25rem 0;
+    color: var(--lane-on-dark-muted);
+    line-height: 1.6;
+  }
+
+  .lane-foot__about address {
+    display: grid;
+    gap: 0.375rem;
+    font-style: normal;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+  }
+
+  .lane-foot__about a,
+  .lane-foot__nav a,
+  .lane-foot__bottom a {
+    color: var(--lane-on-dark);
+    text-decoration: none;
+    background: linear-gradient(var(--lane-go), var(--lane-go)) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.4s var(--lane-ease), color 0.3s;
+  }
+
+  .lane-foot__about a:hover,
+  .lane-foot__nav a:hover,
+  .lane-foot__bottom a:hover {
+    background-size: 100% 2px;
+  }
+
+  .lane-foot__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .lane-foot__col-title {
+    margin: 0 0 0.875rem;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.875rem;
+  }
+
+  .lane-foot__nav ul {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lane-foot__word {
+    position: relative;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-inline: var(--lane-gutter);
+    line-height: 0.78;
+  }
+
+  .lane-foot__word span {
+    display: block;
+    font: 800 clamp(6rem, 27vw, 26rem) / 0.78 var(--lane-font-display);
+    letter-spacing: -0.07em;
+    color: var(--lane-asphalt-2);
+    text-align: center;
+    transform: translateY(-0.03em);
+  }
+
+  /* Linia jezdni, na której stoi wordmark. */
+  .lane-foot__word::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--lane-go) 0 3.25rem, transparent 3.25rem 5.5rem);
+  }
+
+  .lane-foot__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem 2rem;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.8125rem;
+  }
+
+  .lane-foot__bottom p {
+    margin: 0;
+  }
+
+  .lane-foot__bottom p:last-child {
+    margin-left: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .lane-foot__nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lane-foot__top {
+      grid-template-columns: 1fr;
+    }
+
+    .lane-foot__call {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .lane-foot__title {
+      margin: 0;
+    }
+
+    .lane-foot__cols {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 4rem;
+    }
+  }
+</style>

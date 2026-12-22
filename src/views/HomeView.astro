@@ -1,0 +1,30 @@
+---
+import Layout from '@layouts/Layout.astro';
+import '@styles/global.css';
+import LaneHero from '@components/lane/LaneHero.astro';
+import RoadStrip from '@components/lane/RoadStrip.astro';
+import Departures from '@components/lane/Departures.astro';
+import RouteToLicence from '@components/lane/RouteToLicence.astro';
+import Categories from '@components/lane/Categories.astro';
+import Instructors from '@components/lane/Instructors.astro';
+import PassRate from '@components/lane/PassRate.astro';
+import Reviews from '@components/lane/Reviews.astro';
+import Faq from '@components/lane/Faq.astro';
+import ContactBlock from '@components/lane/ContactBlock.astro';
+---
+
+<Layout>
+  <LaneHero />
+  <Departures />
+  <RouteToLicence />
+  <RoadStrip above="paper" below="asphalt" />
+  <Categories />
+  <RoadStrip above="asphalt" below="paper" reverse />
+  <Instructors />
+  <RoadStrip above="paper" below="asphalt" />
+  <PassRate />
+  <RoadStrip above="asphalt" below="paper" reverse />
+  <Reviews />
+  <Faq tone="mist" />
+  <ContactBlock />
+</Layout>

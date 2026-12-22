@@ -1,0 +1,24 @@
+{
+  "title": "Pass with calm hands.",
+  "description": "Lessons in Katowice in the same car you drive at the exam, with a set start date and a clear price from day one.",
+  "primaryCta": {
+    "label": "Sign up",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "See start dates",
+    "href": "#terminy"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "from 312 reviews"
+  },
+  "avatars": ["/assets/placeholders/avatar-neutral-1.webp", "/assets/placeholders/avatar-neutral-2.webp", "/assets/placeholders/avatar-neutral-3.webp"],
+  "chips": ["Lessons from 6:00", "Same car as the exam", "Training ground in Katowice"],
+  "image": {
+    "src": "/images/demo/hero-car.webp",
+    "alt": "Lane training car with an L sign on the roof",
+    "placeholder": "Photo slot, 4:5. Training car on the training ground."
+  },
+  "imageNote": "Manual car, the same model as at the exam"
+}

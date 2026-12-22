@@ -1,0 +1,165 @@
+---
+// Kontakt na stronie głównej: grafitowa karta z telefonem, adresem i godzinami obok
+// formularza zapisu. Zdjęcie auta na osiedlu pokazuje, gdzie odbywają się jazdy.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LaneIcon from './LaneIcon.astro';
+import LaneForm from './LaneForm.astro';
+import { noOrphans } from '@utils/typography';
+
+interface Props {
+  title?: string;
+  lead?: string;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { company, formMessages, contactPage } = getContent(locale);
+const { title = formMessages.heading, lead = formMessages.intro, headingLevel = 'h2' } = Astro.props;
+const Tag = headingLevel;
+// Etykiety karty są w treści strony kontaktu; bez nich zostają angielskie domyślne.
+const card = contactPage.contactCard ?? { title: 'Talk to us directly', phone: 'Phone', email: 'E-mail', hours: 'Opening hours', address: 'Address' };
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<section id="kontakt" class="lane-section contact" aria-labelledby="contact-title">
+  <div class="lane-wrap contact__grid">
+    <aside class="contact__card lane-dark">
+      <p class="contact__card-title">{card.title}</p>
+      <a class="contact__phone" href={phoneHref}>
+        <span class="sr-only">{card.phone}: </span>
+        <span class="lane-num">{company.phone}</span>
+      </a>
+      <dl class="contact__list">
+        <div>
+          <dt><LaneIcon name="pin" /><span>{card.address}</span></dt>
+          <dd>{company.address}, {company.zipCode} {company.city}</dd>
+        </div>
+        <div>
+          <dt><LaneIcon name="clock" /><span>{card.hours}</span></dt>
+          <dd>{company.hours}</dd>
+        </div>
+        <div>
+          <dt><LaneIcon name="mail" /><span>{card.email}</span></dt>
+          <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+        </div>
+      </dl>
+      <figure class="contact__photo">
+        <img src="/images/demo/city-drive-3.webp" alt={t('lane.contactPhotoAlt')} width="900" height="600" loading="lazy" decoding="async" />
+      </figure>
+    </aside>
+
+    <div class="contact__form">
+      <Tag id="contact-title" class="lane-h2">{noOrphans(title)}</Tag>
+      <p class="lane-lead lane-muted contact__lead">{noOrphans(lead ?? "")}</p>
+      <LaneForm idPrefix={`contact-${headingLevel}`} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .contact__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: var(--lane-radius-lg);
+    overflow: hidden;
+  }
+
+  .contact__card-title {
+    margin: 0;
+    color: var(--lane-on-dark-muted);
+  }
+
+  .contact__phone {
+    color: var(--lane-on-dark);
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.3s var(--lane-ease);
+  }
+
+  .contact__phone:hover {
+    color: var(--lane-go);
+  }
+
+  .contact__list {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .contact__list div {
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--lane-asphalt-line);
+  }
+
+  .contact__list dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.8125rem;
+  }
+
+  .contact__list dt :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--lane-go);
+  }
+
+  .contact__list dd {
+    margin: 0.375rem 0 0;
+    line-height: 1.5;
+  }
+
+  .contact__list a {
+    color: var(--lane-on-dark);
+    text-underline-offset: 0.2em;
+  }
+
+  .contact__photo {
+    margin: auto 0 0;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--lane-radius);
+    overflow: hidden;
+    background: var(--lane-asphalt-2);
+  }
+
+  .contact__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contact__lead {
+    margin: 1.25rem 0 2rem;
+  }
+
+  .contact__form .lane-h2 {
+    max-width: 14ch;
+  }
+
+  @media (min-width: 64rem) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: 4.5rem;
+      align-items: stretch;
+    }
+
+    .contact__form {
+      padding-top: 1rem;
+    }
+  }
+</style>

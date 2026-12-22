@@ -1,0 +1,319 @@
+---
+// Menu mobilne Lane: pełny ekran na grafitowym z kategoriami, kontaktem i CTA.
+// Otwieranie, pułapkę fokusu i Escape obsługuje wspólny src/scripts/drawer.ts.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import LaneLogo from './LaneLogo.astro';
+import LaneIcon from './LaneIcon.astro';
+import CategorySwitch from './CategorySwitch.astro';
+import { departureCategoryId, splitDepartureDate } from '@utils/departures';
+import { localizeHref } from '@/i18n/routes';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company, departures } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+
+// The menu shows the nearest start for the selected category, so it reacts to the same switch as the board.
+const nextStarts = Array.from(
+  departures.items.reduce((byCategory, item) => {
+    const cat = departureCategoryId(item.category);
+    if (!byCategory.has(cat)) byCategory.set(cat, item);
+    return byCategory;
+  }, new Map<string, (typeof departures.items)[number]>()),
+);
+---
+
+<div id="site-nav-drawer" class="lane-drawer" role="dialog" aria-modal="true" aria-label={header.aria.drawer}>
+  <div class="lane-drawer__top">
+    <LaneLogo tone="light" />
+    <button type="button" class="lane-drawer__close" data-navbar-close aria-label={header.aria.menuClose}>
+      <LaneIcon name="close" />
+    </button>
+  </div>
+
+  <nav class="lane-drawer__nav" aria-label={header.aria.navMain}>
+    <ul>
+      {header.items.map((item) => (
+        <li>
+          <a href={item.href} class="lane-drawer__link">{item.label}</a>
+          {item.children && (
+            <ul class="lane-drawer__sub">
+              {item.children.map((child) => (
+                <li><a href={child.href}>{child.label}</a></li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="lane-drawer__cat">
+    <span>{t('lane.categoryLabel')}</span>
+    <CategorySwitch tone="dark" size="lg" />
+    {nextStarts.map(([cat, item]) => {
+      const date = splitDepartureDate(item.date);
+      const full = item.seats === 0;
+      return (
+        <a class:list={['lane-drawer__next', full && 'is-full']} href={localizeHref('/#terminy', locale)} data-cat-row={cat} hidden={cat !== 'b'}>
+          <span class="lane-drawer__next-label">{t('lane.drawerNext')}</span>
+          <span class="lane-drawer__next-date lane-num">{date.day} <small>{date.year}</small></span>
+          <span class="lane-drawer__next-meta">{item.mode}, {item.time}, {item.place}</span>
+          <span class="lane-drawer__next-seats">
+            <span class="lane-drawer__next-light" aria-hidden="true"></span>
+            {full ? departures.waitlistLabel : `${item.seats} ${t('lane.boardSeats')}`}
+            <strong class="lane-num">{item.price}</strong>
+          </span>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="lane-drawer__foot">
+    <a class="lane-btn" href={header.cta.href}>
+      <span>{header.cta.label}</span>
+      <span class="lane-btn__dot"><LaneIcon name="arrow" /></span>
+    </a>
+    <a class="lane-drawer__phone" href={phoneHref}>
+      <LaneIcon name="phone" />
+      <span>{company.phone}</span>
+    </a>
+    <p class="lane-drawer__hours">{company.hours}</p>
+    <LanguageSwitcher tone="dark" />
+  </div>
+  <span class="lane-drawer__road" aria-hidden="true"></span>
+</div>
+
+<style>
+  .lane-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0 var(--lane-gutter) 2.5rem;
+    background: var(--lane-asphalt);
+    color: var(--lane-on-dark);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1rem);
+    transition: opacity 0.35s var(--lane-ease), transform 0.5s var(--lane-ease), visibility 0s linear 0.5s;
+  }
+
+  .lane-drawer:global(.is-open) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s var(--lane-ease), transform 0.5s var(--lane-ease), visibility 0s;
+  }
+
+  .lane-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--lane-bar-h);
+  }
+
+  .lane-drawer__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lane-go);
+    color: var(--lane-asphalt);
+    cursor: pointer;
+  }
+
+  .lane-drawer__close :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .lane-drawer__nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lane-drawer__nav > ul > li {
+    border-bottom: 1px solid var(--lane-asphalt-line);
+  }
+
+  .lane-drawer__link {
+    display: block;
+    padding: 1rem 0;
+    color: var(--lane-on-dark);
+    font: 700 clamp(1.75rem, 8vw, 2.5rem) / 1.05 var(--lane-font-display);
+    letter-spacing: -0.04em;
+    text-decoration: none;
+  }
+
+  .lane-drawer__sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1rem !important;
+  }
+
+  .lane-drawer__sub a {
+    display: inline-flex;
+    padding: 0.5rem 0.875rem;
+    border-radius: 999px;
+    background: var(--lane-asphalt-2);
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .lane-drawer__cat {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--lane-on-dark-muted);
+  }
+
+  .lane-drawer__next {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+    padding: 1.125rem 1.25rem;
+    border-radius: var(--lane-radius);
+    background: var(--lane-asphalt-2);
+    box-shadow: inset 0 0 0 1px var(--lane-asphalt-line);
+    color: var(--lane-on-dark);
+    text-decoration: none;
+  }
+
+  .lane-drawer__next[hidden] {
+    display: none;
+  }
+
+  .lane-drawer__next-label {
+    color: var(--lane-on-dark-muted);
+    font-size: 0.8125rem;
+  }
+
+  .lane-drawer__next-date {
+    font: 700 1.625rem/1.1 var(--lane-font-display);
+    letter-spacing: -0.03em;
+  }
+
+  .lane-drawer__next-date small {
+    color: var(--lane-on-dark-muted);
+    font: 500 0.875rem/1 var(--lane-font-body);
+    letter-spacing: 0;
+  }
+
+  .lane-drawer__next-meta {
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+  }
+
+  .lane-drawer__next-seats {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+  }
+
+  .lane-drawer__next-seats strong {
+    margin-left: auto;
+  }
+
+  .lane-drawer__next-light {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--lane-go);
+    box-shadow: 0 0 0.75rem rgb(43 212 107 / 0.6);
+  }
+
+  .is-full .lane-drawer__next-light {
+    background: var(--lane-asphalt-line);
+    box-shadow: none;
+  }
+
+  /* Links roll in one after another when the menu opens, like lane markings passing by. */
+  .lane-drawer:global(.is-open) .lane-drawer__nav > ul > li,
+  .lane-drawer:global(.is-open) .lane-drawer__cat {
+    animation: drawer-item-in 0.55s var(--lane-ease) both;
+  }
+
+  .lane-drawer:global(.is-open) .lane-drawer__nav > ul > li:nth-child(2) { animation-delay: 50ms; }
+  .lane-drawer:global(.is-open) .lane-drawer__nav > ul > li:nth-child(3) { animation-delay: 100ms; }
+  .lane-drawer:global(.is-open) .lane-drawer__nav > ul > li:nth-child(4) { animation-delay: 150ms; }
+  .lane-drawer:global(.is-open) .lane-drawer__nav > ul > li:nth-child(5) { animation-delay: 200ms; }
+  .lane-drawer:global(.is-open) .lane-drawer__cat { animation-delay: 220ms; }
+
+  @keyframes drawer-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  .lane-drawer__foot {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    margin-top: auto;
+  }
+
+  .lane-drawer__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--lane-on-dark);
+    font: 700 1.25rem/1 var(--lane-font-display);
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .lane-drawer__phone :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--lane-go);
+  }
+
+  .lane-drawer__hours {
+    margin: 0;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+  }
+
+  .lane-drawer__road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--lane-go) 0 2.5rem, transparent 2.5rem 4rem);
+  }
+
+  @media (min-width: 64rem) {
+    .lane-drawer {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lane-drawer,
+    .lane-drawer:global(.is-open) {
+      transition: none;
+      transform: none;
+    }
+
+    .lane-drawer:global(.is-open) .lane-drawer__nav > ul > li,
+    .lane-drawer:global(.is-open) .lane-drawer__cat {
+      animation: none;
+    }
+  }
+</style>

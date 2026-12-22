@@ -1,0 +1,25 @@
+{
+  "title": "Najbliższe terminy kursów",
+  "description": "Wybierz termin startu i tryb. Ceny są od, a ostateczna cena zależy od pakietu.",
+  "demoNote": "Terminy, liczba miejsc i ceny są orientacyjne.",
+  "columns": {
+    "date": "Start",
+    "category": "Kategoria",
+    "mode": "Tryb",
+    "time": "Godzina",
+    "place": "Miejsce",
+    "seats": "Wolne miejsca",
+    "price": "Cena od"
+  },
+  "waitlistLabel": "Lista rezerwowa",
+  "items": [
+    { "date": "1 marca 2027", "category": "B", "mode": "dzienny", "time": "8:00", "place": "siedziba", "seats": 7, "price": "2 890 zł" },
+    { "date": "8 marca 2027", "category": "B", "mode": "wieczorowy", "time": "17:30", "place": "filia Ligota", "seats": 4, "price": "2 690 zł" },
+    { "date": "13 marca 2027", "category": "A", "mode": "weekendowy", "time": "9:00", "place": "siedziba", "seats": 0, "price": "2 490 zł" },
+    { "date": "15 marca 2027", "category": "B+E", "mode": "intensywny, 2 tygodnie", "time": "8:00", "place": "siedziba", "seats": 2, "price": "2 390 zł" },
+    { "date": "22 marca 2027", "category": "C", "mode": "dzienny", "time": "8:00", "place": "filia Ligota", "seats": 9, "price": "4 900 zł" },
+    { "date": "5 kwietnia 2027", "category": "B", "mode": "intensywny, 3 tygodnie", "time": "8:00", "place": "siedziba", "seats": 5, "price": "3 490 zł" },
+    { "date": "10 kwietnia 2027", "category": "B", "mode": "weekendowy", "time": "9:00", "place": "filia Ligota", "seats": 6, "price": "2 790 zł" },
+    { "date": "19 kwietnia 2027", "category": "B", "mode": "wieczorowy", "time": "17:30", "place": "siedziba", "seats": 3, "price": "2 690 zł" }
+  ]
+}

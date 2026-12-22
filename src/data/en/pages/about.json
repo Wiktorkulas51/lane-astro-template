@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "About Lane Driving School in Katowice",
+    "description": "Lane Driving School in Katowice since 2009: the training ground, the fleet and instructors who teach calmly, step by step."
+  },
+  "label": "About",
+  "heroImage": {
+    "alt": "Lane classroom and training car",
+    "note": "Since 2009 in Katowice"
+  },
+  "tagline": "About the school",
+  "title": "Calm lessons since 2009.",
+  "lead": "We have taught people in Katowice to drive since 2009. We keep classes small, the cars in good shape and the plan clear.",
+  "sections": [
+    {
+      "heading": "History",
+      "body": "We started in 2009 with two cars and a small room on the first floor. Today we run a head office and a branch in Ligota."
+    },
+    {
+      "heading": "Training ground and fleet",
+      "body": "Our training ground in Katowice is open daily from 6:00 to 20:00. The fleet has 9 cars, 2 motorcycles and 1 truck, all serviced before each season."
+    },
+    {
+      "heading": "Our team",
+      "body": "Our instructors have between 5 and 14 years of experience. Each one knows the exam routes well and teaches with patience."
+    }
+  ],
+  "cta": {
+    "label": "Sign up",
+    "href": "/contact/"
+  }
+}

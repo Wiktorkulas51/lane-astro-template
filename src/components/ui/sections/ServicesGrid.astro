@@ -1,0 +1,116 @@
+---
+// Why: usługi jako karty ze zdjęciem, bez numerów, bo to nie są kroki. Cała karta jest linkiem do usługi.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { services } = getContent(getLocale(Astro));
+
+interface Props {
+  /** Na stronie usług link „wszystkie usługi” prowadziłby do tej samej strony. */
+  showLink?: boolean;
+  /** Na stronie usług nagłówek powtarzałby tytuł z hero. */
+  showHead?: boolean;
+  id?: string;
+}
+
+const { showLink = true, showHead = true, id } = Astro.props;
+---
+
+<Section id={id}>
+  <Container>
+    {showHead && <div class="services-grid__head">
+      <div class="services-grid__intro">
+        <Heading level={2} variant="section-title">{services.title}</Heading>
+        <Text variant="lead">{services.description}</Text>
+      </div>
+      {showLink && <Button href={services.link.href} variant="outline">{services.link.label}</Button>}
+    </div>}
+    <ul class="services-grid__list">
+      {services.items.map((item) => (
+        <li>
+          <a class="services-grid__card" href={item.href}>
+            <ImageSlot class="services-grid__media" {...item.image}>
+              <span class="services-grid__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+            </ImageSlot>
+            <span class="services-grid__body">
+              <Heading level={3} variant="feature-title">{item.title}</Heading>
+              <Text variant="body" class="ui-text-on-light-subtle">{item.description}</Text>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Section>
+
+<style is:global>
+  .services-grid__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .services-grid__intro {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+  .services-grid__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .services-grid__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    height: 100%;
+    padding: 0.75rem 0.75rem 1.5rem;
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--ui-elevation-soft);
+    text-decoration: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .services-grid__card:hover { transform: translateY(-4px); }
+  .services-grid__media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--ui-radius-lg);
+  }
+  .services-grid__arrow {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--ui-radius-full);
+    background: var(--color-brand-accent);
+    color: var(--color-brand-dark);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .services-grid__card:hover .services-grid__arrow { transform: rotate(45deg); }
+  .services-grid__arrow svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .services-grid__body {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0 0.75rem;
+  }
+  @media (min-width: 40rem) { .services-grid__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 72rem) { .services-grid__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .services-grid__card, .services-grid__arrow { transition: none; }
+  }
+</style>

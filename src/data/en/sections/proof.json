@@ -1,0 +1,20 @@
+{
+  "title": "Pass rates, not promises.",
+  "description": "How our students do at the WORD exam in Katowice, compared with the city average. We count first attempts only.",
+  "demoNote": "Figures for students who finished a course in 2025.",
+  "image": {
+    "src": "/images/demo/classroom-1.webp",
+    "alt": "Lane theory classroom with students and a whiteboard",
+    "placeholder": "Photo slot, 4:5. Theory classroom."
+  },
+  "stats": [
+    { "value": "412", "label": "graduates in 2025" },
+    { "value": "68%", "label": "passed practical category B on the first attempt" }
+  ],
+  "comparison": [
+    { "label": "Practical exam, category B, first attempt", "school": "68%", "average": "39%" },
+    { "label": "Theory exam, first attempt", "school": "81%", "average": "55%" }
+  ],
+  "averageLabel": "WORD Katowice average",
+  "schoolLabel": "Lane"
+}

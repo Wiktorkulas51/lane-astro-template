@@ -1,0 +1,8 @@
+{
+  "title": "Wybierz termin i przyjdź na pierwszą lekcję.",
+  "description": "Oddzwonimy w ciągu jednego dnia roboczego, dobierzemy kategorię i tryb oraz wyślemy cenę na piśmie.",
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,317 @@
+---
+// Hero Lane: grafitowe tło, ogromne hasło, auto szkoleniowe stojące na drodze.
+// Jedyny ruch na wejściu: auto podjeżdża raz z lewej. Etykiety stoją wokół auta, nie na nim.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import LaneIcon from './LaneIcon.astro';
+import { noOrphans } from '@utils/typography';
+
+const locale = getLocale(Astro);
+const { hero } = getContent(locale);
+const chipIcons = ['clock', 'wheel', 'sign-info'] as const;
+---
+
+<section class="hero lane-dark" data-hero data-variant="b" aria-labelledby="hero-title">
+  <div class="hero__light" aria-hidden="true"></div>
+
+  <div class="lane-wrap hero__grid">
+    <h1 id="hero-title" class="lane-h1 hero__title">{noOrphans(hero.title)}</h1>
+
+    <div class="hero__copy">
+      <p class="lane-lead hero__lead">{noOrphans(hero.description)}</p>
+      <div class="hero__actions">
+        <a class="lane-btn" href={hero.primaryCta.href}>
+          <span>{hero.primaryCta.label}</span>
+          <span class="lane-btn__dot"><LaneIcon name="arrow" /></span>
+        </a>
+        <a class="lane-btn lane-btn--ghost" href={hero.secondaryCta.href}>
+          <span>{hero.secondaryCta.label}</span>
+          <span class="lane-btn__dot"><LaneIcon name="arrow-down" /></span>
+        </a>
+      </div>
+      <div class="hero__rating">
+        <span class="hero__avatars" aria-hidden="true">
+          {hero.avatars.map((src) => <img src={src} alt="" width="40" height="40" loading="lazy" decoding="async" />)}
+        </span>
+        <span class="hero__score">
+          <span class="hero__stars" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(() => <LaneIcon name="star" />)}
+          </span>
+          <span><strong>{hero.rating.score}</strong> {hero.rating.label}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__stage">
+    <div class="hero__road" aria-hidden="true">
+      <span class="hero__road-edge"></span>
+      <span class="hero__road-center"></span>
+    </div>
+    <div class="lane-wrap hero__car-wrap">
+      <figure class="hero__car">
+        <img src={hero.image.src} alt={hero.image.alt} width="1454" height="694" fetchpriority="high" decoding="async" />
+        <ul class="hero__chips">
+          {hero.chips.map((chip, index) => (
+            <li class={`lane-chip hero__chip hero__chip--${index + 1}`}>
+              <LaneIcon name={chipIcons[index % chipIcons.length]} />
+              <span>{chip}</span>
+            </li>
+          ))}
+        </ul>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  /* Reflektor z góry: miękkie światło kieruje wzrok na hasło i auto. */
+  .hero__light {
+    position: absolute;
+    inset: -20% 0 auto;
+    height: 120%;
+    z-index: -1;
+    background:
+      radial-gradient(60% 45% at 62% 0%, rgb(244 245 240 / 0.09), transparent 70%),
+      radial-gradient(40% 30% at 70% 78%, rgb(43 212 107 / 0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .hero__title {
+    max-width: 11ch;
+    font-size: clamp(3rem, 9.6vw, 8.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: 1.75rem;
+    justify-items: start;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.9375rem;
+    color: var(--lane-on-dark-muted);
+  }
+
+  .hero__rating strong {
+    color: var(--lane-on-dark);
+    font-family: var(--lane-font-display);
+  }
+
+  .hero__avatars {
+    display: flex;
+  }
+
+  .hero__avatars img {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: -0.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--lane-asphalt);
+    background: var(--lane-asphalt-3);
+    object-fit: cover;
+  }
+
+  .hero__avatars img:first-child {
+    margin-left: 0;
+    background: var(--lane-go);
+  }
+
+  .hero__avatars img:nth-child(2) {
+    background: var(--lane-marking);
+  }
+
+  .hero__score {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .hero__stars {
+    display: flex;
+    gap: 0.125rem;
+    color: var(--lane-go);
+  }
+
+  .hero__stars :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  /* Scena: droga na dole hero, auto stoi kołami na górnym pasie. */
+  .hero__stage {
+    --road-h: clamp(5rem, 11vw, 9rem);
+    position: relative;
+    margin-top: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .hero__road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--road-h);
+    background: var(--lane-asphalt-2);
+    border-top: 1px solid var(--lane-asphalt-line);
+  }
+
+  .hero__road-edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16%;
+    height: 2px;
+    background: var(--lane-marking);
+    opacity: 0.45;
+  }
+
+  .hero__road-center {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 46%;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--lane-marking) 0 3.25rem, transparent 3.25rem 5.5rem);
+    opacity: 0.85;
+  }
+
+  /* Padding zamiast marginesu na figurze, bo margines zapadał się poza scenę. */
+  .hero__car-wrap {
+    position: relative;
+    padding-bottom: calc(var(--road-h) * 0.58);
+  }
+
+  /* Koła stoją na górnym pasie: dół auta wypada nad linią środkową. */
+  .hero__car {
+    position: relative;
+    margin: 0 0 0 auto;
+    width: min(100%, 52rem);
+  }
+
+  /* Cień kontaktowy pod autem, żeby nie wisiało nad asfaltem. */
+  .hero__car::before {
+    content: '';
+    position: absolute;
+    left: 4%;
+    right: 2%;
+    bottom: -3%;
+    height: 14%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
+    filter: blur(4px);
+  }
+
+  .hero__car img {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .hero__chips {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Telefon: etykiety stoją w rzędzie nad autem, żeby nie zasłaniały karoserii. */
+  .hero__car {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__chips {
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero__chip--3 {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .hero__car {
+      display: block;
+    }
+
+    .hero__chips {
+      display: block;
+      margin: 0;
+    }
+
+    .hero__chip {
+      position: absolute;
+    }
+
+    /* Nad maską, z dala od hasła i karoserii. */
+    .hero__chip--1 {
+      top: 6%;
+      right: 4%;
+    }
+
+    /* Pod pierwszą, schodkowo, nadal nad maską. */
+    .hero__chip--2 {
+      top: 18.5%;
+      right: -1%;
+    }
+  }
+
+
+  /* Wybrany wariant B: hasło przez całą szerokość, auto po prawej nachodzi na jego dół. */
+  @media (min-width: 64rem) {
+    .hero[data-variant='b'] .hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'title title'
+        'copy .';
+      row-gap: 2.5rem;
+    }
+
+    .hero[data-variant='b'] .hero__title {
+      grid-area: title;
+      max-width: none;
+    }
+
+    .hero[data-variant='b'] .hero__copy {
+      grid-area: copy;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero[data-variant='b'] .hero__stage {
+      margin-top: clamp(-14rem, -15vw, -9rem);
+    }
+
+    .hero[data-variant='b'] .hero__car {
+      width: min(56%, 46rem);
+      margin-right: -1%;
+    }
+  }
+</style>

@@ -1,0 +1,381 @@
+---
+// Tablica odjazdów: najbliższe terminy kursów jak na dworcu. Wiersze filtruje wspólny
+// przełącznik kategorii; przycisk „wszystkie” pokazuje pełną listę.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LaneIcon from './LaneIcon.astro';
+import CategorySwitch from './CategorySwitch.astro';
+import { noOrphans } from '@utils/typography';
+import { departureCategoryId as catId, splitDepartureDate as splitDate } from '@utils/departures';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { departures, header } = getContent(locale);
+---
+
+<section id="terminy" class="lane-section board-section" aria-labelledby="board-title">
+  <div class="lane-wrap">
+    <div class="board" data-cat-board>
+      <div class="board__head">
+        <div>
+          <h2 id="board-title" class="lane-h2 board__title">{noOrphans(departures.title)}</h2>
+          <p class="board__desc">{noOrphans(departures.description)}</p>
+        </div>
+        <div class="board__filters">
+          <CategorySwitch tone="dark" />
+          <button type="button" class="board__all" aria-pressed="false" data-board-all>
+            {t('lane.boardAll')}
+          </button>
+        </div>
+      </div>
+
+      <div class="board__table" role="table" aria-label={departures.title}>
+        <div class="board__row board__row--head" role="row">
+          <span role="columnheader">{departures.columns.date}</span>
+          <span role="columnheader">{departures.columns.category}</span>
+          <span role="columnheader">{departures.columns.mode}</span>
+          <span role="columnheader">{departures.columns.time}</span>
+          <span role="columnheader">{departures.columns.place}</span>
+          <span role="columnheader">{departures.columns.seats}</span>
+          <span role="columnheader">{departures.columns.price}</span>
+          <span role="columnheader" class="sr-only">{header.cta.label}</span>
+        </div>
+        {departures.items.map((item) => {
+          const date = splitDate(item.date);
+          const full = item.seats === 0;
+          const cat = catId(item.category);
+          return (
+            <div class:list={['board__row', full && 'is-full']} role="row" data-cat-row={cat} hidden={cat !== 'b'}>
+              <span role="cell" class="board__date">
+                <span class="lane-num">{date.day}</span>
+                <small>{date.year}</small>
+              </span>
+              <span role="cell" class="board__cat">{item.category}</span>
+              <span role="cell" class="board__mode">{item.mode}</span>
+              <span role="cell" class="board__time lane-num">{item.time}</span>
+              <span role="cell" class="board__place">{item.place}</span>
+              <span role="cell" class="board__seats">
+                <span class="board__light" aria-hidden="true"></span>
+                {full ? departures.waitlistLabel : <span><strong class="lane-num">{item.seats}</strong> {t('lane.boardSeats')}</span>}
+              </span>
+              <span role="cell" class="board__price lane-num">{item.price}</span>
+              <span role="cell" class="board__go">
+                <a href={header.cta.href} aria-label={`${header.cta.label}: ${item.category}, ${item.date}`}>
+                  <LaneIcon name="arrow" />
+                </a>
+              </span>
+            </div>
+          );
+        })}
+        <p class="board__empty" data-cat-empty hidden>{t('lane.boardEmpty')}</p>
+      </div>
+      <p class="board__note">{departures.demoNote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .board {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border-radius: var(--lane-radius-lg);
+    background: var(--lane-asphalt);
+    color: var(--lane-on-dark);
+    overflow: hidden;
+  }
+
+  /* Linia jezdni wzdłuż górnej krawędzi tablicy łączy ją z językiem drogi. */
+  .board::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--lane-go) 0 2.5rem, transparent 2.5rem 4rem);
+  }
+
+  .board__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .board__title {
+    max-width: 14ch;
+  }
+
+  .board__desc {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    color: var(--lane-on-dark-muted);
+    line-height: 1.55;
+  }
+
+  .board__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .board__all {
+    height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--lane-on-dark-muted);
+    font: 600 0.875rem/1 var(--lane-font-body);
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--lane-asphalt-line);
+    transition: color 0.3s, box-shadow 0.3s, background-color 0.3s;
+  }
+
+  .board__all:hover {
+    color: var(--lane-on-dark);
+    box-shadow: inset 0 0 0 1px var(--lane-on-dark-muted);
+  }
+
+  .board__all[aria-pressed='true'] {
+    background: var(--lane-on-dark);
+    color: var(--lane-asphalt);
+    box-shadow: none;
+  }
+
+  .board__table {
+    display: grid;
+  }
+
+  .board__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'date date go'
+      'cat mode go'
+      'seats price go';
+    align-items: center;
+    gap: 0.375rem 0.875rem;
+    padding: 1.125rem 0;
+    border-top: 1px solid var(--lane-asphalt-line);
+    transition: background-color 0.35s var(--lane-ease);
+  }
+
+  .board__row--head,
+  .board__row[hidden] {
+    display: none;
+  }
+
+  .board__date {
+    grid-area: date;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .board__date .lane-num {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .board__date small {
+    color: var(--lane-on-dark-muted);
+    font-size: 0.8125rem;
+  }
+
+  .board__cat {
+    grid-area: cat;
+    font-family: var(--lane-font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  .board__mode {
+    grid-area: mode;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+  }
+
+  .board__time,
+  .board__place {
+    display: none;
+  }
+
+  .board__seats {
+    grid-area: seats;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--lane-on-dark-muted);
+    white-space: nowrap;
+  }
+
+  .board__seats strong {
+    color: var(--lane-on-dark);
+  }
+
+  /* Światło stanu: zielone, gdy są miejsca, wygaszone przy liście rezerwowej. */
+  .board__light {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--lane-go);
+    box-shadow: 0 0 0.75rem rgb(43 212 107 / 0.6);
+  }
+
+  .is-full .board__light {
+    background: var(--lane-asphalt-line);
+    box-shadow: none;
+  }
+
+  .is-full .board__date,
+  .is-full .board__cat,
+  .is-full .board__price {
+    opacity: 0.55;
+  }
+
+  .board__price {
+    grid-area: price;
+    justify-self: start;
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .board__go {
+    grid-area: go;
+  }
+
+  .board__go a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--lane-asphalt-3);
+    color: var(--lane-on-dark);
+    transition: background-color 0.35s var(--lane-ease), color 0.35s var(--lane-ease), transform 0.35s var(--lane-ease);
+  }
+
+  .board__go :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .board__row:not(.board__row--head):hover {
+    background: var(--lane-asphalt-2);
+  }
+
+  .board__row:hover .board__go a,
+  .board__go a:focus-visible {
+    background: var(--lane-go);
+    color: var(--lane-asphalt);
+    transform: translateX(0.25rem);
+  }
+
+  /* Rows pull in like cars leaving a stop, only after the visitor changes the category, never on load. */
+  :global(html[data-cat-moved]) .board__row:not(.board__row--head):not([hidden]) {
+    animation: board-row-in 0.5s var(--lane-ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  @keyframes board-row-in {
+    from {
+      opacity: 0;
+      transform: translateX(-1.25rem);
+    }
+  }
+
+  .board__empty {
+    margin: 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--lane-asphalt-line);
+    color: var(--lane-on-dark-muted);
+  }
+
+  .board__note {
+    margin: 1.5rem 0 0;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 64rem) {
+    .board__head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+
+    .board__row {
+      grid-template-columns: 13rem 5rem minmax(0, 1.2fr) 4rem minmax(0, 1fr) 8rem 6.5rem 3rem;
+      grid-template-areas: 'date cat mode time place seats price go';
+      gap: 1.25rem;
+      padding: 1rem 1rem;
+      margin-inline: -1rem;
+      border-radius: var(--lane-radius);
+      border-top: 0;
+      box-shadow: 0 -1px 0 var(--lane-asphalt-line);
+    }
+
+    .board__row--head {
+      display: grid;
+      padding-block: 0 0.75rem;
+      box-shadow: none;
+      color: var(--lane-on-dark-muted);
+      font-size: 0.8125rem;
+    }
+
+    .board__row--head span:nth-child(1) { grid-area: date; }
+    .board__row--head span:nth-child(2) { grid-area: cat; }
+    .board__row--head span:nth-child(3) { grid-area: mode; }
+    .board__row--head span:nth-child(4) { grid-area: time; }
+    .board__row--head span:nth-child(5) { grid-area: place; }
+    .board__row--head span:nth-child(6) { grid-area: seats; }
+    .board__row--head span:nth-child(7) { grid-area: price; }
+
+    /* Polskie miesiące są długie, więc rok stoi pod datą. */
+    .board__date {
+      display: grid;
+      gap: 0.125rem;
+      white-space: nowrap;
+    }
+
+    .board__mode {
+      color: var(--lane-on-dark);
+    }
+
+    .board__time,
+    .board__place {
+      display: block;
+    }
+
+    .board__time {
+      grid-area: time;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .board__place {
+      grid-area: place;
+      color: var(--lane-on-dark-muted);
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .board__row,
+    .board__go a {
+      transition: none;
+    }
+
+    .board__row:hover .board__go a {
+      transform: none;
+    }
+
+    :global(html[data-cat-moved]) .board__row:not(.board__row--head):not([hidden]) {
+      animation: none;
+    }
+  }
+</style>

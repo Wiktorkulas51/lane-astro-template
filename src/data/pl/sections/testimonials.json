@@ -1,0 +1,62 @@
+{
+  "title": "Co mówią kursanci i rodzice",
+  "rating": {
+    "score": "4,9",
+    "label": "z 312 opinii"
+  },
+  "demoNote": "Wybrane opinie kursantów i rodziców.",
+  "groupLabels": {
+    "students": "Kursanci",
+    "parents": "Rodzice"
+  },
+  "items": [
+    {
+      "quote": "Rondo w mieście budziło sporo obaw. Po trzecim tygodniu instruktor prowadził przez nie spokojnie, a egzamin udało się zdać za pierwszym podejściem.",
+      "author": "Julia K.",
+      "avatar": "/assets/placeholders/avatar-neutral-1.webp",
+      "role": "18 lat, kurs kat. B",
+      "category": "Kategoria B",
+      "group": "students"
+    },
+    {
+      "quote": "Od pierwszego dnia było jasne wszystko: cena, terminy i to, co się dzieje, gdy trzeba odwołać lekcję. Na rachunku nie było niespodzianek.",
+      "author": "Mateusz W.",
+      "avatar": "/assets/placeholders/avatar-neutral-2.webp",
+      "role": "19 lat, kurs kat. B",
+      "category": "Kategoria B",
+      "group": "students"
+    },
+    {
+      "quote": "Nauka odbywała się na tym samym aucie, co egzamin. Test wewnętrzny był uczciwy i wiadomo było, co poprawić przed WORD.",
+      "author": "Kamil S.",
+      "avatar": "/assets/placeholders/avatar-neutral-3.webp",
+      "role": "17 lat, kurs kat. B",
+      "category": "Kategoria B",
+      "group": "students"
+    },
+    {
+      "quote": "Pakiet opłaciliśmy z góry i znaliśmy sumę przed pierwszą lekcją. Po każdej jeździe instruktorzy dzwonili i mówili, jak poszło.",
+      "author": "Anna M.",
+      "avatar": "/assets/placeholders/avatar-neutral-4.webp",
+      "role": "mama kursanta",
+      "category": "Kategoria B",
+      "group": "parents"
+    },
+    {
+      "quote": "Syn martwił się trasą. Szkoła wytłumaczyła każdy krok i każdy koszt, więc zaplanowaliśmy to razem.",
+      "author": "Robert P.",
+      "avatar": "/assets/placeholders/avatar-neutral-5.webp",
+      "role": "tata kursanta",
+      "category": "Kategoria B",
+      "group": "parents"
+    },
+    {
+      "quote": "Filia w Ligocie jest blisko domu, a wieczorne zajęcia pasują do szkoły. Dobra komunikacja i uczciwe ceny.",
+      "author": "Karolina D.",
+      "avatar": "/assets/placeholders/avatar-neutral-6.webp",
+      "role": "mama kursanta",
+      "category": "Kategoria B",
+      "group": "parents"
+    }
+  ]
+}

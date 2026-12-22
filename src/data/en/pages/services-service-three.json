@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Category C and B+E courses in Katowice",
+    "description": "Category C truck and B+E trailer courses in Katowice with a fixed price, a clear plan and the WORD Katowice exam."
+  },
+  "label": "Category C and B+E",
+  "heroImage": {
+    "alt": "Training truck and a car with a trailer",
+    "note": "C from 4,900 PLN, B+E from 1,890 PLN"
+  },
+  "tagline": "Courses, C and B+E",
+  "title": "Category C and B+E: trucks and cars with trailers.",
+  "lead": "Two courses for heavier vehicles. C is for trucks, B+E adds a trailer on top of category B.",
+  "sections": [
+    {
+      "heading": "Category C",
+      "body": "For drivers from 21. 30 hours of theory and 80 hours of practice, in a truck on the training ground and in the city."
+    },
+    {
+      "heading": "Category B+E",
+      "body": "For drivers with category B from 18. 10 hours of theory, 10 hours of practice with a trailer and a practical exam on a trailer."
+    },
+    {
+      "heading": "Clear price",
+      "body": "Each package price is set before the course starts. The medical exam and WORD fees are listed separately."
+    }
+  ],
+  "schedule": {
+    "title": "Category C, week by week",
+    "items": [
+      { "title": "Week 1: sign-up", "body": "Contract, medical certificate for category C and PKK profile." },
+      { "title": "Week 2: theory", "body": "Theory classes and online practice tests for category C." },
+      { "title": "Week 3: first drive", "body": "The first lesson in the truck on the training ground." },
+      { "title": "Weeks 4 to 6: city", "body": "Lessons on city roads with a heavy vehicle, once or twice a week." },
+      { "title": "Week 7: internal exam", "body": "An exam under real conditions, then the WORD booking." },
+      { "title": "Week 8: WORD", "body": "The practical exam at WORD Katowice." }
+    ]
+  },
+  "facts": [
+    { "label": "Minimum age", "value": "21 for C, 18 for B+E" },
+    { "label": "Hours", "value": "C: 30 theory, 80 practice. B+E: 10 theory, 10 practice" },
+    { "label": "From", "value": "4,900 PLN for C, 1,890 PLN for B+E" },
+    { "label": "Course time", "value": "C: 8 to 10 weeks. B+E: 2 to 3 weeks" }
+  ],
+  "faq": [
+    {
+      "question": "Can I take B+E without category B?",
+      "answer": "No. B+E is added to category B, so you need your B licence first."
+    },
+    {
+      "question": "Do I need a medical exam for category C?",
+      "answer": "Yes. A medical certificate for a heavier vehicle is required, and we help you book it."
+    },
+    {
+      "question": "How long does B+E take?",
+      "answer": "Usually 2 to 3 weeks, depending on whether you choose the standard or the intensive package."
+    }
+  ],
+  "cta": {
+    "label": "Sign up",
+    "href": "/contact/"
+  }
+}

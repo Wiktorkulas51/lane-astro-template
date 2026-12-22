@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Kategoria B, kurs samochodowy w Katowicach",
+    "description": "Kurs kategorii B w Katowicach: 30 godzin teorii, 30 godzin praktyki, stała cena i jasny plan tygodniowy. Od 17 lat z opiekunem."
+  },
+  "label": "Kategoria B",
+  "heroImage": {
+    "alt": "Auto szkoleniowe na ulicy w Katowicach",
+    "note": "Od 2 690 zł"
+  },
+  "tagline": "Kursy, kategoria B",
+  "title": "Kategoria B: spokojna droga do pierwszego prawa jazdy.",
+  "lead": "Kurs samochodowy na najczęstsze prawo jazdy. Dostajesz jasny plan tygodniowy, auto jak na egzaminie i cenę, która się nie zmienia.",
+  "sections": [
+    {
+      "heading": "Dla kogo",
+      "body": "Osoby od 17 lat z opiekunem oraz dorośli, którzy chcą prowadzić własne auto."
+    },
+    {
+      "heading": "Co jest w zakresie",
+      "body": "30 godzin teorii, 30 godzin praktyki, egzamin wewnętrzny i pomoc przy zapisie na egzamin WORD. Pakiety dodają godziny albo tryb intensywny."
+    },
+    {
+      "heading": "Jasna cena",
+      "body": "Cena pakietu jest ustalona przed startem kursu. Płacisz jednorazowo albo w ratach zapisanych w umowie."
+    }
+  ],
+  "schedule": {
+    "title": "Tydzień po tygodniu",
+    "items": [
+      { "title": "Tydzień 1: zapis", "body": "Umowa, badanie lekarskie, profil PKK i pierwsza lekcja teorii." },
+      { "title": "Tydzień 2: teoria", "body": "Zajęcia teoretyczne dwa wieczory w tygodniu lub w weekendy, plus testy próbne online." },
+      { "title": "Tydzień 3: pierwsza jazda", "body": "Pierwsza lekcja na placu manewrowym, z podstawową obsługą auta i manewrami." },
+      { "title": "Tygodnie 4 i 5: miasto", "body": "Ruch, ronda i trudne skrzyżowania, jedna lub dwie lekcje w tygodniu." },
+      { "title": "Tydzień 6: egzamin wewnętrzny", "body": "Egzamin w warunkach egzaminacyjnych i uczciwa ocena gotowości." },
+      { "title": "Tydzień 7: WORD", "body": "Zapis i egzamin w WORD Katowice. Najpierw teoria, potem praktyka." }
+    ]
+  },
+  "facts": [
+    { "label": "Wiek minimalny", "value": "17 lat z opiekunem" },
+    { "label": "Godziny", "value": "30 teorii, 30 praktyki" },
+    { "label": "Cena od", "value": "2 690 zł" },
+    { "label": "Czas kursu", "value": "6 do 8 tygodni" }
+  ],
+  "faq": [
+    {
+      "question": "Czy mogę zacząć, będąc jeszcze w szkole?",
+      "answer": "Tak, od 17 lat z opiekunem. Rodzic lub opiekun podpisuje zgodę przy zapisie."
+    },
+    {
+      "question": "Czy mogę później zmienić tryb?",
+      "answer": "Tak, jeśli w wybranym trybie jest wolne miejsce. Różnicę w cenie ustalamy na piśmie przed zmianą."
+    },
+    {
+      "question": "Gdzie jest plac manewrowy?",
+      "answer": "Plac manewrowy i siedziba są w Katowicach, a filia w Ligocie. Miejsce potwierdzamy przy zapisie."
+    }
+  ],
+  "cta": {
+    "label": "Zapisz się",
+    "href": "/contact/"
+  }
+}

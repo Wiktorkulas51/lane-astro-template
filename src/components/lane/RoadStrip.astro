@@ -1,0 +1,104 @@
+---
+// DEC-01: pas drogi jako granica między pasmami strony. Linia środkowa rysuje się
+// przy przewijaniu (CSS scroll-driven animation); bez wsparcia albo przy reduced motion
+// stoi w całości.
+interface Props {
+  /** Kolor tła nad pasem i pod nim, żeby krawędzie jezdni łączyły się z sąsiednimi sekcjami. */
+  above?: 'paper' | 'asphalt' | 'mist';
+  below?: 'paper' | 'asphalt' | 'mist';
+  size?: 'md' | 'lg';
+  reverse?: boolean;
+  class?: string;
+}
+
+const { above = 'paper', below = 'asphalt', size = 'md', reverse = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={['road', `road--${size}`, `road--above-${above}`, `road--below-${below}`, reverse && 'road--reverse', className]}
+  aria-hidden="true"
+>
+  <span class="road__edge road__edge--top"></span>
+  <span class="road__center"></span>
+  <span class="road__edge road__edge--bottom"></span>
+</div>
+
+<style>
+  .road {
+    --road-h: clamp(3.25rem, 6vw, 5rem);
+    position: relative;
+    height: var(--road-h);
+    background: var(--lane-asphalt);
+    overflow: hidden;
+  }
+
+  .road--lg {
+    --road-h: clamp(4.5rem, 9vw, 7.5rem);
+  }
+
+  .road__edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--lane-marking);
+    opacity: 0.55;
+  }
+
+  .road__edge--top {
+    top: 14%;
+  }
+
+  .road__edge--bottom {
+    bottom: 14%;
+  }
+
+  /* Gdy pas łączy się z grafitową sekcją, krawędź od jej strony znika: jezdnia przechodzi w sekcję. */
+  .road--above-asphalt .road__edge--top,
+  .road--below-asphalt .road__edge--bottom {
+    display: none;
+  }
+
+  .road__center {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    background: repeating-linear-gradient(90deg, var(--lane-marking) 0 3.25rem, transparent 3.25rem 5.5rem);
+    border-radius: 2px;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .road__center {
+        animation: road-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 55%;
+      }
+
+      .road--reverse .road__center {
+        animation-name: road-draw-reverse;
+      }
+    }
+  }
+
+  @keyframes road-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes road-draw-reverse {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+</style>

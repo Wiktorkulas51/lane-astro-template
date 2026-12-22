@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Contact and course sign-up in Katowice",
+    "description": "Sign up for a course or ask a question. Phone, e-mail and opening hours of Lane Driving School in Katowice. We call back within one working day."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "alt": "Lane office and training car"
+  },
+  "contactCard": {
+    "title": "Talk to us directly",
+    "phone": "Phone",
+    "email": "E-mail",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Pick a date or ask a question.",
+  "lead": "Send the form or call. We call back within one working day and help you choose the category and mode.",
+  "sections": [
+    {
+      "heading": "What to include",
+      "body": "Your name, phone number, the category you want and the mode you prefer: daytime, evening, weekend or intensive."
+    },
+    {
+      "heading": "What happens next",
+      "body": "We call back within one working day, confirm the start date and send the price of your package in writing."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+---
+// Zdawalność (dane demo, wyraźnie oznaczone). Porównanie ze średnią WORD jako dwa pasy
+// ruchu: zielony pas szkoły jest dłuższy, a na jego końcu stoi auto.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import TopCar from './TopCar.astro';
+import { noOrphans } from '@utils/typography';
+
+const locale = getLocale(Astro);
+const { proof } = getContent(locale);
+const pct = (value: string) => Number.parseFloat(value.replace(',', '.')) || 0;
+---
+
+<section class="lane-section lane-dark pass" aria-labelledby="pass-title">
+  <div class="lane-wrap pass__grid">
+    <div class="pass__intro">
+      <h2 id="pass-title" class="lane-h2">{noOrphans(proof.title)}</h2>
+      <p class="lane-lead">{noOrphans(proof.description)}</p>
+      <dl class="pass__stats">
+        {proof.stats.map((stat) => (
+          <div>
+            <dt class="lane-num">{stat.value}</dt>
+            <dd>{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="pass__lanes">
+      {proof.comparison.map((row) => (
+        <figure class="pass__row">
+          <figcaption>{row.label}</figcaption>
+          <div class="pass__lane pass__lane--school" style={`--to: ${pct(row.school)}%`}>
+            <span class="pass__bar">
+              <span class="pass__car" aria-hidden="true"><TopCar /></span>
+            </span>
+            <span class="pass__value"><span class="lane-num">{row.school}</span> {proof.schoolLabel}</span>
+          </div>
+          <div class="pass__lane pass__lane--avg" style={`--to: ${pct(row.average)}%`}>
+            <span class="pass__bar"></span>
+            <span class="pass__value"><span class="lane-num">{row.average}</span> {proof.averageLabel}</span>
+          </div>
+        </figure>
+      ))}
+      <p class="lane-demo-note pass__note">{proof.demoNote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pass__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .pass__intro .lane-h2 {
+    max-width: 12ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .pass__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0 0;
+  }
+
+  .pass__stats dt {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    color: var(--lane-on-dark);
+  }
+
+  .pass__stats div:last-child dt {
+    color: var(--lane-go);
+  }
+
+  .pass__stats dd {
+    margin: 0.75rem 0 0;
+    max-width: 16rem;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .pass__lanes {
+    display: grid;
+    gap: 2.5rem;
+    align-content: center;
+  }
+
+  .pass__row {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+  }
+
+  .pass__row figcaption {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .pass__lane {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* Pas ruchu: asfalt z przerywaną linią, wypełniony do wyniku procentowego. */
+  .pass__lane::before {
+    content: '';
+    grid-area: 1 / 1;
+    height: 3.25rem;
+    border-radius: 0.75rem;
+    background:
+      repeating-linear-gradient(90deg, var(--lane-asphalt-line) 0 1.75rem, transparent 1.75rem 3rem) 0 50% / 100% 2px no-repeat,
+      var(--lane-asphalt-2);
+  }
+
+  .pass__bar {
+    grid-area: 1 / 1;
+    position: relative;
+    height: 3.25rem;
+    width: var(--to);
+    border-radius: 0.75rem;
+    background: var(--lane-asphalt-3);
+  }
+
+  .pass__lane--school .pass__bar {
+    background: var(--lane-go);
+  }
+
+  .pass__car {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    width: 1.5rem;
+    transform: translateY(-50%) rotate(-90deg);
+  }
+
+  .pass__value {
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+  }
+
+  .pass__value .lane-num {
+    margin-right: 0.375rem;
+    color: var(--lane-on-dark);
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  .pass__lane--school .pass__value .lane-num {
+    color: var(--lane-go);
+  }
+
+  .pass__note {
+    margin: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .pass__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 5rem;
+    }
+  }
+</style>

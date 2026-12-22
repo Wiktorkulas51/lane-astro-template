@@ -1,0 +1,61 @@
+{
+  "submitLabel": "Send request",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your request",
+  "loadingMessage": "Please wait a moment while the form is submitted.",
+  "successTitle": "Request sent",
+  "errorTitle": "Request could not be sent",
+  "resetLabel": "Send another request",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you. We will call you back within one working day.",
+  "errorMessage": "Something went wrong. Please try again later.",
+  "networkError": "A network error occurred. Check your connection and try again.",
+  "privacyNote": "By sending this form, you accept the privacy policy.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Sign up or ask a question",
+  "intro": "Choose a category and tell us the mode you prefer. We call back within one working day.",
+  "endpoint": "",
+  "demoMessage": "Thank you for your message. The form has no recipient connected yet, so nothing was sent.",
+  "serviceField": {
+    "name": "service",
+    "label": "Category",
+    "placeholder": "Choose a category",
+    "otherOption": "Not sure yet"
+  },
+  "rodoConsent": "I consent to data processing to respond to my inquiry, as described in our",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Alex Morgan",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": false,
+      "placeholder": "alex.morgan@gmail.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "E.g. I can drive after 4 pm and want to take the exam before summer.",
+      "rows": 5
+    }
+  ]
+}

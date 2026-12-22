@@ -1,0 +1,295 @@
+---
+// Opinie w dwóch głosach: kursanci i rodzice. Przełącznik z magic line pokazuje jedną
+// grupę naraz, bo obie mają inne obawy (stres kontra cena i bezpieczeństwo).
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import LaneIcon from './LaneIcon.astro';
+import { noOrphans } from '@utils/typography';
+
+const locale = getLocale(Astro);
+const { testimonials } = getContent(locale);
+const groups = ['students', 'parents'] as const;
+---
+
+<section class="lane-section reviews" aria-labelledby="reviews-title" data-reviews>
+  <div class="lane-wrap">
+    <div class="reviews__head">
+      <div>
+        <h2 id="reviews-title" class="lane-h2">{noOrphans(testimonials.title)}</h2>
+        <p class="reviews__rating">
+          <span class="reviews__stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <LaneIcon name="star" />)}</span>
+          <span><strong class="lane-num">{testimonials.rating.score}</strong> {testimonials.rating.label}</span>
+        </p>
+      </div>
+      <div class="reviews__switch" role="tablist" aria-labelledby="reviews-title" data-seg>
+        <span class="reviews__indicator" data-seg-indicator aria-hidden="true"></span>
+        {groups.map((group, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`reviews-tab-${group}`}
+            aria-controls={`reviews-panel-${group}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-review-tab={group}
+          >
+            {testimonials.groupLabels[group]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {groups.map((group, index) => (
+      <ul class="reviews__list" role="tabpanel" id={`reviews-panel-${group}`} aria-labelledby={`reviews-tab-${group}`} hidden={index !== 0}>
+        {testimonials.items
+          .filter((item) => item.group === group)
+          .map((item) => (
+            <li class="reviews__item">
+              <blockquote>
+                <p>{noOrphans(item.quote)}</p>
+              </blockquote>
+              <div class="reviews__author">
+                <img class="reviews__avatar" src={item.avatar} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                <span>
+                  <strong>{item.author}</strong>
+                  <span>{item.role}</span>
+                </span>
+                <span class="reviews__cat">{item.category}</span>
+              </div>
+            </li>
+          ))}
+      </ul>
+    ))}
+    <p class="lane-demo-note reviews__note">{testimonials.demoNote}</p>
+  </div>
+</section>
+
+<script>
+  const place = (switcher: HTMLElement) => {
+    const indicator = switcher.querySelector<HTMLElement>('[data-seg-indicator]');
+    const active = switcher.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!indicator || !active) return;
+    indicator.style.setProperty('--seg-x', `${active.offsetLeft}px`);
+    indicator.style.setProperty('--seg-w', `${active.offsetWidth}px`);
+    indicator.dataset.ready = 'true';
+  };
+
+  const select = (tab: HTMLElement, focus = false) => {
+    const root = tab.closest<HTMLElement>('[data-reviews]');
+    if (!root) return;
+    root.querySelectorAll<HTMLElement>('[data-review-tab]').forEach((item) => {
+      const on = item === tab;
+      item.setAttribute('aria-selected', String(on));
+      item.tabIndex = on ? 0 : -1;
+      const panel = root.querySelector<HTMLElement>(`#${item.getAttribute('aria-controls')}`);
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+    const switcher = tab.closest<HTMLElement>('[data-seg]');
+    if (switcher) place(switcher);
+  };
+
+  document.addEventListener('click', (event) => {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>('[data-review-tab]');
+    if (tab) select(tab);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>('[data-review-tab]');
+    if (!tab || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    const tabs = Array.from(tab.parentElement?.querySelectorAll<HTMLElement>('[data-review-tab]') ?? []);
+    const next = tabs[(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+    event.preventDefault();
+    if (next) select(next, true);
+  });
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-reviews] [data-seg]').forEach(place);
+  document.addEventListener('astro:page-load', init);
+  document.fonts?.ready.then(init);
+  window.addEventListener('resize', init);
+  init();
+</script>
+
+<style>
+  .reviews__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .reviews__head .lane-h2 {
+    max-width: 14ch;
+  }
+
+  .reviews__rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+    color: var(--lane-muted);
+  }
+
+  .reviews__rating strong {
+    color: var(--lane-ink);
+    font-size: 1.25rem;
+  }
+
+  .reviews__stars {
+    display: flex;
+    gap: 0.125rem;
+    color: var(--lane-go-strong);
+  }
+
+  .reviews__stars :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .reviews__switch {
+    position: relative;
+    justify-self: start;
+    align-self: end;
+    display: inline-flex;
+    padding: 0.3125rem;
+    border-radius: 999px;
+    background: var(--lane-mist);
+    box-shadow: inset 0 0 0 1px var(--lane-mist-line);
+    isolation: isolate;
+  }
+
+  .reviews__indicator {
+    position: absolute;
+    z-index: 0;
+    top: 0.3125rem;
+    bottom: 0.3125rem;
+    left: 0;
+    width: var(--seg-w, 0);
+    border-radius: 999px;
+    background: var(--lane-asphalt);
+    transform: translateX(var(--seg-x, 0));
+    opacity: 0;
+    transition: transform 0.45s var(--lane-ease), width 0.45s var(--lane-ease), opacity 0.2s;
+  }
+
+  .reviews__indicator[data-ready] {
+    opacity: 1;
+  }
+
+  .reviews__switch button {
+    position: relative;
+    z-index: 1;
+    height: 2.75rem;
+    padding: 0 1.375rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--lane-muted);
+    font: 600 0.9375rem/1 var(--lane-font-body);
+    cursor: pointer;
+    transition: color 0.3s var(--lane-ease);
+  }
+
+  .reviews__switch button:hover {
+    color: var(--lane-ink);
+  }
+
+  .reviews__switch button[aria-selected='true'] {
+    color: var(--lane-on-dark);
+  }
+
+  .reviews__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reviews__list[hidden] {
+    display: none;
+  }
+
+  .reviews__item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--lane-radius-lg);
+    background: var(--lane-mist);
+  }
+
+  .reviews__item blockquote {
+    margin: 0;
+  }
+
+  .reviews__item blockquote p {
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .reviews__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .reviews__author > span:nth-child(2) {
+    display: grid;
+    gap: 0.125rem;
+    color: var(--lane-muted);
+  }
+
+  .reviews__author strong {
+    color: var(--lane-ink);
+    font-size: 0.9375rem;
+  }
+
+  .reviews__avatar {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--lane-asphalt);
+    object-fit: cover;
+  }
+
+  .reviews__item:first-child .reviews__avatar {
+    background: var(--lane-go);
+  }
+
+  .reviews__cat {
+    margin-left: auto;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    background: var(--lane-paper);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .reviews__note {
+    margin: 1.5rem 0 0;
+  }
+
+  @media (min-width: 64rem) {
+    .reviews__head {
+      grid-template-columns: 1fr auto;
+    }
+
+    .reviews__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reviews__indicator {
+      transition: none;
+    }
+  }
+</style>

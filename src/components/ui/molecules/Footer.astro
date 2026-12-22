@@ -1,0 +1,143 @@
+---
+import Container from "@components/ui/layout/Container.astro";
+import Text from "@components/ui/atoms/Text.astro";
+import Logo from "@components/ui/atoms/Logo.astro";
+import { getContent } from "@data";
+import { getLocale } from "@/i18n/config";
+const { footer: footerData, company: companyData } = getContent(getLocale(Astro));
+
+interface Props {
+	id?: string;
+	class?: string;
+}
+
+const { id, class: className = "" } = Astro.props;
+
+type LinkItem = { label: string; href: string };
+type ColumnItem = { title: string; links: LinkItem[] };
+const footer = footerData as {
+	about?: string;
+	columns?: ColumnItem[];
+	legal?: LinkItem[];
+	contactTitle?: string;
+	copyrightText?: string;
+	attribution?: { label?: string; href?: string; prefix?: string; linkLabel?: string };
+};
+const company = companyData as {
+	name?: string;
+	fullName?: string;
+	email?: string;
+	phone?: string;
+	address?: string;
+	zipCode?: string;
+	city?: string;
+};
+  const fullName = company.fullName || company.name || "Lane";
+---
+
+<footer id={id} transition:animate="none" class:list={["ui-footer", className]}>
+	<Container width="frame">
+	<div class="ui-footer__panel">
+		<div class="grid grid-cols-1 gap-12 py-16 text-center md:grid-cols-2 md:gap-8 md:text-left lg:grid-cols-[1.5fr_repeat(4,minmax(0,1fr))] lg:gap-10">
+			<div class="flex flex-col items-center gap-4 md:items-start lg:col-span-1">
+				<Logo variant="light" />
+				<Text variant="body" class="max-w-xs">
+					{footer.about}
+				</Text>
+			</div>
+
+			{footer.columns?.map((col) => (
+				<div class="flex flex-col items-center gap-4 md:items-start">
+					<Text variant="accent-label" class="ui-footer__label">{col.title}</Text>
+					<ul class="flex flex-col gap-3">
+						{col.links.map((link: LinkItem) => (
+							<li>
+								<a
+									href={link.href}
+									class="relative inline-block text-sm underline-offset-4 transition-colors duration-200 hover:text-brand-accent after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-brand-accent after:transition-[width] after:duration-300 after:ease-out hover:after:w-full"
+								>
+									{link.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+
+			<div class="flex flex-col items-center gap-4 md:items-start">
+				<Text variant="accent-label" class="ui-footer__label">{footer.contactTitle}</Text>
+				<ul class="flex flex-col gap-3 text-sm">
+				{company.address ? (
+					<li class="not-italic leading-relaxed">
+						<a
+							href={`https://www.google.com/maps?q=${encodeURIComponent(company.address)}`}
+							target="_blank"
+							rel="noopener"
+							class="relative inline-block underline-offset-4 transition-colors duration-200 hover:text-brand-accent after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-brand-accent after:transition-[width] after:duration-300 after:ease-out hover:after:w-full"
+						>
+							{company.address}
+						</a>
+					</li>
+				) : null}
+					{company.phone ? (
+						<li>
+							<a href={`tel:${company.phone.replace(/\s/g, "")}`} class="relative inline-block underline-offset-4 transition-colors duration-200 hover:text-brand-accent after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-brand-accent after:transition-[width] after:duration-300 after:ease-out hover:after:w-full">
+								{company.phone}
+							</a>
+						</li>
+					) : null}
+					{company.email ? (
+						<li>
+							<a href={`mailto:${company.email}`} class="relative inline-block underline-offset-4 transition-colors duration-200 hover:text-brand-accent after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-brand-accent after:transition-[width] after:duration-300 after:ease-out hover:after:w-full">
+								{company.email}
+							</a>
+						</li>
+					) : null}
+				</ul>
+			</div>
+		</div>
+
+		<div class="flex flex-col items-center justify-between gap-4 border-t ui-footer__divider py-6 md:flex-row">
+			<Text variant="body" class="ui-footer__copy">
+				{`© ${new Date().getFullYear()} ${fullName}. ${footer.copyrightText}`}
+			</Text>
+			<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+				{footer.legal?.map((link: LinkItem) => (
+					<a
+						href={link.href}
+						class="relative inline-block text-xs underline-offset-4 transition-colors duration-200 hover:text-brand-accent after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-brand-accent after:transition-[width] after:duration-300 after:ease-out hover:after:w-full"
+					>
+						{link.label}
+					</a>
+				))}
+				<span class="text-xs">
+					{footer.attribution?.prefix}{" "}
+					<a
+						href={footer.attribution?.href}
+						target="_blank"
+						rel="noopener"
+						class="relative inline-block text-xs underline-offset-4 transition-colors duration-200 hover:text-brand-accent after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-brand-accent after:transition-[width] after:duration-300 after:ease-out hover:after:w-full"
+					>
+						{footer.attribution?.linkLabel}
+					</a>
+				</span>
+			</div>
+		</div>
+	</div>
+	</Container>
+</footer>
+
+<style is:global>
+	/* Ciemny, zaokrąglony panel stopki domyka stronę w tym samym języku co hero i CTA. */
+	.ui-footer { padding-bottom: 0.75rem; }
+	.ui-footer__panel {
+		padding: 0 var(--frame-inset);
+		border-radius: var(--ui-radius-xl);
+		background: var(--color-brand-dark);
+		color: color-mix(in oklab, var(--color-on-primary) 78%, transparent);
+	}
+	.ui-footer__panel a { color: color-mix(in oklab, var(--color-on-primary) 82%, transparent); }
+	.ui-footer__panel .ui-footer__label { color: var(--color-brand-accent); }
+	.ui-footer__divider { border-color: color-mix(in oklab, var(--color-on-primary) 14%, transparent); }
+	.ui-footer__copy { font-size: 0.8125rem; color: color-mix(in oklab, var(--color-on-primary) 62%, transparent); }
+</style>

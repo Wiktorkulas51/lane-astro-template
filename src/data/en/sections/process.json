@@ -1,0 +1,48 @@
+{
+  "title": "Route to your licence",
+  "description": "Six stops from sign-up to the exam in Katowice. Each one shows its time and cost.",
+  "summary": {
+    "timeLabel": "Total time",
+    "time": "6 to 10 weeks",
+    "costLabel": "Estimated total",
+    "cost": "from 2,690 PLN for the B package, plus the medical exam and WORD fees"
+  },
+  "steps": [
+    {
+      "title": "Sign-up and medical exam",
+      "description": "You sign the contract, get a medical certificate and open your driver profile (PKK) in the national register.",
+      "time": "1 day",
+      "cost": "200 PLN medical exam"
+    },
+    {
+      "title": "Theory, 30 hours",
+      "description": "Classroom sessions and online practice tests, until you pass mock exams with confidence.",
+      "time": "2 to 3 weeks",
+      "cost": "included in the course"
+    },
+    {
+      "title": "First drive",
+      "description": "The first lesson on our training ground, in the car you take the exam in.",
+      "time": "1 day",
+      "cost": "included in the course"
+    },
+    {
+      "title": "City driving",
+      "description": "Traffic, roundabouts and the routes you will meet at the exam.",
+      "time": "4 to 6 weeks",
+      "cost": "included in the course"
+    },
+    {
+      "title": "Internal exam",
+      "description": "We test you under exam conditions and tell you honestly when you are ready.",
+      "time": "1 day",
+      "cost": "included in the course"
+    },
+    {
+      "title": "WORD Katowice exam",
+      "description": "Theory first, then the practical exam. You pay the state fees directly at WORD.",
+      "time": "depends on the WORD date",
+      "cost": "WORD fee 50 PLN theory, 200 PLN practical"
+    }
+  ]
+}

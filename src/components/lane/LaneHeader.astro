@@ -1,0 +1,210 @@
+---
+// Nawigacja Lane: pełnoszeroki grafitowy pasek przyklejony do góry, z przełącznikiem
+// kategorii prawa jazdy, który steruje terminami i cennikiem na stronie.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { currentRoute, routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import LaneLogo from './LaneLogo.astro';
+import LaneIcon from './LaneIcon.astro';
+import CategorySwitch from './CategorySwitch.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header } = getContent(locale);
+const route = currentRoute(Astro.url);
+const here = route ? routePath(route.id, locale) : Astro.url.pathname;
+const home = routePath('home', locale);
+const isActive = (href: string) => (href === home ? here === href : here.startsWith(href));
+---
+
+<header class="lane-bar" data-lane-bar>
+  <div class="lane-wrap lane-bar__inner">
+    <LaneLogo tone="light" />
+    <nav class="lane-bar__nav" aria-label={header.aria.navMain}>
+      <ul>
+        {header.items.map((item) => (
+          <li>
+            <a href={item.href} class:list={['lane-bar__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="lane-bar__cat">
+      <span class="lane-bar__cat-label" aria-hidden="true">{t('lane.category')}</span>
+      <CategorySwitch tone="dark" />
+    </div>
+    <div class="lane-bar__actions">
+      <div class="lane-bar__lang">
+        <LanguageSwitcher tone="dark" />
+      </div>
+      <a class="lane-btn lane-btn--sm lane-bar__cta" href={header.cta.href}>
+        <span>{header.cta.label}</span>
+        <span class="lane-btn__dot"><LaneIcon name="arrow" /></span>
+      </a>
+      <button type="button" class="lane-bar__menu" data-navbar-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label={header.aria.menuOpen}>
+        <LaneIcon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .lane-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--lane-asphalt);
+    color: var(--lane-on-dark);
+    border-bottom: 1px solid var(--lane-asphalt-line);
+  }
+
+  .lane-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: var(--lane-bar-h);
+  }
+
+  .lane-bar__nav {
+    display: none;
+  }
+
+  .lane-bar__nav ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lane-bar__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    color: var(--lane-on-dark-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s var(--lane-ease);
+  }
+
+  /* Podkreślenie jak przerywana linia na jezdni: rysuje się przy hoverze i stoi przy aktywnym. */
+  .lane-bar__link::after {
+    content: '';
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.3rem;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--lane-go) 0 8px, transparent 8px 13px);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--lane-ease);
+  }
+
+  .lane-bar__link:hover,
+  .lane-bar__link.is-active {
+    color: var(--lane-on-dark);
+  }
+
+  .lane-bar__link:hover::after,
+  .lane-bar__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .lane-bar__cat {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lane-bar__cat-label {
+    font-size: 0.8125rem;
+    color: var(--lane-on-dark-muted);
+  }
+
+  .lane-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .lane-bar__lang {
+    display: none;
+  }
+
+  .lane-bar__cta {
+    display: none;
+  }
+
+  .lane-bar__menu {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lane-asphalt-2);
+    color: var(--lane-on-dark);
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--lane-asphalt-line);
+    transition: background-color 0.3s var(--lane-ease);
+  }
+
+  .lane-bar__menu:hover {
+    background: var(--lane-asphalt-3);
+  }
+
+  .lane-bar__menu :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  @media (min-width: 30rem) {
+    .lane-bar__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lane-bar__nav,
+    .lane-bar__lang {
+      display: block;
+    }
+
+    .lane-bar__menu {
+      display: none;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .lane-bar__cat {
+      display: flex;
+    }
+
+    .lane-bar__nav {
+      margin-left: 1rem;
+    }
+
+    .lane-bar__cat {
+      margin-left: auto;
+    }
+
+    .lane-bar__actions {
+      margin-left: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lane-bar__link::after {
+      transition: none;
+    }
+  }
+</style>

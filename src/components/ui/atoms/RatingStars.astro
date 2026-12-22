@@ -1,0 +1,26 @@
+---
+// Why: ta sama gwiazdka w hero, opiniach i kartach; kolor akcentu z tokenu.
+interface Props {
+  count?: number;
+  class?: string;
+}
+const { count = 5, class: className = '' } = Astro.props;
+---
+
+<span class:list={['ui-rating-stars', className]} aria-hidden="true">
+  {Array.from({ length: count }, () => (
+    <svg viewBox="0 0 20 20"><path d="M10 1.8l2.47 5.01 5.53.8-4 3.9.94 5.5L10 14.42l-4.94 2.6.94-5.5-4-3.9 5.53-.8z" /></svg>
+  ))}
+</span>
+
+<style is:global>
+  .ui-rating-stars {
+    display: inline-flex;
+    gap: 0.15rem;
+  }
+  .ui-rating-stars svg {
+    width: 1rem;
+    height: 1rem;
+    fill: var(--ui-rating-color, var(--color-brand-accent));
+  }
+</style>

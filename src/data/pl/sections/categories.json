@@ -1,0 +1,142 @@
+{
+  "title": "Wybierz kategorię",
+  "description": "Każda kategoria ma pakiety z ceną w zł. Badanie lekarskie i opłaty WORD podajemy osobno, zanim się zapiszesz.",
+  "labels": {
+    "minAge": "Wiek minimalny",
+    "theory": "Teoria",
+    "practice": "Praktyka",
+    "vehicle": "Pojazd",
+    "recommended": "Polecany",
+    "details": "Szczegóły kursu"
+  },
+  "items": [
+    {
+      "tab": "B",
+      "name": "Kategoria B, samochód osobowy",
+      "minAge": "17 lat z opiekunem, 18 lat bez ograniczeń",
+      "theoryHours": "30 godz.",
+      "practiceHours": "30 godz.",
+      "vehicle": "Auto manualne, pojazd kat. B",
+      "description": "Najczęstsze prawo jazdy. Spokojny start na placu manewrowym, potem jazda po mieście, aż będziesz gotowy na egzamin.",
+      "href": "/courses/category-b/",
+      "image": {
+        "src": "/images/demo/city-drive-1.webp",
+        "alt": "Auto szkoleniowe na ulicy w Katowicach",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Auto szkoleniowe na ulicy miasta."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "2 690 zł",
+          "recommended": false,
+          "features": ["Teoria, 30 godzin", "Praktyka, 30 godzin", "Egzamin wewnętrzny", "Pomoc przy zapisie na egzamin WORD"]
+        },
+        {
+          "name": "Intensywny",
+          "price": "3 490 zł",
+          "recommended": true,
+          "features": ["Intensywnie, 3 tygodnie", "Teoria, 30 godzin", "Praktyka, 30 godzin", "Egzamin wewnętrzny", "Priorytet przy wyborze godzin jazdy"]
+        },
+        {
+          "name": "Plus",
+          "price": "3 990 zł",
+          "recommended": false,
+          "features": ["Wszystko z pakietu Intensywny", "10 dodatkowych godzin praktyki", "Lekcja jazdy nocą"]
+        }
+      ]
+    },
+    {
+      "tab": "A",
+      "name": "Kategoria A, motocykl",
+      "minAge": "24 lata, od 20 z kat. A2 przez 2 lata",
+      "theoryHours": "30 godz.",
+      "practiceHours": "30 godz.",
+      "vehicle": "Motocykl szkoleniowy z ochraniaczami",
+      "description": "Bezpieczny start na placu, zanim wyjedziesz do miasta. Używamy motocykli o mocy wymaganej dla tego prawa jazdy.",
+      "href": "/courses/category-a/",
+      "image": {
+        "src": "/images/demo/category-a.webp",
+        "alt": "Motocykl szkoleniowy na placu Lane",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Motocykl szkoleniowy z kaskiem."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "2 490 zł",
+          "recommended": false,
+          "features": ["Teoria, 30 godzin", "Praktyka, 30 godzin", "Egzamin wewnętrzny", "Ochraniacze na lekcje"]
+        },
+        {
+          "name": "Plus",
+          "price": "2 990 zł",
+          "recommended": true,
+          "features": ["Wszystko z pakietu Standard", "5 dodatkowych godzin praktyki", "Pomoc przy zapisie na egzamin WORD"]
+        }
+      ]
+    },
+    {
+      "tab": "C",
+      "name": "Kategoria C, ciężarówka",
+      "minAge": "21 lat",
+      "theoryHours": "30 godz.",
+      "practiceHours": "80 godz.",
+      "vehicle": "Ciężarówka, pojazd szkoleniowy kat. C",
+      "description": "Dla osób, które chcą prowadzić ciężarówki. Trening na placu, potem na drogach miejskich z ciężkim pojazdem.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-c.webp",
+        "alt": "Ciężarówka szkoleniowa na placu Lane",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Ciężarówka szkoleniowa, widok z kabiny."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "4 900 zł",
+          "recommended": false,
+          "features": ["Teoria, 30 godzin", "Praktyka, 80 godzin", "Egzamin wewnętrzny", "Pomoc przy zapisie na egzamin WORD"]
+        },
+        {
+          "name": "Plus",
+          "price": "5 600 zł",
+          "recommended": true,
+          "features": ["Wszystko z pakietu Standard", "10 dodatkowych godzin praktyki", "Egzamin próbny w ciężarówce"]
+        },
+        {
+          "name": "Intensywny",
+          "price": "5 990 zł",
+          "recommended": false,
+          "features": ["Intensywnie, 4 tygodnie", "Teoria, 30 godzin", "Praktyka, 80 godzin"]
+        }
+      ]
+    },
+    {
+      "tab": "B+E",
+      "name": "Kategoria B+E, auto z przyczepą",
+      "minAge": "18 lat, z kategorią B",
+      "theoryHours": "10 godz.",
+      "practiceHours": "10 godz.",
+      "vehicle": "Auto z przyczepą",
+      "description": "Jazda z przyczepą dla osób, które mają już kategorię B. Kurs kończy się egzaminem praktycznym z przyczepą.",
+      "href": "/courses/category-c-be/",
+      "image": {
+        "src": "/images/demo/category-be.webp",
+        "alt": "Auto z przyczepą na placu Lane",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Auto z przyczepą na placu."
+      },
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "1 890 zł",
+          "recommended": false,
+          "features": ["10 godzin praktyki z przyczepą", "Egzamin wewnętrzny", "Pomoc przy zapisie na egzamin WORD"]
+        },
+        {
+          "name": "Intensywny",
+          "price": "2 390 zł",
+          "recommended": true,
+          "features": ["Intensywnie, 2 tygodnie", "Wszystko z pakietu Standard", "2 dodatkowe godziny z przyczepą", "Symulacja egzaminu"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+/* Szablony nie mają animacji reveal. Ruch daje Lenis (płynne przewijanie)
+   i domyślne przejście Astro ClientRouter między stronami. Tu zostaje tylko
+   wyłączenie ruchu dla prefers-reduced-motion. */
+
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

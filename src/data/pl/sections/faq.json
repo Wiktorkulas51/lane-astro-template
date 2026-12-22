@@ -1,0 +1,38 @@
+{
+  "title": "Pytania, które słyszymy najczęściej",
+  "description": "Krótkie odpowiedzi. Jeśli nie ma tu Twojego pytania, napisz do nas przez formularz kontaktowy.",
+  "items": [
+    {
+      "question": "Ile trwa kurs?",
+      "answer": "Zwykle od 6 do 10 tygodni od zapisu do egzaminu w WORD, zależnie od wybranego trybu i tempa zdawania egzaminu wewnętrznego."
+    },
+    {
+      "question": "Czy mogę płacić w ratach?",
+      "answer": "Tak. Pakiety można opłacić w dwóch lub trzech ratach, ustalonych w umowie przed pierwszą lekcją."
+    },
+    {
+      "question": "Czy dodatkowe jazdy kosztują więcej?",
+      "answer": "Tylko wtedy, gdy o nie poprosisz. Dodatkowe godziny są opisane w pakiecie, a każda kolejna jest liczona według stawki zapisanej w umowie."
+    },
+    {
+      "question": "Czy będę się uczyć na aucie, na którym zdaję egzamin?",
+      "answer": "Tak. Nasze auta szkoleniowe są tego samego modelu i mają to samo wyposażenie co auto używane na egzaminie WORD."
+    },
+    {
+      "question": "Od ilu lat mogę zacząć?",
+      "answer": "Kategoria B od 17 lat z opiekunem, kategoria A od 24 lat (od 20, jeśli masz A2 od 2 lat), kategoria C od 21 lat. Szczegóły są na stronie każdej kategorii."
+    },
+    {
+      "question": "Co to jest PKK i czy jest potrzebne?",
+      "answer": "PKK to profil kierowcy w centralnej ewidencji. Zakładamy go podczas zapisu, a jest potrzebny przed egzaminem w WORD."
+    },
+    {
+      "question": "Co, jeśli nie zdam egzaminu w WORD?",
+      "answer": "Można podejść ponownie. Przed kolejnym podejściem oferujemy krótką powtórkę, a opłata państwowa jest pobierana za każde nowe podejście."
+    },
+    {
+      "question": "Czy mogę umówić odbiór spod domu lub ze szkoły?",
+      "answer": "Tak, w Katowicach, jeśli miejsce odbioru mieści się w naszym obszarze. Zapytaj przy zapisie, a potwierdzimy miejsce."
+    }
+  ]
+}

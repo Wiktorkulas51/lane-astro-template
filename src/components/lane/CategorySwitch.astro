@@ -1,0 +1,114 @@
+---
+// Segmentowany przełącznik kategorii prawa jazdy. Stan wspólny dla całej strony
+// obsługuje src/scripts/lane-category.ts.
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  tone?: 'dark' | 'light';
+  size?: 'sm' | 'lg';
+  class?: string;
+}
+
+const { tone = 'dark', size = 'sm', class: className } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+const categories = [
+  { id: 'a', label: 'A' },
+  { id: 'b', label: 'B' },
+  { id: 'c', label: 'C' },
+  { id: 'be', label: 'B+E' },
+];
+---
+
+<div class:list={['cat-switch', `cat-switch--${tone}`, `cat-switch--${size}`, className]} role="group" aria-label={t('lane.categoryLabel')} data-seg>
+  <span class="cat-switch__indicator" data-seg-indicator aria-hidden="true"></span>
+  {categories.map((cat) => (
+    <button type="button" class="cat-switch__btn" data-cat-btn={cat.id} aria-pressed={cat.id === 'b' ? 'true' : 'false'}>
+      <span class="sr-only">{t('lane.category')} </span>{cat.label}
+    </button>
+  ))}
+</div>
+
+<style>
+  .cat-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem;
+    border-radius: 999px;
+    isolation: isolate;
+  }
+
+  .cat-switch--dark {
+    background: var(--lane-asphalt-2);
+    box-shadow: inset 0 0 0 1px var(--lane-asphalt-line);
+    color: var(--lane-on-dark-muted);
+  }
+
+  .cat-switch--light {
+    background: var(--lane-mist);
+    box-shadow: inset 0 0 0 1px var(--lane-mist-line);
+    color: var(--lane-muted);
+  }
+
+  .cat-switch__btn {
+    position: relative;
+    z-index: 1;
+    min-width: 2.5rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: 700 0.875rem/1 var(--lane-font-display);
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: color 0.3s var(--lane-ease);
+  }
+
+  .cat-switch--lg .cat-switch__btn {
+    min-width: 3.5rem;
+    height: 3rem;
+    padding: 0 1.125rem;
+    font-size: 1.0625rem;
+  }
+
+  .cat-switch__btn:hover {
+    color: var(--lane-on-dark);
+  }
+
+  .cat-switch--light .cat-switch__btn:hover {
+    color: var(--lane-ink);
+  }
+
+  .cat-switch__btn[aria-pressed='true'] {
+    color: var(--lane-asphalt);
+  }
+
+  /* Bez JS wskaźnik stoi na B, bo B jest kategorią domyślną. */
+  .cat-switch__indicator {
+    position: absolute;
+    z-index: 0;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0;
+    width: var(--seg-w, 0);
+    border-radius: 999px;
+    background: var(--lane-go);
+    transform: translateX(var(--seg-x, 0));
+    opacity: 0;
+    transition: transform 0.45s var(--lane-ease), width 0.45s var(--lane-ease), opacity 0.2s;
+  }
+
+  .cat-switch__indicator[data-ready] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-switch__indicator,
+    .cat-switch__btn {
+      transition: none;
+    }
+  }
+</style>
